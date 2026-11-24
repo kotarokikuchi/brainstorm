@@ -1,10 +1,10 @@
 # Brainstorm
 
-[English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **日本語**
+[English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **日本語** · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
 個人利用のためのマインドマップ、描画ボード、スキル（プレビュー、タグ、名前付きバージョンを備えた LLM 向けの Markdown テキスト）を、自分のマシン上で動かせます。
 
-依存関係はありません。サーバーは Python の標準ライブラリと SQLite だけで動き、フロントエンドは素の JavaScript です。インターフェースは英語、ポルトガル語（ブラジル）、スペイン語、日本語に対応しています。
+依存関係はありません。サーバーは Python の標準ライブラリと SQLite だけで動き、フロントエンドは素の JavaScript です。インターフェースは英語、ポルトガル語（ブラジル）、スペイン語、日本語、フランス語、中国語（簡体字）、ロシア語、ドイツ語、グアラニー語に対応しています。
 
 ## 機能
 
@@ -82,7 +82,7 @@ Anthropic、OpenAI、Google Gemini、DeepSeek、OpenRouter、または OpenAI �
 
 ![ログインページ](screenshots/ja/login.png)
 
-任意でログインを設定して、アプリを保護できます（「[ログイン](#ログイン)」を参照）。インターフェースは英語、ポルトガル語（ブラジル）、スペイン語、日本語に対応しており、トップバーとログインページから切り替えられます。
+任意でログインを設定して、アプリを保護できます（「[ログイン](#ログイン)」を参照）。インターフェースは英語、ポルトガル語（ブラジル）、スペイン語、日本語、フランス語、中国語（簡体字）、ロシア語、ドイツ語、グアラニー語に対応しており、トップバーとログインページから切り替えられます。
 
 ## Docker で実行する
 
@@ -171,7 +171,7 @@ node tests/e2e.mjs                  # ヘッドレス Chrome でのエンドツ�
 
 Node のテストには Node 22 以降が必要です。`e2e` にはさらに、PATH 上に `google-chrome` が必要です。
 
-この README のスクリーンショットは、`node tools/screenshots.mjs ja` で架空のデータから生成しています（要件は `e2e` と同じです）。英語版 README のものは言語を指定せずに同じコマンドで、他の言語のものは `pt-BR` または `es` を指定して生成します。
+この README のスクリーンショットは、`node tools/screenshots.mjs ja` で架空のデータから生成しています（要件は `e2e` と同じです）。翻訳版の README にはそれぞれ専用のスクリーンショットがあり、同じコマンドに言語コードを指定して生成します。
 
 ## ライセンス
 

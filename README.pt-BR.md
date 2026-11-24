@@ -1,12 +1,13 @@
 # Brainstorm
 
-[English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [日本語](README.ja.md)
+[English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
 Mapas mentais, quadros de desenho e skills (textos em Markdown para LLMs, com preview, tags e
 versões nomeadas) para uso pessoal, rodando na sua própria máquina.
 
 Sem dependências: o servidor é a biblioteca padrão do Python mais SQLite, e o frontend é JavaScript
-puro. A interface está disponível em inglês, português (Brasil), espanhol e japonês.
+puro. A interface está disponível em inglês, português (Brasil), espanhol, japonês, francês, chinês
+(simplificado), russo, alemão e guarani.
 
 ## Funcionalidades
 
@@ -108,8 +109,8 @@ futuras: por enquanto, nada no app chama um LLM.
 ![Página de login](screenshots/pt-BR/login.png)
 
 Um login opcional protege o app (veja [Login](#login)). A interface está disponível em inglês,
-português (Brasil), espanhol e japonês, e o idioma pode ser trocado na barra superior e na página
-de login.
+português (Brasil), espanhol, japonês, francês, chinês (simplificado), russo, alemão e guarani, e o
+idioma pode ser trocado na barra superior e na página de login.
 
 ## Executar com Docker
 
@@ -239,8 +240,8 @@ Os testes de Node exigem Node 22 ou mais recente; o `e2e` também precisa do `go
 PATH.
 
 As capturas de tela deste README são geradas com dados fictícios por
-`node tools/screenshots.mjs pt-BR` (mesmos requisitos do `e2e`); as do README em inglês, pelo mesmo
-comando sem o idioma, e as dos outros, com `es` ou `ja`.
+`node tools/screenshots.mjs pt-BR` (mesmos requisitos do `e2e`); cada README traduzido tem o seu
+conjunto, gerado pelo mesmo comando com o código do idioma.
 
 ## Licença
 

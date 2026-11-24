@@ -26,7 +26,10 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 .topbar { height: 52px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
 .logo { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #e43fa4, #8b3fd9); }
-#title { font-weight: 400; font-size: 16px; }
+/* a long title (or long menu names in some languages) is cut with an ellipsis; nothing else in the bar shrinks,
+   so the buttons on the right never leave the screen */
+.topbar > * { flex-shrink: 0; }
+#title { font-weight: 400; font-size: 16px; flex-shrink: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #status { margin-left: auto; font-size: 13px; color: var(--muted); }
 #status.error { color: var(--danger); font-weight: 600; }
 
@@ -384,6 +387,8 @@ body:not([data-view="list"]) .top-menus { padding-right: 12px; border-right: 1px
 .top-menu-btn:hover { background: #f0f0f6; }
 .top-menu-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .top-menu-btn .chev { width: 14px; height: 14px; color: var(--muted); }
+/* compact bar (set by fitTopbar): the menus keep the icon; the name stays for screen readers and as the tooltip */
+.topbar.compact .top-menu-btn > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .top-menu-pop { top: calc(100% + 6px); left: 0; min-width: 200px; z-index: 30; }
 .crumb-kind { color: inherit; }
 
