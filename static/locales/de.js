@@ -1,0 +1,423 @@
+// UI strings in German, translated from the base dictionary (pt-BR).
+// Keys: area.meaning. {name} is replaced at runtime and must appear unchanged in the translation.
+// Key names (Ctrl, Shift, Alt, Tab, Esc, Del, Delete, Enter) are not translated.
+export default {
+  // ---- Common (same text in several places) ----
+  'common.undo': 'Rückgängig (Ctrl+Z)',  // button tooltip
+  'common.redo': 'Wiederholen (Ctrl+Shift+Z)',  // button tooltip
+  'common.close': 'Schließen',  // tooltip of the × button
+  'common.save': 'Speichern',  // button
+  'common.delete': 'Löschen',  // button (folder, document, topic, board element)
+  'common.duplicate': 'Duplizieren',  // button / menu item
+  'common.move': 'Verschieben',  // button: opens the "Move to" menu
+  'common.rename': 'Umbenennen',  // button
+  'common.restore': 'Wiederherstellen',  // button (trash and version history)
+  'common.moreOptions': 'Weitere Optionen',  // tooltip of the "…" button
+  'common.link': 'Link',  // web address attached to a topic or element
+  'common.clickToRename': 'Zum Umbenennen klicken',  // tooltip on the document or folder title
+  'common.imageTypeError': 'Verwende ein Bild im Format PNG, JPG, GIF oder WEBP.',
+  'key.space': 'Leertaste',  // name of the Space bar key
+
+  // ---- Language selector ----
+  'lang.select': 'Sprache',  // tooltip and accessible label of the selector
+
+  // ---- Top bar ----
+  'topbar.docOptions': 'Mindmap-Optionen',  // tooltip of the "…" button next to the title (also used for boards)
+  'topbar.present': 'Präsentieren',  // tooltip: presentation mode
+  'topbar.logout': 'Abmelden',  // tooltip: end the session
+  'topbar.maps': 'Mindmaps',
+  'topbar.boards': 'Boards',
+  'topbar.listMaps': 'Alle Mindmaps',
+  'topbar.listBoards': 'Alle Boards',
+
+  // ---- Autosave status (text at the top) ----
+  'status.saved': 'Gespeichert',
+  'status.saving': 'Wird gespeichert…',
+  'status.conflict': 'Dokument in einem anderen Tab geändert – neu laden',
+  'status.trashed': 'Dokument in einem anderen Tab in den Papierkorb verschoben',
+  'status.saveError': 'Speichern fehlgeschlagen – neuer Versuch läuft',
+
+  // ---- Documents (mind map or board) ----
+  'doc.centralTopic': 'Zentrales Thema',  // text of the central topic of a new map
+  'doc.untitledBoard': 'Unbenanntes Board',  // title of a new board
+  'doc.untitled': '(ohne Titel)',  // shown in the list for a document without a title
+  'doc.copySuffix': ' (Kopie)',  // appended to the title when duplicating; keep the leading space
+  'doc.moveToTrash': 'In den Papierkorb',  // menu item
+  'doc.trashConfirmMap': 'Mindmap „{title}“ löschen? Sie landet im Papierkorb und lässt sich von dort wiederherstellen.',
+  'doc.trashConfirmBoard': 'Board „{title}“ löschen? Es landet im Papierkorb und lässt sich von dort wiederherstellen.',
+  'doc.unsavedLeaveConfirm': 'Dieses Dokument enthält ungespeicherte Änderungen (Speichern fehlgeschlagen). Trotzdem verlassen und die Änderungen verlieren?',
+  'doc.duplicateError': 'Die Mindmap konnte nicht dupliziert werden.',  // also used for boards
+
+  // ---- Document list (home page) ----
+  'list.root': 'Meine Mindmaps',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.newFolder': 'Neuer Ordner',  // button
+  'list.newBoard': 'Neues Board',  // button
+  'list.newMap': 'Neue Mindmap',  // button
+  'list.searchPlaceholder': 'Mindmaps, Boards, Skills und Ordner durchsuchen',  // placeholder of the search field
+  'list.sortBy': 'Sortieren',  // tooltip of the sort selector
+  'list.sortRecent': 'Zuletzt geändert',
+  'list.sortOldest': 'Am längsten unverändert',
+  'list.sortAz': 'Name (A–Z)',
+  'list.sortZa': 'Name (Z–A)',
+  'list.empty': 'Noch keine Mindmaps. Erstelle deine erste.',
+  'list.noMaps': 'Noch keine Mindmaps.',
+  'list.noBoards': 'Noch keine Boards.',
+  'list.emptyFolder': 'Dieser Ordner ist leer.',
+  'list.searchNoResults': 'Keine Ergebnisse für „{query}“.',
+  'list.createMapError': 'Die Mindmap konnte nicht erstellt werden.',
+  'list.createBoardError': 'Das Board konnte nicht erstellt werden.',
+
+  // ---- Folders ----
+  'folder.moveTo': 'Verschieben nach',  // title of the menu listing the destination folders
+  'folder.newPrompt': 'Name des neuen Ordners',  // prompt when creating
+  'folder.renamePrompt': 'Ordnername',  // prompt when renaming
+  'folder.deleteConfirm': 'Ordner „{name}“ löschen? Sein Inhalt (Mindmaps, Boards und Unterordner) wird in den übergeordneten Ordner verschoben.',
+  'folder.saveError': 'Die Ordner konnten nicht gespeichert werden.',
+
+  // ---- Trash ----
+  'trash.title': 'Papierkorb ({n})',  // {n}: number of documents
+  'trash.deletedAt': 'gelöscht am {date}',  // {date}: date and time, already formatted
+  'trash.purge': 'Endgültig löschen',  // button: permanent deletion
+  'trash.purgeConfirm': 'Endgültig löschen? Das lässt sich nicht rückgängig machen.',
+
+  // ---- Version history ----
+  'history.title': 'Versionsverlauf',  // button tooltip and panel title
+  'history.hint': 'Alle 2 Min. Bearbeitung eine Kopie · die letzten 50',
+  'history.empty': 'Noch keine früheren Versionen.',
+  'history.entryOne': '{title} · 1 Thema',  // version with a single topic
+  'history.entryMany': '{title} · {n} Themen',  // {n}: number of topics (0 or more than 1)
+  'history.restoreConfirm': 'Diese Version wiederherstellen? (Rückgängig mit Ctrl+Z)',
+  'history.loadError': 'Diese Version konnte nicht geladen werden.',
+
+  // ---- Export ----
+  'export.title': 'Exportieren',  // button tooltip
+  'export.png': 'Bild (PNG)',
+  'export.pdf': 'PDF (drucken / speichern)',
+  'export.svg': 'Vektorgrafik (SVG)',
+  'export.md': 'Text (Markdown)',
+  'export.error': 'Export fehlgeschlagen: {error}',
+  'export.fileFallback': 'mindmap',  // exported file name when the title has no letters or digits
+
+  // ---- Technical errors (inserted into {error} of other messages) ----
+  'error.fileTooLarge': 'Datei größer als 20 MB',
+  'error.invalidImage': 'ungültiges Bild',
+
+  // ---- Presentation ----
+  'present.prev': 'Zurück (←)',  // tooltip
+  'present.next': 'Weiter (→ oder Leertaste)',  // tooltip
+  'present.exit': 'Beenden (Esc)',  // tooltip: leave the presentation
+
+  // ---- Zoom (map and board) ----
+  'zoom.out': 'Verkleinern',  // tooltip
+  'zoom.in': 'Vergrößern',  // tooltip
+  'zoom.reset': 'Zoom zurücksetzen (100 %)',  // tooltip of the button showing the current zoom
+  'zoom.fit': 'Alles einpassen',  // tooltip
+
+  // ---- Map: toolbar above the selected topic (button tooltips) ----
+  'map.toolbar.style': 'Farbe und Form',
+  'map.toolbar.text': 'Textstil',
+  'map.toolbar.image': 'Bild',
+  'map.toolbar.icons': 'Symbole',
+  'map.toolbar.attachments': 'Anhänge',
+  'map.toolbar.comments': 'Kommentare (Alt+Shift+C)',
+  'map.toolbar.delete': 'Löschen (Del)',
+  'map.connect': 'Mit anderem Thema verbinden',  // tooltip and menu item: create a connection (arrow) to another topic
+  'map.addChild': 'Unterthema hinzufügen (Tab)',  // tooltip of the "+" button
+  'map.addSibling': 'Geschwisterthema hinzufügen (Enter)',  // tooltip of the "+" button
+  'map.hint.child': 'Unterthema',  // short hint next to the Tab key: creates a child topic
+  'map.hint.sibling': 'Geschwisterthema',  // short hint next to the Enter key: creates a sibling topic
+  'map.outline': 'Gliederung (Alt+Shift+O)',  // tooltip: view the map as an editable list
+  'map.openError': 'Diese Mindmap lässt sich nicht öffnen: Die Datei ist beschädigt.',
+
+  // ---- Map: topic menu ----
+  'map.menu.child': 'Neues Unterthema',
+  'map.menu.sibling': 'Neues Geschwisterthema',
+  'map.menu.collapse': 'Ein- / ausklappen',  // menu item and tooltip of the bullet in the outline
+  'map.menu.focus': 'Zweig fokussieren',
+  'map.menu.showBranchAs': 'Zweig anzeigen als',  // followed by the layout options
+  'map.menu.copyBranch': 'Zweig kopieren',
+  'map.menu.cutBranch': 'Zweig ausschneiden',
+  'map.menu.pasteBranch': 'Zweig einfügen',
+
+  // ---- Map: layout ----
+  'map.layout.title': 'Layout',  // selector tooltip
+  'map.layout.map': 'Mindmap',  // mind map (branches on both sides)
+  'map.layout.org': 'Organigramm',
+  'map.layout.list': 'Liste',
+
+  // ---- Map: focus mode ----
+  'map.focus.label': 'Fokus:',  // followed by the name of the focused branch
+  'map.focus.exit': 'Fokus beenden',  // button
+
+  // ---- Map: topic image ----
+  'map.image.drop': 'Bild hierher ziehen oder zum Auswählen klicken',
+  'map.image.formats': 'PNG, JPG, GIF oder WEBP · bis 20 MB',
+  'map.image.remove': 'Bild entfernen',
+  'map.icons.left': 'Links',
+  'map.icons.right': 'Rechts',
+  'map.icons.remove': 'Symbole entfernen',
+  'map.image.addError': 'Das Bild konnte nicht hinzugefügt werden: {error}',
+
+  // ---- Map: topic attachments ----
+  'map.attach.title': 'Anhänge',  // panel title
+  'map.attach.add': 'Dateien hinzufügen',
+  'map.attach.hint': 'Hierher ziehen oder klicken · je bis 20 MB',
+  'map.attach.remove': 'Anhang entfernen',  // tooltip of the × button
+  'map.attach.uploadError': 'Die Datei konnte nicht hochgeladen werden: {error}',
+
+  // ---- Map: topic comments ----
+  'map.comment.placeholder': 'Kommentar hinzufügen',  // field placeholder
+  'map.comment.send': 'Senden (Enter)',  // tooltip
+  'map.comment.delete': 'Kommentar löschen',  // tooltip of the × button
+
+  // ---- Map: topic text style ----
+  'map.text.bold': 'Fett (Ctrl+B)',  // tooltip
+  'map.text.italic': 'Kursiv (Ctrl+I)',  // tooltip
+  'map.text.size': 'Größe',
+  'map.text.small': 'Klein',
+  'map.text.medium': 'Mittel',
+  'map.text.large': 'Groß',
+  'map.text.color': 'Textfarbe',
+
+  // ---- Map: topic link ----
+  'map.url.placeholder': 'URL (https://…)',  // field placeholder: web address
+  'map.url.invalid': 'Verwende eine URL mit http:// oder https://',
+  'map.url.remove': 'Link entfernen',
+
+  // ---- Map: "Color and shape" panel ----
+  'map.style.tabShape': 'Form',  // tab
+  'map.style.tabBorder': 'Rahmen',  // tab
+  'map.style.tabLine': 'Linie',  // tab: the line connecting the topic to its parent
+  'map.style.themeColors': 'Designfarben',
+  'map.style.customColors': 'Eigene Farben',
+  'map.style.pickColor': 'Farbe wählen',  // tooltip of the "+" button
+  'map.style.auto': 'Automatisch',  // swatch tooltip: automatic color (the branch's color)
+  'map.style.noFill': 'Keine Füllung',  // swatch tooltip
+  'map.style.boundary': 'Als Umrandung anzeigen',  // on/off switch: dashed area around the branch
+  'map.style.borderColor': 'Rahmenfarbe',
+  'map.style.lineColor': 'Linienfarbe (zum übergeordneten Thema)',
+  'map.style.width': 'Stärke',  // of the border or the line
+  'map.style.thin': 'Dünn',
+  'map.style.medium': 'Mittel',
+  'map.style.thick': 'Dick',
+  'map.style.style': 'Stil',  // of the border or the line: solid, dashed, dotted
+  'map.style.solid': 'Durchgezogen',
+  'map.style.dashed': 'Gestrichelt',
+  'map.style.dotted': 'Gepunktet',
+
+  // ---- Map: topic shape (tooltips) ----
+  'map.shape.underline': 'Unterstrichen',  // just an underline, no box
+  'map.shape.rect': 'Rechteck',
+  'map.shape.rounded': 'Abgerundet',
+  'map.shape.pill': 'Ellipse',
+  'map.shape.cloud': 'Wolke',
+
+  // ---- Map: connections between topics (free arrows) ----
+  'map.link.color': 'Farbe',  // tooltip
+  'map.link.startMarker': 'Pfeilspitze am Anfang',  // tooltip: marker at the start of the connection
+  'map.link.endMarker': 'Pfeilspitze am Ende',  // tooltip: marker at the end of the connection
+  'map.link.swap': 'Richtung umkehren',  // tooltip
+  'map.link.addLabel': 'Beschriftung hinzufügen',  // menu item
+  'map.link.delete': 'Verbindung löschen',  // menu item
+  'map.link.labelPrompt': 'Beschriftung der Verbindung',  // prompt
+  'map.link.exitTop': 'Ausgang oben',  // tooltip: side of the topic the connection leaves from
+  'map.link.exitRight': 'Ausgang rechts',
+  'map.link.exitBottom': 'Ausgang unten',
+  'map.link.exitLeft': 'Ausgang links',
+
+  // ---- Board: tools (tooltips; shortcut keys in parentheses) ----
+  'board.tool.hand': 'Hand (H oder Leertaste)',
+  'board.tool.select': 'Auswahl (V oder 1)',
+  'board.tool.rectangle': 'Rechteck (R oder 2)',
+  'board.tool.diamond': 'Raute (D oder 3)',
+  'board.tool.ellipse': 'Ellipse (O oder 4)',
+  'board.tool.arrow': 'Pfeil (A oder 5)',
+  'board.tool.line': 'Linie (L oder 6)',
+  'board.tool.freedraw': 'Stift (P oder 7)',
+  'board.tool.text': 'Text (T oder 8)',
+  'board.tool.note': 'Haftnotiz (N)',
+  'board.tool.eraser': 'Radierer (E oder 0)',
+  'board.tool.more': 'Weitere Werkzeuge',
+  'board.tool.image': 'Bild einfügen',  // menu item
+  'board.tool.bucket': 'Farbeimer',  // menu item
+  'board.tool.lasso': 'Lasso-Auswahl',  // menu item
+  'board.tool.laser': 'Laserpointer',  // menu item
+
+  // ---- Board: style panel ----
+  'board.props.stroke': 'Strich',  // stroke color
+  'board.props.background': 'Hintergrund',  // background color
+  'board.props.noBackground': 'Transparent',  // tooltip of the transparent swatch
+  'board.props.fill': 'Füllung',
+  'board.props.fillHachure': 'Schraffiert',
+  'board.props.fillSolid': 'Deckend',
+  'board.props.width': 'Strichstärke',  // of the stroke
+  'board.props.widthThin': 'Dünn',
+  'board.props.widthMedium': 'Mittel',
+  'board.props.widthThick': 'Dick',
+  'board.props.strokeStyle': 'Strichstil',
+  'board.props.strokeSolid': 'Durchgezogen',
+  'board.props.strokeDashed': 'Gestrichelt',
+  'board.props.strokeDotted': 'Gepunktet',
+  'board.props.roughness': 'Strichführung',  // how "hand-drawn" the stroke looks
+  'board.props.roughArchitect': 'Architekt',  // straight, precise stroke
+  'board.props.roughArtist': 'Künstler',  // slightly irregular
+  'board.props.roughCartoonist': 'Karikaturist',  // very irregular
+  'board.props.fontFamily': 'Schriftart',
+  'board.props.fontHand': 'Handschrift',
+  'board.props.fontNormal': 'Normal',
+  'board.props.fontCode': 'Code',  // monospaced font
+  'board.props.fontSize': 'Schriftgröße',
+  'board.props.sizeS': 'S',  // abbreviation of "small" (button label)
+  'board.props.sizeM': 'M',  // abbreviation of "medium"
+  'board.props.sizeL': 'L',  // abbreviation of "large"
+  'board.props.sizeXL': 'XL',  // abbreviation of "extra large"
+  'board.props.textAlign': 'Textausrichtung',
+  'board.props.alignLeft': 'Linksbündig',
+  'board.props.alignCenter': 'Zentriert',
+  'board.props.alignRight': 'Rechtsbündig',
+  'board.props.opacity': 'Deckkraft',
+  'board.props.layers': 'Ebenen',  // stacking order
+  'board.props.toBack': 'In den Hintergrund',
+  'board.props.backward': 'Ebene nach hinten',
+  'board.props.forward': 'Ebene nach vorne',
+  'board.props.toFront': 'In den Vordergrund',
+  'board.props.actions': 'Aktionen',
+  'board.props.link': 'Link (Ctrl+K)',  // tooltip
+
+  // ---- Board: bottom bar and messages ----
+  'board.zoomOut': 'Verkleinern (Ctrl −)',  // tooltip
+  'board.zoomIn': 'Vergrößern (Ctrl +)',  // tooltip
+  'board.openError': 'Dieses Board lässt sich nicht öffnen: Die Datei ist beschädigt.',
+  'board.image.insertError': 'Das Bild konnte nicht eingefügt werden: {error}',
+  'board.link.prompt': 'Link-URL (zum Entfernen leer lassen)',  // prompt
+  'board.link.invalid': 'Verwende eine URL mit http oder https.',
+
+  // ---- Board: shortcuts help (the …Keys keys are the key column) ----
+  'board.help.button': 'Tastenkürzel (?)',  // button tooltip
+  'board.help.title': 'Tastenkürzel für Boards',
+  'board.help.panKeys': 'H / Leertaste',
+  'board.help.pan': 'Zeichenfläche verschieben',
+  'board.help.selectKeys': 'V oder 1',
+  'board.help.select': 'Auswahl',
+  'board.help.rectangleKeys': 'R oder 2',
+  'board.help.rectangle': 'Rechteck',
+  'board.help.diamondKeys': 'D oder 3',
+  'board.help.diamond': 'Raute',
+  'board.help.ellipseKeys': 'O oder 4',
+  'board.help.ellipse': 'Ellipse',
+  'board.help.arrowKeys': 'A oder 5',
+  'board.help.arrow': 'Pfeil',
+  'board.help.lineKeys': 'L oder 6',
+  'board.help.line': 'Linie',
+  'board.help.freedrawKeys': 'P oder 7',
+  'board.help.freedraw': 'Stift',
+  'board.help.image': 'Bild einfügen (auch mit Ctrl+V oder durch Ziehen der Datei auf die Zeichenfläche)',
+  'board.help.laser': 'Laserpointer: eine Spur, die von selbst verblasst (wird nicht gespeichert)',
+  'board.help.lasso': 'Lasso-Auswahl: frei gezogener Umriss (Shift erweitert die Auswahl)',
+  'board.help.bucket': 'Farbeimer: füllt den Hintergrund der Form (oder färbt Linie bzw. Text)',
+  'board.help.textKeys': 'T oder 8',
+  'board.help.text': 'Text (oder Doppelklick); Enter fügt einen Zeilenumbruch ein, Esc oder ein Klick daneben beendet die Eingabe',
+  'board.help.note': 'Haftnotiz: klicken, um sie anzulegen, und lostippen; der Text bricht innerhalb der Notiz um',
+  'board.help.eraserKeys': 'E oder 0',
+  'board.help.eraser': 'Radierer',
+  'board.help.undoRedo': 'Rückgängig / wiederholen',
+  'board.help.duplicate': 'Duplizieren',
+  'board.help.clipboard': 'Kopieren / ausschneiden / einfügen (auch zwischen Tabs und mit anderen Apps)',
+  'board.help.selectAll': 'Alles auswählen',
+  'board.help.link': 'Link am Element (zum Öffnen auf das Symbol klicken)',
+  'board.help.delete': 'Löschen',
+  'board.help.nudgeKeys': 'Pfeiltasten',  // the keyboard arrow keys
+  'board.help.nudge': 'Um 1 px verschieben (Shift: 10)',
+  'board.help.layerStep': 'Ebene nach vorne / nach hinten',
+  'board.help.layerEnds': 'In den Vordergrund / Hintergrund',
+  'board.help.zoomKeys': 'Ctrl+Mausrad, Ctrl ±',  // wheel = the mouse wheel
+  'board.help.zoom': 'Zoom',
+
+  // ---- Login page ----
+  'login.title': 'Anmelden · Brainstorm',  // tab title; "Brainstorm" is the app name, not translated
+  'login.user': 'Benutzername',  // field label
+  'login.password': 'Passwort',  // field label
+  'login.submit': 'Anmelden',  // button
+  'login.wrongCredentials': 'Benutzername oder Passwort falsch.',
+  'login.tooManyAttempts': 'Zu viele Fehlversuche. Warte ein paar Minuten und versuche es erneut.',
+  'login.failed': 'Anmeldung fehlgeschlagen (HTTP {status}).',
+  'login.noConnection': 'Der Server ist nicht erreichbar.',
+  'topbar.skills': 'Skills',
+  'topbar.listSkills': 'Alle Skills',
+  'list.newSkill': 'Neuer Skill',
+  'list.noSkills': 'Noch keine Skills.',
+  'doc.untitledSkill': 'Unbenannter Skill',
+  'doc.trashConfirmSkill': 'Skill „{title}“ in den Papierkorb verschieben?',
+  'list.createSkillError': 'Der Skill konnte nicht erstellt werden.',
+  'skill.template': '# {title}\n\n## Wann verwenden\n\n## Anweisungen\n',
+  'skill.edit': 'Bearbeiten',
+  'skill.split': 'Geteilt',
+  'skill.preview': 'Vorschau',
+  'skill.saveVersion': 'Version speichern',
+  'skill.versions': 'Versionen',
+  'skill.versionLabelPrompt': 'Name der Version (optional):',
+  'skill.versionSaved': 'Version gespeichert',
+  'skill.versionError': 'Die Version konnte nicht gespeichert werden.',
+  'skill.compare': 'Vergleichen',
+  'skill.closeCompare': 'Vergleich schließen',
+  'skill.restoreConfirm': 'Diese Version wiederherstellen? Der aktuelle Text bleibt im Verlauf gespeichert.',
+  'skill.diffTooLarge': 'Der Text ist zu lang für einen Vergleich.',
+  'skill.chars': '{n} Zeichen',
+  'skill.addTag': 'Tag hinzufügen',
+  'skill.removeTag': 'Tag {tag} entfernen',
+  'skill.noVersions': 'Noch keine Versionen.',
+  'topbar.settings': 'Einstellungen',
+  'topbar.settingsLlm': 'LLM einrichten',
+  'topbar.settingsBackup': 'Backup einrichten (Object Storage)',
+  'settings.llm.title': 'LLM einrichten',
+  'settings.llm.hint': 'API-Schlüssel für künftige Funktionen. Sie werden nur auf dem Server gespeichert: Nach dem Speichern sind nur noch die letzten Zeichen zu sehen, und ins Backup gelangen sie nie.',
+  'settings.llm.custom': 'Benutzerdefiniert (OpenAI-kompatibel)',
+  'settings.llm.key': 'API-Schlüssel',
+  'settings.llm.keyPlaceholder': 'Schlüssel einfügen',
+  'settings.llm.model': 'Standardmodell',
+  'settings.llm.modelPlaceholder': 'Optional',
+  'settings.llm.baseUrl': 'Basis-URL (http:// oder https://)',
+  'settings.llm.configured': 'Schlüssel gespeichert',
+  'settings.llm.notConfigured': 'Kein Schlüssel',
+  'settings.llm.removeConfirm': 'Schlüssel für {name} entfernen?',
+  'settings.llm.removed': 'Schlüssel entfernt.',
+  'settings.llm.default': 'Standard',
+  'settings.llm.defaultNeedsKey': 'Speichere erst einen Schlüssel, bevor du diesen Anbieter als Standard wählst',
+  'settings.llm.defaultSaved': '{name} ist jetzt das Standard-LLM.',
+  'settings.secretSaved': 'Gespeichert ({hint}) – zum Beibehalten leer lassen',
+  'settings.saved': 'Gespeichert.',
+  'settings.remove': 'Entfernen',
+  'settings.error': 'Fehler: {detail}',
+  'settings.busy': 'Es läuft bereits ein Backup oder eine Wiederherstellung.',
+  'settings.backup.title': 'Backup im Object Storage',
+  'settings.backup.hint': 'Automatisches Backup zu Wasabi (oder einem anderen S3-kompatiblen Speicher): Mindmaps, Boards, Skills und Anhänge in einer einzigen .tar.gz-Datei. API- und Speicherschlüssel sind nicht enthalten.',
+  'settings.backup.region': 'Wasabi-Region',
+  'settings.backup.regionPlaceholder': 'z. B. eu-central-2',
+  'settings.backup.endpoint': 'Endpunkt (https://)',
+  'settings.backup.bucket': 'Bucket',
+  'settings.backup.prefix': 'Präfix (Ordner im Bucket)',
+  'settings.backup.accessKey': 'Zugriffsschlüssel',
+  'settings.backup.secretKey': 'Geheimer Schlüssel',
+  'settings.backup.secretPlaceholder': 'Geheimen Schlüssel einfügen',
+  'settings.backup.interval': 'Häufigkeit',
+  'settings.backup.every6h': 'Alle 6 Stunden',
+  'settings.backup.every12h': 'Alle 12 Stunden',
+  'settings.backup.every24h': 'Einmal täglich',
+  'settings.backup.every7d': 'Einmal wöchentlich',
+  'settings.backup.keep': 'Anzahl aufbewahrter Backups',
+  'settings.backup.enabled': 'Automatisches Backup aktiv (nur bei Änderungen)',
+  'settings.backup.saved': 'Einstellungen gespeichert.',
+  'settings.backup.invalid': 'Prüfe die Felder: Der Endpunkt muss mit https:// beginnen, und der Bucket darf nur Kleinbuchstaben, Ziffern, Punkte und Bindestriche enthalten.',
+  'settings.backup.status': 'Status',
+  'settings.backup.run': 'Jetzt sichern',
+  'settings.backup.running': 'Backup läuft…',
+  'settings.backup.notConfigured': 'Trage Endpunkt, Bucket und beide Schlüssel ein und speichere, um Backups zu nutzen.',
+  'settings.backup.never': 'Noch kein Backup.',
+  'settings.backup.lastSuccess': 'Letztes Backup: {when}',
+  'settings.backup.lastError': 'Letzter Fehler ({when}): {error}',
+  'settings.backup.list': 'Backups im Bucket',
+  'settings.backup.loading': 'Wird geladen…',
+  'settings.backup.empty': 'Noch keine Backups im Bucket.',
+  'settings.backup.restoreConfirm': 'Backup vom {when} wiederherstellen?\n\nDabei werden alle aktuellen Mindmaps, Boards und Skills ersetzt. Vorher wird ein Backup des aktuellen Stands angelegt.',
+  'settings.backup.restoring': 'Wiederherstellung läuft… (zuerst ein Backup des aktuellen Stands)',
+};

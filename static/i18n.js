@@ -7,6 +7,11 @@ export const LANGS = [
   { code: 'en', name: 'English' },
   { code: 'es', name: 'Español' },
   { code: 'ja', name: '日本語' },
+  { code: 'fr', name: 'Français' },
+  { code: 'zh-CN', name: '简体中文' },
+  { code: 'ru', name: 'Русский' },
+  { code: 'de', name: 'Deutsch' },
+  { code: 'gn', name: "Avañe'ẽ" },
 ];
 const STORE = 'brainstorm:lang', codes = LANGS.map(l => l.code);
 

@@ -65,7 +65,7 @@ assert.equal(await ev(`location.pathname`), '/login.html', 'without a login, goe
 // if Chrome's options are not enough on this machine, the stored choice guarantees pt-BR
 if (await ev(`navigator.language`) !== 'pt-BR') { await ev(`localStorage.setItem('brainstorm:lang', 'pt-BR')`); await cmd('Page.navigate', { url: BASE + '/login.html' }); await sleep(1200); }
 assert.deepEqual(await ev(`[document.documentElement.lang, document.querySelector('#lang').value, document.querySelector('#lang').options.length, document.title]`),
-  ['pt-BR', 'pt-BR', 4, 'Entrar · Brainstorm'], 'login page loads the texts and the language selector without a session');
+  ['pt-BR', 'pt-BR', 9, 'Entrar · Brainstorm'], 'login page loads the texts and the language selector without a session');
 const submitLogin = (u, p) => ev(`(() => { document.querySelector('#login-user').value = '${u}'; document.querySelector('#login-password').value = '${p}'; document.querySelector('#login-form').requestSubmit(); })()`);
 await submitLogin('e2e', 'errada'); await sleep(1600);
 assert.equal(await ev(`document.querySelector('#login-error').hidden ? '' : document.querySelector('#login-error').textContent`), 'Usuário ou senha incorretos.', 'wrong password warns');
@@ -1592,7 +1592,7 @@ assert.ok((await secMap()).children.find(c => c.text === 'cor').children.some(c 
 
 // language selector: the choice is stored, the page reloads and the texts come from the language's dictionary
 await ev(`location.hash = '#/'`); await sleep(800);
-assert.deepEqual(await ev(`[...document.querySelectorAll('#lang option')].map(o => o.textContent)`), ['Português (Brasil)', 'English', 'Español', '日本語']);
+assert.deepEqual(await ev(`[...document.querySelectorAll('#lang option')].map(o => o.textContent)`), ['Português (Brasil)', 'English', 'Español', '日本語', 'Français', '简体中文', 'Русский', 'Deutsch', "Avañe'ẽ"]);
 assert.equal(await ev(`document.querySelector('#lang').title`), 'Idioma');
 const pickLang = async (code) => {
   await ev(`(() => { window.sameDocument = true; const s = document.querySelector('#lang'); s.value = '${code}'; s.dispatchEvent(new Event('change')); })()`);
@@ -1600,7 +1600,7 @@ const pickLang = async (code) => {
   return ev(`[window.sameDocument ?? 'reloaded', localStorage.getItem('brainstorm:lang'), document.querySelector('#lang').value, document.documentElement.lang]`);
 };
 const uiTexts = () => ev(`[document.querySelector('#new-map').textContent, document.querySelector('#search').placeholder, document.querySelector('#logout-btn').title, document.querySelector('#trash summary').textContent.replace(/\\d+/, '{n}')]`);
-for (const code of ['en', 'es', 'ja']) {
+for (const code of ['en', 'es', 'ja', 'fr', 'zh-CN', 'ru', 'de', 'gn']) {
   const d = (await import(new URL(`../static/locales/${code}.js`, import.meta.url))).default;
   assert.deepEqual(await pickLang(code), ['reloaded', code, code, code], `choosing ${code} stores the choice and reloads`);
   assert.deepEqual(await uiTexts(), [d['list.newMap'], d['list.searchPlaceholder'], d['topbar.logout'], d['trash.title']], `interface in ${code} (HTML and JS-built texts)`);
