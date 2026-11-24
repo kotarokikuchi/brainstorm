@@ -142,6 +142,7 @@ kbd { font: 600 12px var(--font); border: 1px solid #c9c6d8; border-radius: 4px;
 /* Links */
 #canvas.linking, #canvas.linking .node { cursor: crosshair; }
 .link-hit { cursor: pointer; }
+.link-hit:hover { stroke: var(--c); stroke-opacity: .14; stroke-linecap: round; }
 .resize-handle { cursor: ew-resize; fill: #fff; stroke: #22a559; stroke-width: 2; }
 .link-preview, .link-target { pointer-events: none; }
 
