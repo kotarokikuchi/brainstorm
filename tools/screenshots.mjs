@@ -46,10 +46,10 @@ const node = (text, children = [], extra = {}) => ({ id: id(), text, children, .
 const branch = (side, color, text, kids) => node(text, kids.map(k => (typeof k === 'string' ? node(k) : k)), { side, color });
 
 await put('/maps/launch', { version: 0, layout: 'map', links: [], root: node('Product launch', [
-  branch('right', '#2f5bea', 'Research', ['User interviews', node('Competitors', [node('Pricing'), node('Positioning')]), 'Survey results']),
-  branch('right', '#1e8e4e', 'Product', [node('MVP scope', [node('Must have'), node('Nice to have')]), 'Beta testers', node('Roadmap', [], { url: 'https://example.com/roadmap' })]),
-  branch('right', '#c2410c', 'Risks', ['Timeline', 'Budget']),
-  branch('left', '#9333ea', 'Marketing', ['Landing page', node('Launch post', [], { comments: [{ id: 'c1', text: 'Draft by Friday', at: '2026-11-18T10:00:00Z' }] }), 'Newsletter', 'Demo video']),
+  branch('right', '#2f5bea', 'Research', [node('User interviews', [], { icons: [{ ch: '✅', side: 'left' }] }), node('Competitors', [node('Pricing'), node('Positioning')]), 'Survey results']),
+  branch('right', '#1e8e4e', 'Product', [node('MVP scope', [node('Must have', [], { icons: [{ ch: '1️⃣', side: 'left' }] }), node('Nice to have', [], { icons: [{ ch: '2️⃣', side: 'left' }] })]), 'Beta testers', node('Roadmap', [], { url: 'https://example.com/roadmap' })]),
+  branch('right', '#c2410c', 'Risks', [node('Timeline', [], { icons: [{ ch: '⚠️', side: 'right' }] }), node('Budget', [], { icons: [{ ch: '💰', side: 'right' }] })]),
+  branch('left', '#9333ea', 'Marketing', ['Landing page', node('Launch post', [], { comments: [{ id: 'c1', text: 'Draft by Friday', at: '2026-11-18T10:00:00Z' }] }), 'Newsletter', node('Demo video', [], { icons: [{ ch: '🚀', side: 'right' }] })]),
   branch('left', '#d97706', 'Team', ['Design', 'Engineering', 'Support']),
   branch('left', '#0891b2', 'Timeline', ['Private beta — March', 'Public launch — May']),
 ]) });
