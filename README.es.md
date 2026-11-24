@@ -1,12 +1,13 @@
 # Brainstorm
 
-[English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [日本語](README.ja.md)
+[English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
 Mapas mentales, pizarras de dibujo y skills (textos en Markdown para LLM, con vista previa,
 etiquetas y versiones con nombre) para uso personal, que se ejecutan en tu propia máquina.
 
 Sin dependencias: el servidor es la biblioteca estándar de Python más SQLite, y el frontend es
-JavaScript puro. La interfaz está disponible en inglés, portugués (Brasil), español y japonés.
+JavaScript puro. La interfaz está disponible en inglés, portugués (Brasil), español, japonés,
+francés, chino (simplificado), ruso, alemán y guaraní.
 
 ## Funciones
 
@@ -114,8 +115,9 @@ para funciones futuras: por ahora, nada en la aplicación llama a un LLM.
 ![Página de inicio de sesión](screenshots/es/login.png)
 
 Un inicio de sesión opcional protege la aplicación (consulta [Inicio de sesión](#inicio-de-sesión)).
-La interfaz está disponible en inglés, portugués (Brasil), español y japonés, y el idioma se cambia
-desde la barra superior y desde la página de inicio de sesión.
+La interfaz está disponible en inglés, portugués (Brasil), español, japonés, francés, chino
+(simplificado), ruso, alemán y guaraní, y el idioma se cambia desde la barra superior y desde la
+página de inicio de sesión.
 
 ## Ejecutar con Docker
 
@@ -249,8 +251,8 @@ Las pruebas de Node necesitan Node 22 o posterior; la `e2e` también necesita `g
 PATH.
 
 Las capturas de pantalla de este README se generan con datos ficticios mediante
-`node tools/screenshots.mjs es` (los mismos requisitos que la `e2e`); las del README en inglés, con
-el mismo comando sin el idioma, y las de los demás, con `pt-BR` o `ja`.
+`node tools/screenshots.mjs es` (los mismos requisitos que la `e2e`); cada README traducido tiene
+su propio conjunto, generado con el mismo comando y el código de su idioma.
 
 ## Licencia
 

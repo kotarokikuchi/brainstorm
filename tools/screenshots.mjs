@@ -1,18 +1,19 @@
 // README screenshots: own server (temp data, login on) + headless Chrome in the chosen language.
 // Usage (from the repo root): node tools/screenshots.mjs [lang] [out-dir]
-//   lang: en (default), pt-BR, es or ja; out-dir: screenshots/ for en, screenshots/<lang>/ for the others
+//   lang: en (default) or any interface language with demo data in tools/screenshots-i18n/<lang>.mjs
+//   out-dir: screenshots/ for en, screenshots/<lang>/ for the others
 // Needs Node 22+ and google-chrome on the PATH. All data is fictional; nothing leaves this machine.
 import { spawn } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { STRINGS, SKILL } from './screenshots-i18n.mjs';
 
 const lang = process.argv[2] ?? 'en';
-if (!SKILL[lang]) { console.error(`unknown language: ${lang}`); process.exit(1); }
+const { STRINGS = {}, SKILL } = await import(`./screenshots-i18n/${lang}.mjs`).catch(() => ({}));
+if (!SKILL) { console.error(`unknown language: ${lang}`); process.exit(1); }
 const outDir = process.argv[3] ?? (lang === 'en' ? 'screenshots' : join('screenshots', lang));
 // demo text in the chosen language ("board:" marks a shorter variant for the board; falls back to English)
-const tr = (s) => { const d = STRINGS[lang] ?? {}, plain = s.replace(/^board:/, ''); return d[s] ?? d[plain] ?? plain; };
+const tr = (s) => { const plain = s.replace(/^board:/, ''); return STRINGS[s] ?? STRINGS[plain] ?? plain; };
 mkdirSync(outDir, { recursive: true });
 const PORT = 8826, CDP = 9426, BASE = `http://127.0.0.1:${PORT}`, W = 1280, H = 800;
 const tmp = mkdtempSync(join(tmpdir(), 'shots-'));
@@ -40,6 +41,9 @@ await cmd('Emulation.setDeviceMetricsOverride', { width: W, height: H, deviceSca
 
 // ---------- login ----------
 await cmd('Page.navigate', { url: BASE + '/' }); await sleep(1500);
+// the stored choice sets the language even when Chrome does not know it (--lang is not enough for gn)
+await ev(`localStorage.setItem('brainstorm:lang', ${JSON.stringify(lang)})`);
+await cmd('Page.navigate', { url: BASE + '/' }); await sleep(1500);
 await ev(`document.querySelector('#login-user').value = 'demo'; document.querySelector('#login-password').value = 'a-long-demo-password'; document.activeElement.blur()`);
 await shot('login');
 await ev(`document.querySelector('#login-form').requestSubmit()`); await sleep(1500);
@@ -64,8 +68,8 @@ await put('/maps/reading', { version: 0, layout: 'list', links: [], root: node('
 
 const base = { strokeColor: '#1e1e1e', backgroundColor: 'transparent', fillStyle: 'hachure', strokeWidth: 2, strokeStyle: 'solid', roughness: 1, opacity: 100 };
 let seed = 100; const el = (type, x, y, w, h, extra = {}) => ({ id: 'e' + (++seed), type, x, y, w, h, ...base, seed: seed * 7919, ...extra });
-// estimated text width: the hand font is narrow; CJK falls back to a full-width font
-const tw = (s, size = 20) => [...s].reduce((w, c) => w + (c.codePointAt(0) > 0x2e7f ? size : size * 0.47), 0);
+// estimated text width: the hand font is narrow; Cyrillic and CJK fall back to wider fonts
+const tw = (s, size = 20) => [...s].reduce((w, c) => { const p = c.codePointAt(0); return w + size * (p > 0x2e7f ? 1 : p >= 0x400 && p <= 0x4ff ? 0.6 : 0.47); }, 0);
 const text = (x, y, s, extra = {}) => el('text', x, y, tw(tr(s)), 28, { text: tr(s), fontSize: 20, fontFamily: 'hand', textAlign: 'left', ...extra });
 // text inside a shape that starts at x0 and is w wide: hand-placed (dx) in English, centred in the other languages
 const label = (x0, w, dx, y, s, extra = {}) => text(lang === 'en' ? x0 + dx : x0 + (w - tw(tr(s))) / 2, y, s, extra);
@@ -89,7 +93,7 @@ await put('/maps/flow', { version: 0, type: 'board', title: tr('Sign-up flow'), 
 ] });
 await put('/maps/wire', { version: 0, type: 'board', title: tr('Home page wireframe'), elements: [el('rectangle', 300, 120, 400, 240)] });
 
-const [skillV1, skillV2] = SKILL[lang];
+const [skillV1, skillV2] = SKILL;
 await put('/maps/review', { version: 0, type: 'skill', title: tr('Code review'), tags: ['review', 'engineering'].map(tr), content: skillV1 });
 await post('/maps/review/history', { label: tr('v1 – first draft') });
 await put('/maps/review', { version: 1, type: 'skill', title: tr('Code review'), tags: ['review', 'engineering', 'security'].map(tr), content: skillV2 });
@@ -102,7 +106,6 @@ for (const [pid, body] of [['anthropic', { key: 'sk-ant-demo-000000000000a9F2', 
 await put('/settings/backup', { endpoint: 'https://s3.eu-central-2.wasabisys.com', region: 'eu-central-2', bucket: 'my-brainstorm-backups', prefix: 'brainstorm/', accessKey: 'DEMOACCESSKEY0000', secretKey: 'demo-secret-key-0000000000000000QRST', interval: 24, keep: 14, enabled: false });
 
 // ---------- screens ----------
-await ev(`localStorage.setItem('brainstorm:lang', ${JSON.stringify(lang)})`);
 await cmd('Page.navigate', { url: BASE + '/' }); await sleep(1800);
 await shot('list');
 
