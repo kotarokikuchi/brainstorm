@@ -416,12 +416,14 @@ test('effectiveShape: defaults per depth, box when styled, explicit shape wins',
   const n = (extra = {}) => ({ shape: null, color: null, ...extra });
   assert.equal(effectiveShape(n(), 0), 'none');
   assert.equal(effectiveShape(n(), 1), 'pill');
-  assert.equal(effectiveShape(n(), 2), 'underline');
+  assert.equal(effectiveShape(n(), 2), 'rounded');
+  assert.equal(effectiveShape(n(), 3), 'underline');
   assert.equal(effectiveShape(n({ borderColor: '#e5383b' }), 2), 'rounded');
   assert.equal(effectiveShape(n({ color: '#2f5bea' }), 3), 'rounded');
   assert.equal(effectiveShape(n({ fillNone: true }), 2), 'rounded');
   assert.equal(effectiveShape(n({ borderWidth: 'thick' }), 0), 'rounded');
   assert.equal(effectiveShape(n({ shape: 'underline', color: '#2f5bea' }), 2), 'underline');
+  assert.equal(effectiveShape(n({ shape: 'underline' }), 2), 'underline');
   assert.equal(effectiveShape(n({ shape: 'cloud' }), 2), 'cloud');
   assert.equal(effectiveShape(n({ image: { id: 'x', w: 1, h: 1 } }), 2), 'rounded');
 });

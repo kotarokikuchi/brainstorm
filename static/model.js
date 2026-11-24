@@ -11,11 +11,12 @@ export const uid = () =>
 // ---- Style ----
 
 // drawn shape: the chosen one; otherwise the level default (root without a box, 1st level pill,
-// the rest underlined) — but any colour/border/"no fill" on a shapeless node turns it into a box
+// 2nd level open box with the branch colour as border, the rest underlined) — but any
+// colour/border/"no fill" on a shapeless node turns it into a box
 export function effectiveShape(n, depth) {
   if (n.shape) return n.shape;
   if (depth === 1) return 'pill';
-  if (n.color || n.fillNone || n.borderColor || n.borderWidth || n.borderStyle || n.image) return 'rounded';
+  if (depth === 2 || n.color || n.fillNone || n.borderColor || n.borderWidth || n.borderStyle || n.image) return 'rounded';
   return depth === 0 ? 'none' : 'underline';
 }
 
@@ -482,7 +483,7 @@ export function edgePath(layoutName, a, b) {
   if (layoutName === 'list') {
     return `M${a.x + 12},${a.y + a.h} V${b.y + b.h / 2} H${b.x}`;
   }
-  // underlined nodes (depth ≥ 2, no shape) connect from the bottom line
+  // underlined nodes (depth ≥ 3, no shape) connect from the bottom line
   const anchorY = (n) => (n.shape === 'underline' ? n.y + n.h : n.y + n.h / 2);
   const right = b.x >= a.x + a.w / 2;
   const x1 = right ? a.x + a.w : a.x, y1 = anchorY(a);
