@@ -1315,7 +1315,8 @@ function drawLink(k) {
     'marker-start': markerUrl(k.startMarker, color), 'marker-end': markerUrl(k.endMarker ?? 'arrow', color),
   }, viewport);
   if (k.label) drawLinkLabel(k, a, b, color);
-  const hit = el('path', { d, class: 'link-hit', fill: 'none', stroke: 'transparent', 'stroke-width': 14 }, viewport);
+  // wide transparent stroke: the click area, and (style.css) a halo in the link's colour under the pointer
+  const hit = el('path', { d, class: 'link-hit', fill: 'none', stroke: 'transparent', 'stroke-width': 14, style: `--c:${color}` }, viewport);
   hit.addEventListener('click', (e) => { e.stopPropagation(); if (selectedLink !== k.id) closeLinkPops(); selectedLink = k.id; render(); });
   if (sel) drawBendHandle(k, a, b, d);
 }
