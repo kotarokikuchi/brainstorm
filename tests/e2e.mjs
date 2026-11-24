@@ -630,6 +630,29 @@ assert.equal((await orcNode()).url, undefined, 'remove the link');
 await ev(`document.activeElement.blur()`);
 await key('Escape');
 
+// emoji icons on the node: added on the right by default, on the left after choosing it; a second click removes; "remove" clears
+await clickNode('Orçamento');
+await ev(`document.querySelector('#icon-btn').click()`);
+assert.equal(await ev(`!document.querySelector('#icon-pop').hidden`), true, 'icon panel opens');
+await ev(`document.querySelector('#icon-grid button').click()`);
+await sleep(900);
+let icons = (await orcNode()).icons;
+assert.equal(icons.length, 1); assert.equal(icons[0].side, 'right', 'first icon goes to the right');
+assert.equal(await ev(`${orcG}.querySelectorAll('.node-icon').length`), 1, 'icon drawn on the node');
+await ev(`document.querySelector('#icon-side [data-value="left"]').click()`);
+await ev(`document.querySelectorAll('#icon-grid button')[5].click()`);
+await sleep(900);
+icons = (await orcNode()).icons;
+assert.deepEqual(icons.map(i => i.side), ['right', 'left'], 'second icon goes to the left');
+await ev(`document.querySelector('#icon-grid button').click()`);
+await sleep(900);
+assert.equal((await orcNode()).icons.length, 1, 'clicking an applied icon removes it');
+await ev(`document.querySelector('#icon-remove').click()`);
+await sleep(900);
+assert.equal((await orcNode()).icons, undefined, 'remove all icons');
+await ev(`document.querySelector('#icon-side [data-value="right"]').click()`);
+await key('Escape');
+
 // focus mode: Ctrl+. shows only the branch; Esc leaves; "Focar neste ramo" menu; "Sair do foco" button
 await clickNode('Cronograma');
 await key('.', 2);

@@ -31,7 +31,7 @@ subfolders.
 A keyboard-driven mind map editor: `Tab` adds a subtopic, `Enter` a sibling, and the arrow keys
 move around.
 
-- **Topics:** text, colour, shape, border and line styles, images, attachments, comments and a web
+- **Topics:** text, colour, shape, border and line styles, emoji icons, images, attachments, comments and a web
   link per topic; branches collapse and expand, and drag and drop reorganises them.
 - **Links between topics:** connect any two topics with a curved connection that has its own colour
   and end markers.

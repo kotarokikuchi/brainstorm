@@ -237,6 +237,10 @@ export function sanitizeBranch(b) {
   for (const k of BRANCH_STRINGS) if (n[k] != null && typeof n[k] !== 'string') delete n[k];
   if (n.width != null && !(Number.isFinite(n.width) && n.width > 0)) delete n.width;
   if (n.image != null && !(isObj(n.image) && typeof n.image.id === 'string' && FILE_ID.test(n.image.id))) delete n.image;
+  if (n.icons != null) {
+    const ok = Array.isArray(n.icons) ? n.icons.filter(i => isObj(i) && typeof i.ch === 'string' && i.ch.length <= 8 && (i.side === 'left' || i.side === 'right')) : [];
+    if (ok.length) n.icons = ok; else delete n.icons;
+  }
   for (const k of ['attachments', 'comments']) {
     if (n[k] == null) continue;
     const ok = Array.isArray(n[k]) ? n[k].filter(isObj) : [];

@@ -117,6 +117,7 @@ export default {
   'map.toolbar.style': '色と形',  // "colour and shape"
   'map.toolbar.text': 'テキストのスタイル',
   'map.toolbar.image': '画像',
+  'map.toolbar.icons': 'アイコン',
   'map.toolbar.attachments': '添付ファイル',
   'map.toolbar.comments': 'コメント (Alt+Shift+C)',
   'map.toolbar.delete': '削除 (Del)',
@@ -152,6 +153,9 @@ export default {
   'map.image.drop': 'ここに画像をドロップ、またはクリックして選択',
   'map.image.formats': 'PNG、JPG、GIF、WEBP・最大 20 MB',
   'map.image.remove': '画像を削除',
+  'map.icons.left': '左',
+  'map.icons.right': '右',
+  'map.icons.remove': 'アイコンを削除',
   'map.image.addError': '画像を追加できませんでした：{error}',
 
   // ---- Map: topic attachments ----
