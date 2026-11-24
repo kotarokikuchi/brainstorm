@@ -546,13 +546,20 @@ function imageSize(image, width) {
 
 const ICON_W = 26;  // icons inside the node (comment, link)
 const inlineIcons = (n) => (n.comments?.length ? 1 : 0) + (n.url ? 1 : 0);
+// emoji icons chosen by the user, on either side of the text
+const NODE_ICONS = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '✅', '❌', '⚠️', '❓', '❗', '🔴', '🟡', '🟢', '🔵', '⏳', '🚧', '🔒', '🚩', '🏁', '🎯', '📌', '⭐', '💡', '🔥', '❤️', '👍', '👎', '😀', '😐', '😟', '🤔', '📅', '⏰', '📎', '📁', '📝', '💰', '📊', '📈', '📉', '🛒', '🏠', '🚗', '✈️', '📞', '✉️', '🔧', '🐛', '🚀', '🎓', '👤', '👥', '🌐', '🎵', '📷', '🧩'];
+const EMOJI_W = 24;
+const sideIcons = (n, side) => (n.icons ?? []).filter(i => i.side === side);
+// space taken on each side of the text: emoji on the left; emoji plus comment/link icons on the right
+const leftW = (n) => sideIcons(n, 'left').length * EMOJI_W;
+const rightW = (n) => sideIcons(n, 'right').length * EMOJI_W + inlineIcons(n) * ICON_W;
 
 function measure(n, depth) {
-  const { width, image } = n, icons = inlineIcons(n), scale = SIZE_SCALE[n.textSize] ?? 1;
-  const lines = linesFor(n, depth, width && width - icons * ICON_W), d = lvl(depth), img = imageSize(image, width);
+  const { width, image } = n, icons = leftW(n) + rightW(n), scale = SIZE_SCALE[n.textSize] ?? 1;
+  const lines = linesFor(n, depth, width && width - icons), d = lvl(depth), img = imageSize(image, width);
   const textW = Math.max(30, ...lines.map(l => ctx.measureText(l).width));
   return {
-    w: Math.max(width ?? 0, textW + PAD[d] + icons * ICON_W, img ? img.w + 16 : 0),
+    w: Math.max(width ?? 0, textW + PAD[d] + icons, img ? img.w + 16 : 0),
     h: Math.round(BASE_H[d] * scale) + (lines.length - 1) * Math.round(LINE_H[d] * scale) + (img ? img.h + 8 : 0),
   };
 }
@@ -653,18 +660,18 @@ function drawNode(b) {
   const img = imageSize(n.image, n.width);
   if (img) el('image', { href: fileUrl(n.image.id), x: b.x + (b.w - img.w) / 2, y: b.y + 8, width: img.w, height: img.h }, g);
   const top = img ? img.h + 8 : 0, cy = b.y + top + (b.h - top) / 2;  // centre of the text area
-  const icon = inlineIcons(n) * ICON_W, tx = b.x + (b.w - icon) / 2;  // text centred in the space without the icons
-  if (icon) drawInlineIcons(b, cy, g, n);
+  const L = leftW(n), R = rightW(n), tx = b.x + L + (b.w - L - R) / 2;  // text centred in the space without the icons
   const t = el('text', {
     x: tx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central',
     fill: hexColor(n.textColor) || (solid ? textOn(b.color) : '#1d1d2b'), style: `font: ${fontFor(b.depth, n)}`,
   }, g);
-  const lines = editing?.id === b.id ? [''] : linesFor(n, b.depth, n.width && n.width - inlineIcons(n) * ICON_W);
+  const lines = editing?.id === b.id ? [''] : linesFor(n, b.depth, n.width && n.width - L - R);
   if (lines.length === 1) t.textContent = lines[0];
   else {
     const lh = Math.round(LINE_H[lvl(b.depth)] * (SIZE_SCALE[n.textSize] ?? 1)), y0 = cy - (lines.length - 1) * lh / 2;
     lines.forEach((line, i) => { el('tspan', { x: tx, y: y0 + i * lh }, t).textContent = line; });
   }
+  if (L || R) drawInlineIcons(b, cy, g, n);  // after the text: the node's textContent still starts with its text
   if (b.id === selected && !selectedLink) {
     el('rect', { class: 'selected-ring', x: b.x - 4, y: b.y - 4, width: b.w + 8, height: b.h + 8, rx: 8 }, g);
   }
@@ -761,8 +768,9 @@ function startEdit(id, isNew, initial) {
 function placeInput() {
   const b = boxes.find(b => b.id === editing.id);
   if (!b) return;
-  const w = Math.max(b.w, 140) * view.k;
-  input.style.left = `${view.x + (b.x + b.w / 2) * view.k - w / 2}px`;
+  const n = findNode(map.root, b.id).node, L = leftW(n), R = rightW(n);
+  const w = Math.max(b.w - L - R, 140) * view.k;
+  input.style.left = `${view.x + (b.x + L + (b.w - L - R) / 2) * view.k - w / 2}px`;
   input.style.top = `${view.y + b.y * view.k}px`;
   input.style.width = `${w}px`;
   input.style.height = `${b.h * view.k}px`;
@@ -956,9 +964,9 @@ window.addEventListener('resize', render);
 
 // ---------- Floating controls: bar, style, "+" ----------
 const toolbar = $('#toolbar'), stylePop = $('#style-pop'), nodeMenu = $('#node-menu'), imagePop = $('#image-pop'), attachPop = $('#attach-pop'), hints = $('#hints');
-const commentPop = $('#comment-pop'), textPop = $('#text-pop'), urlPop = $('#url-pop');
+const commentPop = $('#comment-pop'), textPop = $('#text-pop'), urlPop = $('#url-pop'), iconPop = $('#icon-pop');
 // panels attached to the selected node: only one open at a time
-const nodePops = [stylePop, nodeMenu, imagePop, attachPop, commentPop, textPop, urlPop];
+const nodePops = [stylePop, nodeMenu, imagePop, attachPop, commentPop, textPop, urlPop, iconPop];
 function closeNodePops() { for (const p of nodePops) p.hidden = true; }
 function openNodePop(pop) {
   const show = pop.hidden;
@@ -1057,6 +1065,10 @@ function placeOverlays() {
   below(commentPop, sx(b.x + b.w / 2) - 160);
   below(textPop, sx(b.x + b.w / 2) - 140);
   below(urlPop, sx(b.x + b.w / 2) - 170);
+  below(iconPop, sx(b.x + b.w / 2) - 140);
+  $('#icon-btn').classList.toggle('active', !iconPop.hidden);
+  $('#icon-remove').hidden = !n.icons?.length;
+  for (const t of iconPop.querySelectorAll('#icon-grid button')) t.classList.toggle('active', !!n.icons?.some(i => i.ch === t.textContent));
   $('#url-btn').classList.toggle('active', !urlPop.hidden);
   $('#url-remove').hidden = !n.url;
   $('#text-btn').classList.toggle('active', !textPop.hidden);
@@ -1833,6 +1845,9 @@ function drawInlineIcons(b, cy, g, n) {
     // revalidates on open: the map comes from a file and may have been edited by hand
     icon('url-icon', '#i-link', () => { const u = safeUrl(n.url); if (u) window.open(u, '_blank', 'noopener,noreferrer'); });
   }
+  const emoji = (ch, cx) => { el('text', { class: 'node-icon', x: cx, y: cy, 'text-anchor': 'middle', 'dominant-baseline': 'central', style: 'font-size:16px' }, g).textContent = ch; };
+  for (const i of sideIcons(n, 'right')) { x -= EMOJI_W; emoji(i.ch, x + EMOJI_W / 2); }
+  sideIcons(n, 'left').forEach((i, k) => emoji(i.ch, b.x + 6 + k * EMOJI_W + EMOJI_W / 2));
 }
 
 function fillCommentList(n) {
@@ -1890,6 +1905,30 @@ textPop.addEventListener('click', (e) => {
   if (t) return toggleText(t.dataset.toggle);
   const btn = e.target.closest('[data-value]'), group = btn?.parentElement.closest('[data-prop]');
   if (btn && group) setStyle({ [group.dataset.prop]: btn.dataset.value || null });
+});
+
+// ---------- Node icons (emoji) ----------
+let iconSide = 'right';
+$('#icon-grid').replaceChildren(...NODE_ICONS.map(ch => { const b = document.createElement('button'); b.type = 'button'; b.textContent = ch; return b; }));
+$('#icon-btn').onclick = () => openNodePop(iconPop);
+iconPop.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+iconPop.addEventListener('click', (e) => {
+  const btn = e.target.closest('button');
+  if (!btn) return;
+  if (btn.parentElement.id === 'icon-side') {
+    iconSide = btn.dataset.value;
+    for (const t of iconPop.querySelectorAll('#icon-side button')) t.classList.toggle('active', t === btn);
+    return;
+  }
+  const n = findNode(map.root, selected).node;
+  if (btn.id === 'icon-remove') return mutate(() => { delete n.icons; });
+  // clicking an icon already on the node removes it; otherwise it is added on the chosen side
+  const ch = btn.textContent;
+  mutate(() => {
+    const cur = n.icons ?? [], rest = cur.filter(i => i.ch !== ch);
+    if (rest.length === cur.length) rest.push({ ch, side: iconSide });
+    if (rest.length) n.icons = rest; else delete n.icons;
+  });
 });
 
 // ---------- Link (URL) on a node ----------

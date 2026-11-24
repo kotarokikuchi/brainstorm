@@ -634,6 +634,12 @@ test('colour validators accept only hex strings', () => {
   assert.equal(safeColor('currentColor'), 'currentColor');
 });
 
+test('sanitizeBranch keeps well-formed node icons and drops the rest', () => {
+  const b = sanitizeBranch({ text: 'a', children: [], icons: [{ ch: '⭐', side: 'left' }, { ch: 5, side: 'right' }, { ch: '✅', side: 'up' }, 'x'] });
+  assert.deepEqual(b.icons, [{ ch: '⭐', side: 'left' }]);
+  assert.equal('icons' in sanitizeBranch({ text: 'a', children: [], icons: 'nope' }), false);
+});
+
 test('sanitizeBranch drops badly typed style fields and keeps the rest', () => {
   const b = sanitizeBranch({ text: 'a', children: [{ text: 'b', children: [], shape: 'rect', color: 5 }] });
   assert.deepEqual(b, { text: 'a', children: [{ text: 'b', children: [], shape: 'rect' }] });

@@ -175,6 +175,11 @@ kbd { font: 600 12px var(--font); border: 1px solid #c9c6d8; border-radius: 4px;
 
 /* Node image */
 #image-pop { flex-direction: column; align-items: stretch; width: 280px; padding: 12px; }
+#icon-pop { flex-direction: column; align-items: stretch; width: 280px; padding: 12px; gap: 8px; }
+#icon-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; }
+#icon-grid button { border: none; background: none; font-size: 20px; line-height: 1; padding: 4px 0; border-radius: 6px; }
+#icon-grid button.active { background: #e8eefe; box-shadow: 0 0 0 1px var(--accent); }
+#icon-btn .emoji { font-size: 16px; line-height: 1; }
 .drop { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 22px 12px; border: 1.5px dashed #cfcbe0; border-radius: 12px; text-align: center; cursor: pointer; color: var(--ink); }
 .drop.over, .drop:hover { border-color: var(--accent); background: #f4f6ff; }
 .drop svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }

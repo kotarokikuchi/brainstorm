@@ -117,6 +117,7 @@ export default {
   'map.toolbar.style': 'Cor e forma',
   'map.toolbar.text': 'Estilo do texto',
   'map.toolbar.image': 'Imagem',
+  'map.toolbar.icons': 'Ícones',
   'map.toolbar.attachments': 'Anexos',
   'map.toolbar.comments': 'Comentários (Alt+Shift+C)',
   'map.toolbar.delete': 'Apagar (Del)',
@@ -152,6 +153,9 @@ export default {
   'map.image.drop': 'Solte a imagem aqui ou clique para escolher',
   'map.image.formats': 'PNG, JPG, GIF ou WEBP · até 20 MB',
   'map.image.remove': 'Remover imagem',
+  'map.icons.left': 'Esquerda',
+  'map.icons.right': 'Direita',
+  'map.icons.remove': 'Remover ícones',
   'map.image.addError': 'Não foi possível adicionar a imagem: {error}',
 
   // ---- Map: topic attachments ----
