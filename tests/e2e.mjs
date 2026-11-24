@@ -111,6 +111,12 @@ await sleep(900); await cmd('Page.reload'); await sleep(1500);
 await key('ArrowRight');
 const sel = await ev(`document.querySelector('.selected-ring').parentNode.dataset.id`);
 assert.notEqual(sel, (await getMap()).root.id, 'arrow moved the selection');
+// a node navigated to outside the canvas is brought into view
+await ev(`document.querySelector('#canvas').dispatchEvent(new WheelEvent('wheel', { deltaY: -3000, clientX: 0, clientY: 0, bubbles: true, cancelable: true }))`);
+await key('ArrowRight');
+const onScreen = await ev(`(() => { const r = document.querySelector('.selected-ring').parentNode.getBoundingClientRect(), c = document.querySelector('#canvas').getBoundingClientRect(); return r.left >= c.left && r.right <= c.right && r.top >= c.top && r.bottom <= c.bottom; })()`);
+assert.ok(onScreen, 'arrow navigation keeps the selected node on screen');
+await ev(`document.querySelector('#zoom-fit').click()`);
 const before = (await texts()).length;
 await ev(`(() => { const g=[...document.querySelectorAll('.node')].find(g=>g.textContent.startsWith('Cronograma')); g.dispatchEvent(new MouseEvent('click',{bubbles:true})); })()`);
 await key(' ');

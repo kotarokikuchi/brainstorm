@@ -879,6 +879,7 @@ document.addEventListener('keydown', (ev) => {
   } else if (key.startsWith('Arrow')) {
     ev.preventDefault();
     select(navigate(map, boxes, selected, key.slice(5).toLowerCase()));
+    reveal(selected);
   } else if (key === ' ') {
     ev.preventDefault();
     actions.collapse();
@@ -1125,6 +1126,18 @@ function zoomAt(factor, cx, cy) {
   render();
 }
 const zoomCenter = (factor) => zoomAt(factor, svg.clientWidth / 2, svg.clientHeight / 2);
+
+// a node outside the canvas is centred so the selection never leaves the field of view
+function reveal(id) {
+  const b = boxes.find(n => n.id === id);
+  if (!b) return;
+  const W = svg.clientWidth, H = svg.clientHeight;
+  const x = view.x + b.x * view.k, y = view.y + b.y * view.k;
+  if (x >= 0 && y >= 0 && x + b.w * view.k <= W && y + b.h * view.k <= H) return;
+  view.x = W / 2 - (b.x + b.w / 2) * view.k;
+  view.y = H / 2 - (b.y + b.h / 2) * view.k;
+  render();
+}
 
 function fitView(maxK = 1) {
   if (!boxes.length) return;
