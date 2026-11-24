@@ -1159,11 +1159,30 @@ function reveal(id) {
   const b = boxes.find(n => n.id === id);
   if (!b) return;
   const W = svg.clientWidth, H = svg.clientHeight;
-  const x = view.x + b.x * view.k, y = view.y + b.y * view.k;
+  // during a glide, what counts is where the view is heading
+  const x = (glide?.x ?? view.x) + b.x * view.k, y = (glide?.y ?? view.y) + b.y * view.k;
   if (x >= 0 && y >= 0 && x + b.w * view.k <= W && y + b.h * view.k <= H) return;
-  view.x = W / 2 - (b.x + b.w / 2) * view.k;
-  view.y = H / 2 - (b.y + b.h / 2) * view.k;
-  render();
+  panTo(W / 2 - (b.x + b.w / 2) * view.k, H / 2 - (b.y + b.h / 2) * view.k);
+}
+
+// moves the view to (x, y) smoothly; at once for whoever asked the system for less motion
+const GLIDE_MS = 250;
+let glide = null;  // {x, y}: target of the running animation
+function panTo(x, y) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { glide = null; view.x = x; view.y = y; render(); return; }
+  const x0 = view.x, y0 = view.y, k0 = view.k, t0 = performance.now(), mine = glide = { x, y };
+  let lastX = x0, lastY = y0;
+  const step = (now) => {
+    // a newer glide took over, or something else moved the view (drag, zoom, another document): this one stops
+    if (glide !== mine) return;
+    if (view.x !== lastX || view.y !== lastY || view.k !== k0) { glide = null; return; }
+    const p = Math.min(1, (now - t0) / GLIDE_MS), e = 1 - (1 - p) ** 3;  // ease-out
+    view.x = lastX = x0 + (x - x0) * e;
+    view.y = lastY = y0 + (y - y0) * e;
+    render();
+    if (p < 1) requestAnimationFrame(step); else glide = null;
+  };
+  requestAnimationFrame(step);
 }
 
 function fitView(maxK = 1) {
