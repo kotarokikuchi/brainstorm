@@ -661,6 +661,12 @@ test('layout and branchColor ignore colours that are not hex', () => {
   assert.equal(branchColor(map.root, 'g'), '#222');
 });
 
+test('toMarkdown writes the node icons around the text, by side', () => {
+  const icons = [{ ch: '✅', side: 'left' }, { ch: '1️⃣', side: 'right' }, { ch: '⭐', side: 'left' }];
+  const md = toMarkdown({ root: { text: 'T', icons: [{ ch: '🎯', side: 'right' }], children: [{ text: 'a', url: 'https://x.io/', icons, children: [] }, { text: 'b', icons: [{ ch: '<b>', side: 'left' }], children: [] }] } });
+  assert.equal(md, '# T 🎯\n\n- ✅ ⭐ [a](https://x.io/) 1️⃣\n- \\<b\\> b\n');
+});
+
 test('toMarkdown escapes HTML and keeps each topic on one line', () => {
   const md = toMarkdown({ root: { text: 'T', children: [{ text: 'x\n\n<script>alert(2)</script>', children: [] }, { text: '![i](u) & 1', children: [] }] } });
   assert.equal(md, '# T\n\n- x \\<script\\>alert(2)\\</script\\>\n- \\!\\[i\\](u) \\& 1\n');

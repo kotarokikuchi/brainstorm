@@ -2011,7 +2011,8 @@ function renderOutline() {
     const input = document.createElement('input');
     input.value = n.text;
     input.dataset.id = n.id;
-    row.append(bullet, input);
+    const icons = (side) => sideIcons(n, side).map(i => { const s = document.createElement('span'); s.className = 'node-icon'; s.textContent = i.ch; return s; });
+    row.append(bullet, ...icons('left'), input, ...icons('right'));
     li.append(row);
     if (n.children.length && !n.collapsed) {
       const ul = document.createElement('ul');
