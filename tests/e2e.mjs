@@ -113,7 +113,11 @@ const sel = await ev(`document.querySelector('.selected-ring').parentNode.datase
 assert.notEqual(sel, (await getMap()).root.id, 'arrow moved the selection');
 // a node navigated to outside the canvas is brought into view
 await ev(`document.querySelector('#canvas').dispatchEvent(new WheelEvent('wheel', { deltaY: -3000, clientX: 0, clientY: 0, bubbles: true, cancelable: true }))`);
+// ...and the view glides there: the viewport passes through intermediate positions instead of jumping
+await ev(`(() => { window.__steps = new Set(); new MutationObserver(() => window.__steps.add(document.querySelector('#viewport').getAttribute('transform'))).observe(document.querySelector('#viewport'), { attributeFilter: ['transform'] }); })()`);
 await key('ArrowRight');
+await sleep(700);
+assert.ok(await ev(`window.__steps.size`) > 3, 'centring is animated: ' + await ev(`window.__steps.size`) + ' positions');
 const onScreen = await ev(`(() => { const r = document.querySelector('.selected-ring').parentNode.getBoundingClientRect(), c = document.querySelector('#canvas').getBoundingClientRect(); return r.left >= c.left && r.right <= c.right && r.top >= c.top && r.bottom <= c.bottom; })()`);
 assert.ok(onScreen, 'arrow navigation keeps the selected node on screen');
 await ev(`document.querySelector('#zoom-fit').click()`);
