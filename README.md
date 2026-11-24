@@ -231,7 +231,8 @@ node tests/e2e.mjs                  # end to end in headless Chrome (~4 min)
 The Node tests need Node 22 or newer; the `e2e` also needs `google-chrome` on the PATH.
 
 The screenshots in this README are generated with fictional data by
-`node tools/screenshots.mjs` (same requirements as the `e2e`).
+`node tools/screenshots.mjs` (same requirements as the `e2e`); the ones in the translated READMEs
+by `node tools/screenshots.mjs pt-BR`, `es` or `ja`.
 
 ## License
 

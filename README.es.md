@@ -12,7 +12,7 @@ JavaScript puro. La interfaz está disponible en inglés, portugués (Brasil), e
 
 ### Documentos y carpetas
 
-![Lista de documentos con carpetas, etiquetas, búsqueda y ordenación](screenshots/list.png)
+![Lista de documentos con carpetas, etiquetas, búsqueda y ordenación](screenshots/es/list.png)
 
 La página de inicio muestra todo lo que tienes: mapas mentales, pizarras y skills, organizados en
 carpetas y subcarpetas.
@@ -28,7 +28,7 @@ carpetas y subcarpetas.
 
 ### Mapas mentales
 
-![Mapa mental con ramas de colores, iconos de emoji, un comentario y un enlace](screenshots/map.png)
+![Mapa mental con ramas de colores, iconos de emoji, un comentario y un enlace](screenshots/es/map.png)
 
 Un editor de mapas mentales pensado para el teclado: `Tab` añade un subtema, `Enter` un tema hermano
 y las flechas te mueven por el mapa.
@@ -49,15 +49,15 @@ y las flechas te mueven por el mapa.
 
 Tres diseños entre los que puedes cambiar en cualquier momento (mapa, organigrama y lista):
 
-![El mismo editor con el diseño de organigrama](screenshots/map-org.png)
+![El mismo editor con el diseño de organigrama](screenshots/es/map-org.png)
 
 El modo esquema muestra el mismo mapa como una lista con sangría editable:
 
-![Modo esquema](screenshots/outline.png)
+![Modo esquema](screenshots/es/outline.png)
 
 ### Pizarras
 
-![Pizarra con formas dibujadas a mano, flechas, notas adhesivas y el panel de estilo](screenshots/board.png)
+![Pizarra con formas dibujadas a mano, flechas, notas adhesivas y el panel de estilo](screenshots/es/board.png)
 
 Una pizarra con aspecto de dibujo a mano, para diagramas y bocetos.
 
@@ -74,7 +74,7 @@ Una pizarra con aspecto de dibujo a mano, para diagramas y bocetos.
 
 ### Skills
 
-![Editor de skills: Markdown a la izquierda, vista previa en vivo a la derecha](screenshots/skill.png)
+![Editor de skills: Markdown a la izquierda, vista previa en vivo a la derecha](screenshots/es/skill.png)
 
 Los skills son archivos Markdown pensados para usarse como instrucciones para LLM: una biblioteca
 personal de prompts y procedimientos.
@@ -89,11 +89,11 @@ personal de prompts y procedimientos.
 Cualquier versión se puede comparar con el texto actual, línea por línea, y restaurar (el texto
 actual pasa antes al historial):
 
-![Comparación de una versión guardada con el texto actual](screenshots/skill-versions.png)
+![Comparación de una versión guardada con el texto actual](screenshots/es/skill-versions.png)
 
 ### Copia de seguridad automática
 
-![Configuración de la copia de seguridad con la lista de copias en el bucket](screenshots/settings-backup.png)
+![Configuración de la copia de seguridad con la lista de copias en el bucket](screenshots/es/settings-backup.png)
 
 Hace una copia de seguridad de la base de datos y de los adjuntos en Wasabi o en cualquier otro
 almacenamiento compatible con S3, de forma programada y solo cuando algo ha cambiado. Restaurar
@@ -102,7 +102,7 @@ requiere dos clics, hace antes una copia del estado actual y es todo o nada. Má
 
 ### Claves de API de LLM
 
-![Configuración de LLM: una tarjeta por proveedor, con el predeterminado resaltado](screenshots/settings-llm.png)
+![Configuración de LLM: una tarjeta por proveedor, con el predeterminado resaltado](screenshots/es/settings-llm.png)
 
 Guarda claves de API de Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter o un servidor
 compatible con OpenAI, con un modelo predeterminado por proveedor y un proveedor predeterminado. Las
@@ -111,7 +111,7 @@ para funciones futuras: por ahora, nada en la aplicación llama a un LLM.
 
 ### Inicio de sesión e idiomas
 
-![Página de inicio de sesión](screenshots/login.png)
+![Página de inicio de sesión](screenshots/es/login.png)
 
 Un inicio de sesión opcional protege la aplicación (consulta [Inicio de sesión](#inicio-de-sesión)).
 La interfaz está disponible en inglés, portugués (Brasil), español y japonés, y el idioma se cambia
@@ -249,7 +249,8 @@ Las pruebas de Node necesitan Node 22 o posterior; la `e2e` también necesita `g
 PATH.
 
 Las capturas de pantalla de este README se generan con datos ficticios mediante
-`node tools/screenshots.mjs` (los mismos requisitos que la `e2e`).
+`node tools/screenshots.mjs es` (los mismos requisitos que la `e2e`); las del README en inglés, con
+el mismo comando sin el idioma, y las de los demás, con `pt-BR` o `ja`.
 
 ## Licencia
 
