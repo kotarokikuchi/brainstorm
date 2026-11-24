@@ -12,7 +12,7 @@ puro. A interface está disponível em inglês, português (Brasil), espanhol e 
 
 ### Documentos e pastas
 
-![Lista de documentos com pastas, tags, busca e ordenação](screenshots/list.png)
+![Lista de documentos com pastas, tags, busca e ordenação](screenshots/pt-BR/list.png)
 
 A página inicial lista tudo o que você tem: mapas mentais, quadros e skills, organizados em pastas
 e subpastas.
@@ -28,7 +28,7 @@ e subpastas.
 
 ### Mapas mentais
 
-![Mapa mental com ramos coloridos, ícones de emoji, um comentário e um link](screenshots/map.png)
+![Mapa mental com ramos coloridos, ícones de emoji, um comentário e um link](screenshots/pt-BR/map.png)
 
 Um editor de mapas mentais guiado pelo teclado: `Tab` cria um tópico filho, `Enter` um irmão, e as
 setas navegam pelo mapa.
@@ -47,15 +47,15 @@ setas navegam pelo mapa.
 
 Três layouts, que podem ser trocados a qualquer momento — mapa, organograma e lista:
 
-![O mesmo editor no layout de organograma](screenshots/map-org.png)
+![O mesmo editor no layout de organograma](screenshots/pt-BR/map-org.png)
 
 O modo outline mostra o mesmo mapa como uma lista indentada editável:
 
-![Modo outline](screenshots/outline.png)
+![Modo outline](screenshots/pt-BR/outline.png)
 
 ### Quadros
 
-![Quadro com formas desenhadas à mão, setas, notas adesivas e o painel de estilo](screenshots/board.png)
+![Quadro com formas desenhadas à mão, setas, notas adesivas e o painel de estilo](screenshots/pt-BR/board.png)
 
 Um quadro branco com aparência de desenho à mão, para diagramas e esboços.
 
@@ -69,7 +69,7 @@ Um quadro branco com aparência de desenho à mão, para diagramas e esboços.
 
 ### Skills
 
-![Editor de skill: Markdown à esquerda, preview ao vivo à direita](screenshots/skill.png)
+![Editor de skill: Markdown à esquerda, preview ao vivo à direita](screenshots/pt-BR/skill.png)
 
 Os skills são arquivos Markdown feitos para servir de instruções para LLMs — uma biblioteca pessoal
 de prompts e procedimentos.
@@ -83,11 +83,11 @@ de prompts e procedimentos.
 Qualquer versão pode ser comparada com o texto atual, linha a linha, e restaurada (antes, o texto
 atual vai para o histórico):
 
-![Comparação de uma versão salva com o texto atual](screenshots/skill-versions.png)
+![Comparação de uma versão salva com o texto atual](screenshots/pt-BR/skill-versions.png)
 
 ### Backup automático
 
-![Configurações de backup com a lista de backups no bucket](screenshots/settings-backup.png)
+![Configurações de backup com a lista de backups no bucket](screenshots/pt-BR/settings-backup.png)
 
 Faz backup do banco de dados e dos anexos no Wasabi ou em qualquer outro storage compatível com S3,
 de forma agendada e só quando algo mudou. Restaurar leva dois cliques, faz antes um backup do
@@ -96,7 +96,7 @@ estado atual e é tudo ou nada. Detalhes em
 
 ### Chaves de API de LLM
 
-![Configurações de LLM: um cartão por provedor, com o padrão em destaque](screenshots/settings-llm.png)
+![Configurações de LLM: um cartão por provedor, com o padrão em destaque](screenshots/pt-BR/settings-llm.png)
 
 Guarda chaves de API da Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter ou de um servidor
 compatível com OpenAI, com um modelo padrão por provedor e um provedor padrão. As chaves ficam no
@@ -105,7 +105,7 @@ futuras: por enquanto, nada no app chama um LLM.
 
 ### Login e idiomas
 
-![Página de login](screenshots/login.png)
+![Página de login](screenshots/pt-BR/login.png)
 
 Um login opcional protege o app (veja [Login](#login)). A interface está disponível em inglês,
 português (Brasil), espanhol e japonês, e o idioma pode ser trocado na barra superior e na página
@@ -238,8 +238,9 @@ node tests/e2e.mjs                  # ponta a ponta no Chrome headless (~4 min)
 Os testes de Node exigem Node 22 ou mais recente; o `e2e` também precisa do `google-chrome` no
 PATH.
 
-As capturas de tela deste README são geradas com dados fictícios por `node tools/screenshots.mjs`
-(mesmos requisitos do `e2e`).
+As capturas de tela deste README são geradas com dados fictícios por
+`node tools/screenshots.mjs pt-BR` (mesmos requisitos do `e2e`); as do README em inglês, pelo mesmo
+comando sem o idioma, e as dos outros, com `es` ou `ja`.
 
 ## Licença
 
