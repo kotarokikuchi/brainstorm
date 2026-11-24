@@ -577,13 +577,20 @@ export function branchBounds(map, boxes, nodeId, pad = 12) {
   return { x, y, w: Math.max(...bs.map(b => b.x + b.w)) + pad - x, h: Math.max(...bs.map(b => b.y + b.h)) + pad - y };
 }
 
-// greedy word wrap to fit maxW; a word wider than the width stays whole
+// greedy word wrap to fit maxW: breaks at spaces and between CJK characters (text with no spaces); a Latin word
+// wider than the width stays whole. Closing punctuation never starts a line and an opening bracket never ends one.
+const CJK = '\\u2E80-\\u9FFF\\uF900-\\uFAFF\\uFF00-\\uFFEF';
+const WRAP_PIECES = new RegExp(`[（「『【〈《]*[${CJK}][、。，．！？：；）」』】〉》]*|[^${CJK}]+`, 'g');
 export function wrapLines(text, maxW, widthOf) {
   const lines = [];
   let cur = '';
   for (const word of text.split(/\s+/).filter(Boolean)) {
-    const next = cur ? `${cur} ${word}` : word;
-    if (cur && widthOf(next) > maxW) { lines.push(cur); cur = word; } else cur = next;
+    let sep = cur ? ' ' : '';
+    for (const piece of word.match(WRAP_PIECES)) {
+      const next = cur + sep + piece;
+      if (cur && widthOf(next) > maxW) { lines.push(cur); cur = piece; } else cur = next;
+      sep = '';
+    }
   }
   lines.push(cur);
   return lines;

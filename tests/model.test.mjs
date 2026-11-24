@@ -451,6 +451,16 @@ test('markerShape rejects unknown types and sanitizes colors', () => {
 // ---- Resizing a node: fixed width and line wrapping ----
 import { wrapLines } from '../static/model.js';
 
+test('wrapLines breaks between CJK characters, which have no spaces', () => {
+  const widthOf = (t) => t.length * 10;
+  assert.deepEqual(wrapLines('計測登録から最初', 40, widthOf), ['計測登録', 'から最初']);
+  // closing punctuation never starts a line; an opening bracket never ends one
+  assert.deepEqual(wrapLines('あいう。えお', 30, widthOf), ['あい', 'う。え', 'お']);
+  assert.deepEqual(wrapLines('あい「うえ」お', 30, widthOf), ['あい', '「う', 'え」お']);
+  // Latin words stay whole inside mixed text, and the space between words is kept
+  assert.deepEqual(wrapLines('MVP の範囲です', 50, widthOf), ['MVP の', '範囲です']);
+});
+
 test('wrapLines breaks words to fit the width and keeps long words whole', () => {
   const widthOf = (s) => s.length * 10;
   assert.deepEqual(wrapLines('um dois tres quatro', 90, widthOf), ['um dois', 'tres', 'quatro']);
