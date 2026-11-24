@@ -1,0 +1,257 @@
+# Brainstorm
+
+[English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [日本語](README.ja.md)
+
+Mapas mentales, pizarras de dibujo y skills (textos en Markdown para LLM, con vista previa,
+etiquetas y versiones con nombre) para uso personal, que se ejecutan en tu propia máquina.
+
+Sin dependencias: el servidor es la biblioteca estándar de Python más SQLite, y el frontend es
+JavaScript puro. La interfaz está disponible en inglés, portugués (Brasil), español y japonés.
+
+## Funciones
+
+### Documentos y carpetas
+
+![Lista de documentos con carpetas, etiquetas, búsqueda y ordenación](screenshots/list.png)
+
+La página de inicio muestra todo lo que tienes: mapas mentales, pizarras y skills, organizados en
+carpetas y subcarpetas.
+
+- **Carpetas:** crear, renombrar directamente, mover (desde el menú o arrastrando y soltando) y
+  eliminar; los documentos de una carpeta eliminada suben un nivel.
+- **Buscar y ordenar:** busca por nombre (y por etiqueta, en el caso de los skills) en todas las
+  carpetas, incluida la papelera; ordena por última modificación o por nombre.
+- **Mapas ▾ / Pizarras ▾ / Skills ▾:** cada menú superior muestra todos los documentos de ese tipo,
+  con la carpeta en la que se encuentra cada uno, y crea uno nuevo en la carpeta que tengas abierta.
+- **Duplicar, papelera y restaurar:** al eliminar se pide confirmación y el documento va a la
+  papelera, desde donde puedes restaurarlo o eliminarlo para siempre.
+
+### Mapas mentales
+
+![Mapa mental con ramas de colores, iconos de emoji, un comentario y un enlace](screenshots/map.png)
+
+Un editor de mapas mentales pensado para el teclado: `Tab` añade un subtema, `Enter` un tema hermano
+y las flechas te mueven por el mapa.
+
+- **Temas:** texto, color, forma, estilos de borde y de línea, iconos de emoji, imágenes, adjuntos,
+  comentarios y un enlace web por tema; las ramas se contraen y se expanden, y se reorganizan
+  arrastrando y soltando.
+- **Conexiones entre temas:** une dos temas cualesquiera con una conexión curva que tiene su propio
+  color y sus propios marcadores en los extremos.
+- **Enfoque y presentación:** enfoca una rama como si fuera el mapa completo, o presenta el mapa
+  tema por tema.
+- **Historial:** deshacer y rehacer, además de un historial de versiones que guarda una copia cada 2
+  minutos de edición (las últimas 50) y permite restaurar cualquiera de ellas.
+- **Copiar y pegar:** `Ctrl+C` / `Ctrl+X` / `Ctrl+V` funcionan entre mapas y con otros programas
+  (una rama se convierte en una lista con sangría, y una lista con sangría se convierte en una
+  rama).
+- **Exportar:** PNG, SVG, PDF y Markdown.
+
+Tres diseños entre los que puedes cambiar en cualquier momento (mapa, organigrama y lista):
+
+![El mismo editor con el diseño de organigrama](screenshots/map-org.png)
+
+El modo esquema muestra el mismo mapa como una lista con sangría editable:
+
+![Modo esquema](screenshots/outline.png)
+
+### Pizarras
+
+![Pizarra con formas dibujadas a mano, flechas, notas adhesivas y el panel de estilo](screenshots/board.png)
+
+Una pizarra con aspecto de dibujo a mano, para diagramas y bocetos.
+
+- **Herramientas:** rectángulo, rombo, elipse, flecha, línea, lápiz, texto, nota adhesiva, imagen,
+  borrador, bote de pintura, selección de lazo y un puntero láser, cada una con un atajo de una sola
+  tecla.
+- **Panel de estilo:** colores de trazo y de fondo, relleno, grosor y estilo del trazo,
+  irregularidad, opacidad, alineación y fuente del texto, orden de las capas y un enlace web por
+  elemento.
+- **Lienzo:** infinito, con desplazamiento y zoom; la pizarra se vuelve a abrir exactamente donde la
+  dejaste.
+- **Copiar y pegar:** entre pizarras, y también imágenes o texto de otros programas.
+- **Exportar:** PNG y SVG.
+
+### Skills
+
+![Editor de skills: Markdown a la izquierda, vista previa en vivo a la derecha](screenshots/skill.png)
+
+Los skills son archivos Markdown pensados para usarse como instrucciones para LLM: una biblioteca
+personal de prompts y procedimientos.
+
+- **Editor:** modos Editar, Dividir y Vista previa; la vista previa se actualiza mientras escribes y
+  nunca ejecuta scripts ni carga imágenes remotas.
+- **Etiquetas:** añade etiquetas en forma de chips; aparecen en la lista y la búsqueda las
+  encuentra.
+- **Versiones:** además del historial automático, "Guardar versión" almacena una versión con nombre
+  que nunca se descarta.
+
+Cualquier versión se puede comparar con el texto actual, línea por línea, y restaurar (el texto
+actual pasa antes al historial):
+
+![Comparación de una versión guardada con el texto actual](screenshots/skill-versions.png)
+
+### Copia de seguridad automática
+
+![Configuración de la copia de seguridad con la lista de copias en el bucket](screenshots/settings-backup.png)
+
+Hace una copia de seguridad de la base de datos y de los adjuntos en Wasabi o en cualquier otro
+almacenamiento compatible con S3, de forma programada y solo cuando algo ha cambiado. Restaurar
+requiere dos clics, hace antes una copia del estado actual y es todo o nada. Más detalles en
+[Copia de seguridad automática en Wasabi](#copia-de-seguridad-automática-en-wasabi-u-otro-s3).
+
+### Claves de API de LLM
+
+![Configuración de LLM: una tarjeta por proveedor, con el predeterminado resaltado](screenshots/settings-llm.png)
+
+Guarda claves de API de Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter o un servidor
+compatible con OpenAI, con un modelo predeterminado por proveedor y un proveedor predeterminado. Las
+claves se quedan en el servidor (la pantalla solo muestra sus últimos caracteres) y están reservadas
+para funciones futuras: por ahora, nada en la aplicación llama a un LLM.
+
+### Inicio de sesión e idiomas
+
+![Página de inicio de sesión](screenshots/login.png)
+
+Un inicio de sesión opcional protege la aplicación (consulta [Inicio de sesión](#inicio-de-sesión)).
+La interfaz está disponible en inglés, portugués (Brasil), español y japonés, y el idioma se cambia
+desde la barra superior y desde la página de inicio de sesión.
+
+## Ejecutar con Docker
+
+```bash
+mkdir -p data                  # antes de la primera ejecución: si no, Docker crea la carpeta como root
+docker compose up -d --build
+```
+
+Abre http://127.0.0.1:8080. Tus datos se guardan en `./data` (mapas, pizarras, adjuntos, historial,
+papelera y carpetas). Para detenerlo: `docker compose down`. Después de cambiar el código, vuelve a
+ejecutar `docker compose up -d --build`.
+
+El contenedor usa el puerto 8080 de tu máquina, así que puede ejecutarse junto a `python3 app.py`
+(puerto 8000). Si `docker ps` muestra la columna PORTS vacía, el puerto 8080 estaba ocupado cuando
+arrancó el contenedor. Libera el puerto y ejecuta `docker compose up -d --force-recreate`.
+
+Otro puerto: cambia el primer número de `127.0.0.1:8080:8000` en `docker-compose.yml` (el segundo,
+8000, es el puerto dentro del contenedor y se queda como está).
+
+**Advertencia:** la aplicación usa HTTP sin cifrar (la contraseña y los datos viajan sin cifrado) y
+solo responde en `127.0.0.1` y `localhost`. Para acceder desde otra máquina, usa un túnel SSH
+(`ssh -L 8080:127.0.0.1:8080 user@server`); nunca cambies la asignación de puertos a `0.0.0.0`. No
+funciona detrás de un proxy inverso en otro dominio: rechaza la dirección.
+
+## Inicio de sesión
+
+Para proteger el acceso, crea un `.env` (plantilla en `.env.example`):
+
+```bash
+cp .env.example .env    # luego cambia el usuario y la contraseña
+```
+
+Con `BRAINSTORM_USER` y `BRAINSTORM_PASSWORD` definidas (en `.env` o como variables de entorno, que
+tienen prioridad), la aplicación pide iniciar sesión; sin ellas, se abre sin inicio de sesión para
+cualquier usuario o programa de esta máquina. La aplicación no arranca con la contraseña de ejemplo
+de `.env.example`. La sesión dura 30 días; el botón "Cerrar sesión" está arriba a la derecha. Tras
+10 contraseñas incorrectas en 10 minutos (en total, vengan de donde vengan), el inicio de sesión se
+bloquea durante un tiempo.
+
+Con Docker, `docker-compose.yml` pasa ambas variables al contenedor. Se toman del entorno de quien
+ejecuta el comando o, si no están definidas ahí, de `.env`:
+
+```bash
+BRAINSTORM_USER=ana BRAINSTORM_PASSWORD='a long password' docker compose up -d
+```
+
+Después de cambiar el usuario o la contraseña (de cualquiera de las dos formas), vuelve a ejecutar
+`docker compose up -d`.
+
+## Dónde se guardan los datos
+
+```
+data/
+├── brainstorm.db     ← mapas, pizarras, skills, historial, papelera y carpetas (SQLite)
+└── attachments/      ← imágenes y adjuntos, una carpeta por documento
+```
+
+Para archivarlos en un almacenamiento externo, basta con conservar esos dos elementos. Con la
+aplicación en marcha, copia la base de datos de forma segura así (el archivo `.db` por sí solo puede
+estar en mitad de una escritura):
+
+```bash
+python3 -c "import sqlite3, os; sqlite3.connect('data/brainstorm.db').backup(sqlite3.connect(os.path.expanduser('~/brainstorm-backup.db')))"
+cp -r data/attachments ~/brainstorm-backup-attachments
+```
+
+La copia de la base de datos también incluye los hashes de las sesiones iniciadas, una huella
+(scrypt con sal) del usuario y la contraseña y, si están configuradas, las claves de API y del
+almacenamiento (en texto plano, tabla `settings`): guárdala en un lugar seguro y usa una contraseña
+robusta. La copia de seguridad automática que se describe más abajo deja todo eso fuera.
+
+O bien detén la aplicación (`docker compose down`) y copia la carpeta `data/` completa.
+
+### Copia de seguridad automática en Wasabi (u otro S3)
+
+En **Configuración ▾ → Configurar copia de seguridad (Object Storage)**: elige la región de Wasabi
+(esto completa el endpoint `https://s3.<region>.wasabisys.com`) y luego indica el bucket, el prefijo
+(predeterminado: `brainstorm/`), la access key y la secret key, la frecuencia (6 h, 12 h, diaria o
+semanal) y cuántas copias conservar (predeterminado: 14). Una vez activada, la aplicación crea por
+su cuenta un `brainstorm-YYYY-MM-DD-HHMMSS.tar.gz` (UTC), solo cuando algo ha cambiado, y elimina
+del prefijo las copias más antiguas que excedan el límite; "Hacer copia ahora" la hace al instante.
+El endpoint debe ser `https://`.
+
+El archivo contiene la base de datos y los adjuntos, pero **no** las claves de API, las credenciales
+del almacenamiento, las sesiones iniciadas ni la huella de usuario/contraseña. Para restaurar, elige
+una copia de la lista y confirma: la aplicación primero hace una copia del estado actual (para que
+se pueda deshacer); el reemplazo es todo o nada, no cierra la sesión de nadie y conserva la
+configuración; mientras se ejecuta, las escrituras esperan (responden 503) y, al terminar, las
+pestañas abiertas se recargan. Una copia procedente de una versión más reciente de la aplicación se
+rechaza.
+
+**Configurar LLM** guarda las claves de API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter o un
+servidor compatible con OpenAI) para funciones futuras: se almacenan solo en el servidor, y la
+pantalla muestra únicamente el final, enmascarado.
+
+Para guardar los adjuntos directamente en un disco externo, usa `BRAINSTORM_FILES=/path/to/disk`
+(con Docker, consulta el comentario en `docker-compose.yml`).
+
+La primera vez que arranca la versión con base de datos, los datos en el formato antiguo (un `.json`
+por documento) se importan automáticamente; los archivos antiguos se conservan en
+`data/legacy-<date>/`.
+
+## Ejecutar sin Docker
+
+Solo necesitas Python 3.10 o posterior:
+
+```bash
+python3 app.py        # http://127.0.0.1:8000  (o: python3 app.py 8080)
+```
+
+En este modo, el servidor se reinicia solo cuando cambia `app.py`, y la página se recarga cuando
+cambia `static/`.
+
+Variables opcionales: `BRAINSTORM_HOST` (predeterminado: `127.0.0.1`), `BRAINSTORM_DATA`
+(predeterminado: `./data`), `BRAINSTORM_FILES` (predeterminado: `<BRAINSTORM_DATA>/attachments`) y
+`BRAINSTORM_USER` / `BRAINSTORM_PASSWORD` (inicio de sesión; consulta más arriba). Sin inicio de
+sesión, la aplicación solo arranca en una dirección local; para escuchar en otra dirección sin
+inicio de sesión (como dentro del contenedor, que solo publica el puerto en `127.0.0.1`), define
+`BRAINSTORM_ALLOW_NO_LOGIN=1`.
+
+## Pruebas
+
+```bash
+python3 -m unittest test_app        # servidor
+python3 -m unittest test_backup     # cliente S3 (SigV4), copia de seguridad y restauración contra un S3 falso
+node --test tests/*.test.mjs        # lógica de mapas, pizarras, skills y carpetas
+node tests/e2e.mjs                  # de extremo a extremo en Chrome headless (~4 min)
+```
+
+Las pruebas de Node necesitan Node 22 o posterior; la `e2e` también necesita `google-chrome` en el
+PATH.
+
+Las capturas de pantalla de este README se generan con datos ficticios mediante
+`node tools/screenshots.mjs` (los mismos requisitos que la `e2e`).
+
+## Licencia
+
+[MIT](LICENSE). Los iconos ([Tabler Icons](static/LICENSE-tabler-icons.txt), MIT) y la fuente
+[Kalam](static/fonts/LICENSE-kalam.txt) (SIL Open Font License) mantienen sus propias licencias.

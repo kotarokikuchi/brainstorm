@@ -1,5 +1,7 @@
 # Brainstorm
 
+**English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md)
+
 Mind maps, drawing boards and skills (Markdown texts for LLMs, with preview, tags and named
 versions) for personal use, running on your own machine.
 
