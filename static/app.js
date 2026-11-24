@@ -13,6 +13,21 @@ const SVG = 'http://www.w3.org/2000/svg';
 const svg = $('#canvas'), viewport = $('#viewport'), input = $('#editor'), statusEl = $('#status');
 applyI18n();  // HTML texts in the chosen language, before the first paint
 
+// ---------- Top bar that fits ----------
+// when the bar cannot show the whole title (long menu names in some languages, a long title, a narrow window),
+// the four menus keep only their icons; with room again, the names come back
+const topbar = document.querySelector('.topbar');
+function fitTopbar() {
+  const title = document.querySelector('#title');
+  topbar.classList.remove('compact');
+  // while the title is being renamed, an input stands in for it
+  topbar.classList.toggle('compact', topbar.scrollWidth > topbar.clientWidth || (!!title && title.scrollWidth > title.clientWidth));
+}
+new ResizeObserver(fitTopbar).observe(topbar);
+// the title, the status and the buttons shown change with the document and the view
+new MutationObserver(fitTopbar).observe(topbar, { childList: true, subtree: true, characterData: true, attributeFilter: ['hidden'] });
+new MutationObserver(fitTopbar).observe(document.body, { attributeFilter: ['data-view'] });
+
 let map = null;          // open map
 let selected = null;     // id of the selected node
 let editing = null;
