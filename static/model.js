@@ -647,7 +647,10 @@ export function toMarkdown(map) {
   const esc = (t) => String(t ?? '').replace(/\s*\n\s*/g, ' ').replace(/([\\[\]*_`#<>&!])/g, '\\$1');
   const item = (n) => {
     const url = safeUrl(n.url);
-    return url ? `[${esc(n.text)}](${url.replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))})` : esc(n.text);
+    const text = url ? `[${esc(n.text)}](${url.replace(/[()]/g, (c) => (c === '(' ? '%28' : '%29'))})` : esc(n.text);
+    // emoji icons around the text, on the side they have on the map
+    const icons = (side) => (Array.isArray(n.icons) ? n.icons : []).filter(i => i?.side === side).map(i => esc(i.ch));
+    return [...icons('left'), text, ...icons('right')].join(' ');
   };
   const lines = [`# ${item(map.root)}`, ''];
   const walk = (n, depth) => {
