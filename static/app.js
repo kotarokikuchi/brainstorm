@@ -878,7 +878,7 @@ document.addEventListener('keydown', (ev) => {
     startEdit(selected, false);
   } else if (key.startsWith('Arrow')) {
     ev.preventDefault();
-    select(navigate(boxes, selected, key.slice(5).toLowerCase()));
+    select(navigate(map, boxes, selected, key.slice(5).toLowerCase()));
   } else if (key === ' ') {
     ev.preventDefault();
     actions.collapse();

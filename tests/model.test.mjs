@@ -168,13 +168,44 @@ test('edgePath returns an SVG path for each layout', () => {
   for (const name of ['map', 'org', 'list']) assert.match(edgePath(name, a, b), /^M[\d\s.,-]+[CVH]/);
 });
 
-test('navigate picks nearest node in direction, else stays', () => {
-  const { m, r1, l1, g1, g2 } = sample('map');
+test('navigate follows the tree: into children, back to the parent, between siblings', () => {
+  const { m, r1, l1, r2, g1, g2 } = sample('map');
   const res = layout(m, measure);
-  assert.equal(navigate(res.nodes, r1.id, 'right'), g1.id);
-  assert.equal(navigate(res.nodes, g1.id, 'down'), g2.id);
-  assert.equal(navigate(res.nodes, g1.id, 'left'), r1.id);
-  assert.equal(navigate(res.nodes, l1.id, 'left'), l1.id);
+  assert.equal(navigate(m, res.nodes, r1.id, 'right'), g1.id);
+  assert.equal(navigate(m, res.nodes, g1.id, 'down'), g2.id);
+  assert.equal(navigate(m, res.nodes, g1.id, 'left'), r1.id);
+  assert.equal(navigate(m, res.nodes, l1.id, 'left'), l1.id);
+  assert.equal(navigate(m, res.nodes, l1.id, 'right'), m.root.id);
+  assert.equal(navigate(m, res.nodes, r1.id, 'down'), r2.id);
+  assert.equal(navigate(m, res.nodes, m.root.id, 'left'), l1.id);
+});
+
+test('navigate does not skip a wide sibling', () => {
+  const m = newMap('a');
+  const a = addChild(m, m.root.id); a.text = 'A';
+  const a1 = addChild(m, a.id); a1.text = 'A1';
+  const a2 = addChild(m, a.id); a2.text = 'A2 um texto bem longo mesmo';
+  const a3 = addChild(m, a.id); a3.text = 'A3';
+  const res = layout(m, measure);
+  assert.equal(navigate(m, res.nodes, a1.id, 'down'), a2.id);
+  assert.equal(navigate(m, res.nodes, a3.id, 'up'), a2.id);
+  assert.equal(navigate(m, res.nodes, a3.id, 'down'), a3.id);
+});
+
+test('navigate in org and list layouts', () => {
+  const { m, r1, r2, l1, g1, g2 } = sample('org');
+  let res = layout(m, measure);
+  assert.equal(navigate(m, res.nodes, m.root.id, 'down'), l1.id);
+  assert.equal(navigate(m, res.nodes, r1.id, 'right'), l1.id);
+  assert.equal(navigate(m, res.nodes, g1.id, 'up'), r1.id);
+  assert.equal(navigate(m, res.nodes, g1.id, 'right'), g2.id);
+  m.layout = 'list';
+  res = layout(m, measure);
+  assert.equal(navigate(m, res.nodes, r1.id, 'down'), g1.id);
+  assert.equal(navigate(m, res.nodes, g2.id, 'down'), l1.id);
+  assert.equal(navigate(m, res.nodes, l1.id, 'up'), g2.id);
+  assert.equal(navigate(m, res.nodes, g2.id, 'left'), r1.id);
+  assert.equal(navigate(m, res.nodes, r2.id, 'down'), r2.id);
 });
 
 // ---- Moving branches ----

@@ -486,13 +486,51 @@ export function edgePath(layoutName, a, b) {
   return `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;
 }
 
-// nearest node in the direction (2× weight on the perpendicular axis); with no candidate it stays put
-export function navigate(boxes, fromId, dir) {
+// keyboard navigation follows the tree: into the children, back to the parent, between visible siblings.
+// Children live in the node's own layout (map side / org below / list indented); parent and siblings live in
+// the parent's layout. Anything else falls back to the nearest box in that direction; with no candidate it stays put.
+export function navigate(map, boxes, fromId, dir) {
+  const byId = new Map(boxes.map(b => [b.id, b]));
+  const from = byId.get(fromId), hit = findNode(map.root, fromId);
+  if (!from || !hit) return fromId;
+  const { node, parent } = hit;
+  const kindOf = (b) => b?.kind || map.layout || 'map';
+  const shown = (n) => visible(n).filter(c => byId.has(c.id));
+  const own = kindOf(from);
+  const kids = own === 'map' ? shown(node).filter(c => byId.get(c.id).side === dir) : shown(node);
+  const toChild = { map: dir === 'left' || dir === 'right', org: dir === 'down', list: dir === 'right' }[own];
+  if (toChild && kids.length) {
+    if (own === 'list') return kids[0].id;
+    // the child aligned with the node on the perpendicular axis
+    const axis = own === 'map' ? 'y' : 'x', mid = (b) => (axis === 'y' ? b.y + b.h / 2 : b.x + b.w / 2);
+    return kids.map(c => byId.get(c.id)).sort((a, b) => Math.abs(mid(a) - mid(from)) - Math.abs(mid(b) - mid(from)))[0].id;
+  }
+  if (parent) {
+    const ctx = kindOf(byId.get(parent.id));
+    const toParent = { map: dir === (from.side === 'left' ? 'right' : 'left'), org: dir === 'up', list: dir === 'left' }[ctx];
+    if (toParent) return parent.id;
+    if (ctx === 'list') {
+      // a list reads top to bottom: up/down walk the visible pre-order
+      const order = [];
+      const walk = (n) => { if (byId.has(n.id)) { order.push(n.id); shown(n).forEach(walk); } };
+      walk(parent);
+      const i = order.indexOf(fromId), next = order[i + (dir === 'down' ? 1 : -1)];
+      if (next && kindOf(byId.get(next)) === 'list') return next;
+    } else {
+      const sibs = ctx === 'map' ? shown(parent).filter(c => byId.get(c.id).side === from.side) : shown(parent);
+      const step = { map: { up: -1, down: 1 }, org: { left: -1, right: 1 } }[ctx][dir];
+      const sib = step && sibs[sibs.indexOf(node) + step];
+      if (sib) return sib.id;
+    }
+  }
+  return nearest(boxes, from, dir);
+}
+
+// nearest box in the direction (2× weight on the perpendicular axis); with no candidate it stays put
+function nearest(boxes, from, dir) {
   const c = (b) => [b.x + b.w / 2, b.y + b.h / 2];
-  const from = boxes.find(b => b.id === fromId);
-  if (!from) return fromId;
   const [fx, fy] = c(from);
-  let best = fromId, bestScore = Infinity;
+  let best = from.id, bestScore = Infinity;
   for (const b of boxes) {
     if (b === from) continue;
     const [x, y] = c(b);
