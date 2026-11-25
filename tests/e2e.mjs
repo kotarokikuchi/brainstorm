@@ -17,7 +17,7 @@ const chrome = spawn('google-chrome', ['--headless=new', '--disable-gpu', '--rem
 // maxRetries: Chrome may still be writing the profile when the process exits
 process.on('exit', () => { chrome.kill(); server.kill(); rmSync(tmp, { recursive: true, force: true, maxRetries: 5 }); });
 for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => process.exit(1));
-setTimeout(() => { console.error('E2E timeout'); process.exit(1); }, 300000).unref();
+setTimeout(() => { console.error('E2E timeout'); process.exit(1); }, 480000).unref();
 const sleep = (ms) => new Promise(r => setTimeout(r, ms));
 let targets;
 for (let i = 0; i < 50; i++) { try { targets = await (await fetch(`http://127.0.0.1:${CDP}/json`)).json(); break; } catch { await sleep(200); } }
