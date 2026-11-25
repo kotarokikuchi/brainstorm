@@ -41,8 +41,8 @@ body[data-view="board"] #undo, body[data-view="board"] #redo { display: none; }
 /* in a skill, text only: no present, history, export or map undo */
 body[data-view="skill"] #present-btn, body[data-view="skill"] #history-btn, body[data-view="skill"] #export-btn,
 body[data-view="skill"] #undo, body[data-view="skill"] #redo { display: none; }
-/* Back: an arrow in the top bar for maps and boards; the skill has its own labelled button in its bar */
-body:is([data-view="list"], [data-view="settings"], [data-view="skill"]) #back-btn { display: none; }
+/* Back: an arrow in the top bar of every open document; the skill also has a labelled button in its bar */
+body:is([data-view="list"], [data-view="settings"]) #back-btn { display: none; }
 #back-btn { text-decoration: none; border-radius: 8px; }
 #back-btn:hover { background: #f0f0f6; }
 body[data-view="list"] #title, body[data-view="list"] #status, body[data-view="list"] .history-btns, body[data-view="list"] #map-menu-btn { display: none; }
