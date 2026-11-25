@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { renderMarkdown as r, diffLines } from '../static/markdown.js';
+import { renderMarkdown as r, diffLines, lineKinds } from '../static/markdown.js';
 
 test('headings and paragraphs', () => {
   assert.equal(r('# T'), '<h1>T</h1>');
@@ -87,4 +87,13 @@ test('unclosed link opener stays linear', () => {
   const t0 = performance.now();
   r('[a]('.repeat(25000));
   assert.ok(performance.now() - t0 < 200);
+});
+
+test('lineKinds classifies each source line for the editor colours', () => {
+  assert.deepEqual(lineKinds('# T\ntext\n> q\n- a\n  2. b\n```js\n# not a title\n```\n---'),
+    ['h', '', 'quote', 'li', 'li', 'code', 'code', 'code', '']);
+  assert.deepEqual(lineKinds(''), ['']);
+  assert.deepEqual(lineKinds('---\n# x\n---\n# T'), ['meta', 'meta', 'meta', 'h'], 'front matter');
+  assert.deepEqual(lineKinds('---\n# T'), ['', 'h'], 'a lone rule is not front matter');
+  assert.deepEqual(lineKinds('#no space\n-no space'), ['', '']);
 });

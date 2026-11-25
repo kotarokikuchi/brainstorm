@@ -1,6 +1,6 @@
 // Skill: a Markdown document used as an LLM skill (editor with preview, tags and versions)
 import { t, fmtDateTime } from './i18n.js';
-import { renderMarkdown, diffLines } from './markdown.js';
+import { renderMarkdown, diffLines, lineKinds } from './markdown.js';
 
 let deps = null;   // {api, scheduleSave, flushSave, setStatus, resetSave, loadPlace}
 let skill = null;
@@ -27,6 +27,33 @@ function setMode(m) {
 
 function renderPreview() {
   if (skill) $('#skill-preview').innerHTML = renderMarkdown(skill.content);  // output already escaped by renderMarkdown
+}
+
+// The textarea only types (transparent text); the text seen is drawn behind it, one block per line,
+// so each number sits beside its line even when the line wraps
+// ponytail: redraws every line on each edit; draw only the visible ones if skills reach many thousands of lines
+function drawLines() {
+  const text = $('#skill-text'), kinds = lineKinds(text.value);
+  $('#skill-lines').replaceChildren(...text.value.split('\n').map((l, i) => {
+    const row = document.createElement('div');
+    row.className = kinds[i];
+    const marker = kinds[i] === 'li' && l.match(/^(\s*\S+)(.*)$/);
+    if (marker) row.append(Object.assign(document.createElement('b'), { textContent: marker[1] }), marker[2]);
+    else row.textContent = l || ' ';
+    return row;
+  }));
+  placeLines();
+}
+
+// keeps the drawn text under the typed one (same width and scroll) and marks the line of the cursor
+function placeLines() {
+  const text = $('#skill-text'), lines = $('#skill-lines');
+  lines.style.width = `${text.clientWidth}px`;  // without the scrollbar, so both wrap at the same column
+  lines.scrollTop = text.scrollTop;
+  const before = text.value.slice(0, text.selectionStart).split('\n');
+  lines.querySelector('.cur')?.classList.remove('cur');
+  lines.children[before.length - 1]?.classList.add('cur');
+  $('#skill-pos').textContent = `${before.length}:${before.at(-1).length + 1}`;
 }
 
 function renderTags() {
@@ -98,10 +125,14 @@ function bind() {
   text.addEventListener('input', () => {
     if (!skill) return;
     skill.content = text.value;
+    drawLines();
     deps.scheduleSave(skill);
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(renderPreview);
   });
+  text.addEventListener('scroll', () => { $('#skill-lines').scrollTop = text.scrollTop; });
+  document.addEventListener('selectionchange', () => { if (document.activeElement === text) placeLines(); });
+  new ResizeObserver(placeLines).observe(text);
   text.addEventListener('keydown', (e) => {
     if (!skill || e.key !== 'Tab' || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
     e.preventDefault();
@@ -161,6 +192,7 @@ function bind() {
       skill.title = old.title ?? skill.title;
       $('#title').textContent = skill.title;
       text.value = skill.content;
+      drawLines();
       renderTags();
       renderPreview();
       closeCompare();
@@ -215,6 +247,7 @@ export async function openSkill(id) {
   setMode([saved].find((m) => MODES.includes(m)) ?? 'split');
   text.scrollTop = Number.isFinite(place?.scroll) ? place.scroll : 0;
   if (Number.isFinite(place?.cursor)) text.setSelectionRange(place.cursor, place.cursor);
+  drawLines();
 }
 
 export function renameSkill(title) {
