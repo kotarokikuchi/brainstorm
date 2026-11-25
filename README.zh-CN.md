@@ -2,7 +2,7 @@
   <img src="static/favicon.svg" alt="Brainstorm 标志" width="180">
 </p>
 
-<h1 align="center">Brainstorm</h1>
+<h3 align="center">Brainstorm</h3>
 
 <div align="center">
 
