@@ -1772,6 +1772,16 @@ await ev(`(() => { const t = document.querySelector('#skill-text'); t.focus(); t
 assert.deepEqual(await ev(`(() => { const p = document.querySelector('.skill-page'), e = document.querySelector('#skill-preview > .editing'), b = e.getBoundingClientRect(), v = p.getBoundingClientRect(); return [e.textContent, p.scrollTop > 0, b.top >= v.top && b.bottom <= v.bottom]; })()`), ['parágrafo 79', true, true], 'the preview marks the block under the cursor and scrolls to it');
 await ev(`(() => { const t = document.querySelector('#skill-text'); t.setSelectionRange(0, 0); document.dispatchEvent(new Event('selectionchange')); })()`); await sleep(1200);
 assert.deepEqual(await ev(`[document.querySelector('#skill-preview > .editing').textContent, document.querySelector('.skill-page').scrollTop]`), ['parágrafo 0', 0], 'moving the cursor to the top brings the preview back');
+// compare: the editor and the diff scroll together, and the cursor is shown in the diff
+await ev(`${v1Btn}.querySelector('[data-compare]').click()`); await sleep(800);
+const inDiff = (sel) => `(() => { const d = document.querySelector('#skill-diff'), r = document.querySelector(${JSON.stringify(sel)}); if (!r) return null; const b = r.getBoundingClientRect(), v = d.getBoundingClientRect(); return b.top >= v.top && b.bottom <= v.bottom; })()`;
+await ev(`document.querySelector('#skill-text').scrollTop = 1e6`); await sleep(500);
+assert.deepEqual(await ev(`[document.querySelector('#skill-diff').scrollTop > 500, ${inDiff('#skill-diff-lines [data-line="158"]')}]`), [true, true], 'scrolling the editor to the end takes the diff to the last line');
+await ev(`document.querySelector('#skill-diff').scrollTop = 0`); await sleep(500);
+assert.equal(await ev(`document.querySelector('#skill-text').scrollTop`), 0, 'scrolling the diff to the top takes the editor along');
+await ev(`(() => { const t = document.querySelector('#skill-text'); t.focus(); const i = t.value.indexOf('parágrafo 60'); t.setSelectionRange(i, i); document.dispatchEvent(new Event('selectionchange')); })()`); await sleep(500);
+assert.deepEqual(await ev(`[document.querySelector('#skill-diff-lines .cur code')?.textContent, ${inDiff('#skill-diff-lines .cur')}]`), ['parágrafo 60', true], 'placing the cursor on a line shows that line in the diff');
+await ev(`document.querySelector('#skill-close-compare').click()`);
 await skType('**oi**\n\nnovo parágrafo'); await sleep(1500);
 dialogAccept = true;
 await ev(`${v1Btn}.querySelector('[data-restore]').click()`); await sleep(1500);

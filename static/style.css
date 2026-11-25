@@ -475,6 +475,7 @@ body:not([data-view="list"]) .top-menus { padding-right: 12px; border-right: 1px
 .diff-line.del { background: #fdeaea; }
 .diff-line.add span { color: #1a7f37; }
 .diff-line.del span { color: var(--danger); }
+.diff-line.cur { box-shadow: inset 3px 0 0 var(--accent); }  /* line of the editor's cursor */
 .skill-diff-msg { color: var(--muted); }
 #skill-versions { width: 300px; flex: none; overflow: auto; border-left: 1px solid var(--line); padding: 8px; background: #fbfbfe; }
 #skill-versions[hidden] { display: none; }
