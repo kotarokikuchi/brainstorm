@@ -40,6 +40,9 @@ frère, et les touches fléchées permettent de se déplacer.
   réorganisent par glisser-déposer.
 - **Liaisons entre sujets :** reliez deux sujets quelconques par une liaison courbe dotée de sa
   propre couleur et de ses propres extrémités.
+- **Sélection multiple et groupes :** `Ctrl`+clic sélectionne plusieurs sujets pour les mettre en
+  forme, les déplacer, les copier ou les supprimer ensemble ; `Ctrl+G` les entoure d'un cadre, avec
+  son nom et sa couleur.
 - **Focus et présentation :** faites le focus sur une branche comme si elle constituait toute la
   carte, ou présentez la carte sujet par sujet.
 - **Historique :** annuler et rétablir, plus un historique des versions qui conserve une copie
