@@ -18,22 +18,6 @@ Chinese (Simplified), Russian, German and Guarani.
 
 ## Features
 
-### Documents and folders
-
-![Document list with folders, tags, search and sorting](screenshots/list.png)
-
-The home page lists everything you have: mind maps, boards and skills, organised in folders and
-subfolders.
-
-- **Folders:** create, rename in place, move (menu or drag and drop) and delete; documents inside a
-  deleted folder move up one level.
-- **Search and sort:** search by name (and by tag, for skills) across all folders, the trash
-  included; sort by last modified or by name.
-- **Maps ▾ / Boards ▾ / Skills ▾:** each top menu lists every document of that kind, with the folder
-  it lives in, and creates a new one in the folder you have open.
-- **Duplicate, trash and restore:** deleting asks first and sends the document to the trash, from
-  which it can be restored or removed for good.
-
 ### Mind maps
 
 ![Mind map with coloured branches, emoji icons, groups, a comment and a link](screenshots/map.png)
@@ -102,6 +86,24 @@ goes to the history first):
 
 While a version is being compared, the editor and the comparison also scroll together, and the line
 under the cursor is marked in the comparison.
+
+### Documents and folders
+
+![Document list with folders, tags, search and sorting](screenshots/list.png)
+
+The home page lists everything you have: mind maps, boards and skills, organised in folders and
+subfolders.
+
+- **Folders:** create, rename in place, move (menu or drag and drop) and delete; documents inside a
+  deleted folder move up one level.
+- **Search and sort:** search by name (and by tag, for skills) across all folders, the trash
+  included; sort by last modified or by name.
+- **Maps ▾ / Boards ▾ / Skills ▾:** each top menu lists every document of that kind, with the folder
+  it lives in, and creates a new one in the folder you have open.
+- **Lists by kind:** the list of all maps, all boards or all skills has a green button that creates
+  a document of that kind, and an open document has a Back arrow that returns to its list.
+- **Duplicate, trash and restore:** deleting asks first and sends the document to the trash, from
+  which it can be restored or removed for good.
 
 ### Automatic backup
 

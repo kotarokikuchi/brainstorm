@@ -18,22 +18,6 @@ Japanisch, Französisch, Chinesisch (vereinfacht), Russisch, Deutsch und Guarani
 
 ## Funktionen
 
-### Dokumente und Ordner
-
-![Dokumentliste mit Ordnern, Tags, Suche und Sortierung](screenshots/de/list.png)
-
-Die Startseite zeigt alles, was du hast: Mindmaps, Boards und Skills, geordnet in Ordnern und
-Unterordnern.
-
-- **Ordner:** anlegen, direkt an Ort und Stelle umbenennen, verschieben (per Menü oder Drag & Drop)
-  und löschen; Dokumente in einem gelöschten Ordner rücken eine Ebene nach oben.
-- **Suchen und sortieren:** Suche nach Namen (bei Skills auch nach Tags) über alle Ordner hinweg,
-  den Papierkorb eingeschlossen; Sortierung nach letzter Änderung oder nach Name.
-- **Mindmaps ▾ / Boards ▾ / Skills ▾:** Jedes Menü in der oberen Leiste listet alle Dokumente dieser
-  Art samt ihrem Ordner auf und legt ein neues im gerade geöffneten Ordner an.
-- **Duplizieren, Papierkorb und Wiederherstellen:** Vor dem Löschen wird nachgefragt; das Dokument
-  landet im Papierkorb, aus dem es wiederhergestellt oder endgültig gelöscht werden kann.
-
 ### Mindmaps
 
 ![Mindmap mit farbigen Zweigen, Emoji-Symbolen, Gruppen, einem Kommentar und einem Link](screenshots/de/map.png)
@@ -108,6 +92,25 @@ aktuelle Text wandert vorher in den Verlauf):
 
 Während des Vergleichs scrollen Editor und Vergleich ebenfalls gemeinsam, und die Zeile unter dem
 Cursor wird im Vergleich markiert.
+
+### Dokumente und Ordner
+
+![Dokumentliste mit Ordnern, Tags, Suche und Sortierung](screenshots/de/list.png)
+
+Die Startseite zeigt alles, was du hast: Mindmaps, Boards und Skills, geordnet in Ordnern und
+Unterordnern.
+
+- **Ordner:** anlegen, direkt an Ort und Stelle umbenennen, verschieben (per Menü oder Drag & Drop)
+  und löschen; Dokumente in einem gelöschten Ordner rücken eine Ebene nach oben.
+- **Suchen und sortieren:** Suche nach Namen (bei Skills auch nach Tags) über alle Ordner hinweg,
+  den Papierkorb eingeschlossen; Sortierung nach letzter Änderung oder nach Name.
+- **Mindmaps ▾ / Boards ▾ / Skills ▾:** Jedes Menü in der oberen Leiste listet alle Dokumente dieser
+  Art samt ihrem Ordner auf und legt ein neues im gerade geöffneten Ordner an.
+- **Listen nach Art:** Die Liste aller Mindmaps, Boards oder Skills hat eine grüne Schaltfläche, die
+  ein Dokument dieser Art anlegt, und ein geöffnetes Dokument hat einen Zurück-Pfeil, der zur Liste
+  seiner Art führt.
+- **Duplizieren, Papierkorb und Wiederherstellen:** Vor dem Löschen wird nachgefragt; das Dokument
+  landet im Papierkorb, aus dem es wiederhergestellt oder endgültig gelöscht werden kann.
 
 ### Automatisches Backup
 

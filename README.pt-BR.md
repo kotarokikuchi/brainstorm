@@ -18,22 +18,6 @@ puro. A interface está disponível em inglês, português (Brasil), espanhol, j
 
 ## Funcionalidades
 
-### Documentos e pastas
-
-![Lista de documentos com pastas, tags, busca e ordenação](screenshots/pt-BR/list.png)
-
-A página inicial lista tudo o que você tem: mapas mentais, quadros e skills, organizados em pastas
-e subpastas.
-
-- **Pastas:** crie, renomeie no próprio lugar, mova (pelo menu ou arrastando e soltando) e apague;
-  os documentos de uma pasta apagada sobem um nível.
-- **Busca e ordenação:** busque por nome (e por tag, no caso dos skills) em todas as pastas,
-  incluindo a lixeira; ordene por data de modificação ou por nome.
-- **Mapas ▾ / Quadros ▾ / Skills ▾:** cada menu do topo lista todos os documentos daquele tipo, com
-  a pasta em que estão, e cria um novo na pasta que estiver aberta.
-- **Duplicar, lixeira e restaurar:** apagar pede confirmação e manda o documento para a lixeira, de
-  onde ele pode ser restaurado ou apagado de vez.
-
 ### Mapas mentais
 
 ![Mapa mental com ramos coloridos, ícones de emoji, grupos, um comentário e um link](screenshots/pt-BR/map.png)
@@ -102,6 +86,25 @@ atual vai para o histórico):
 
 Durante a comparação, o editor e a comparação também rolam juntos, e a linha sob o cursor fica
 marcada na comparação.
+
+### Documentos e pastas
+
+![Lista de documentos com pastas, tags, busca e ordenação](screenshots/pt-BR/list.png)
+
+A página inicial lista tudo o que você tem: mapas mentais, quadros e skills, organizados em pastas
+e subpastas.
+
+- **Pastas:** crie, renomeie no próprio lugar, mova (pelo menu ou arrastando e soltando) e apague;
+  os documentos de uma pasta apagada sobem um nível.
+- **Busca e ordenação:** busque por nome (e por tag, no caso dos skills) em todas as pastas,
+  incluindo a lixeira; ordene por data de modificação ou por nome.
+- **Mapas ▾ / Quadros ▾ / Skills ▾:** cada menu do topo lista todos os documentos daquele tipo, com
+  a pasta em que estão, e cria um novo na pasta que estiver aberta.
+- **Listas por tipo:** a lista de todos os mapas, quadros ou skills tem um botão verde que cria um
+  documento daquele tipo, e um documento aberto tem uma seta de Voltar que retorna à lista do seu
+  tipo.
+- **Duplicar, lixeira e restaurar:** apagar pede confirmação e manda o documento para a lixeira, de
+  onde ele pode ser restaurado ou apagado de vez.
 
 ### Backup automático
 
