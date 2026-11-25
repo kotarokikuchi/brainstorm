@@ -286,6 +286,9 @@ export default {
   'board.props.backward': 'Emondo tapykue gotyo',
   'board.props.forward': 'Eru tenonde gotyo',
   'board.props.toFront': 'Eru tenondépe',
+  'board.props.align': 'Alineación',  // with two or more elements selected
+  'board.props.alignH': 'Mbytépe horizontal',  // tooltip: the elements get the same vertical axis
+  'board.props.alignV': 'Mbytépe vertical',  // tooltip: the elements get the same horizontal axis
   'board.props.actions': 'Tembiapo',
   'board.props.link': 'Juajuha (Ctrl+K)',  // tooltip
 

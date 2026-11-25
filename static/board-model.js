@@ -201,6 +201,23 @@ export function selectionBounds(elements, ids) {
   return { x, y, w: Math.max(...bs.map(b => b.x + b.w)) - x, h: Math.max(...bs.map(b => b.y + b.h)) - y };
 }
 
+// centres the selected elements on the middle of their bounding box: axis 'h' gives them the same vertical axis
+// (they move sideways), 'v' the same horizontal axis (they move up or down). Returns whether anything moved.
+export function alignElements(elements, ids, axis) {
+  const box = selectionBounds(elements, ids);
+  if (!box || ids.length < 2) return false;
+  let moved = false;
+  for (const el of elements) {
+    if (!ids.includes(el.id)) continue;
+    const r = elementBounds(el);
+    const d = axis === 'h' ? box.x + box.w / 2 - (r.x + r.w / 2) : box.y + box.h / 2 - (r.y + r.h / 2);
+    if (!d) continue;
+    if (axis === 'h') el.x += d; else el.y += d;
+    moved = true;
+  }
+  return moved;
+}
+
 // drags the handle (n, ne, e, se, s, sw, w, nw) to [px, py], starting from the element as it was (start)
 export function resizeElement(el, handle, [px, py], start) {
   const sb = elementBounds(start);

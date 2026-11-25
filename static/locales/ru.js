@@ -285,6 +285,9 @@ export default {
   'board.props.backward': 'Переместить назад',
   'board.props.forward': 'Переместить вперёд',
   'board.props.toFront': 'На передний план',
+  'board.props.align': 'Выравнивание',  // with two or more elements selected
+  'board.props.alignH': 'По центру по горизонтали',  // tooltip: the elements get the same vertical axis
+  'board.props.alignV': 'По центру по вертикали',  // tooltip: the elements get the same horizontal axis
   'board.props.actions': 'Действия',
   'board.props.link': 'Ссылка (Ctrl+K)',  // tooltip
 

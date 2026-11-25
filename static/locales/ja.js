@@ -285,6 +285,9 @@ export default {
   'board.props.backward': '背面へ移動',
   'board.props.forward': '前面へ移動',
   'board.props.toFront': '最前面へ移動',
+  'board.props.align': '整列',  // with two or more elements selected
+  'board.props.alignH': '左右中央揃え',  // tooltip: the elements get the same vertical axis
+  'board.props.alignV': '上下中央揃え',  // tooltip: the elements get the same horizontal axis
   'board.props.actions': '操作',  // "actions"
   'board.props.link': 'リンク (Ctrl+K)',  // tooltip
 
