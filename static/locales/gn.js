@@ -374,6 +374,9 @@ export default {
   'skill.addTag': 'Embojuaju teramoĩ',
   'skill.removeTag': 'Eipe\'a teramoĩ {tag}',
   'skill.noVersions': 'Ndaipóri gueteri versión.',
+  'skill.copy': 'Mbohasarã',  // button: copies the Markdown of the skill
+  'skill.copied': 'Markdown oñembohasáma',  // shown on the Copy button for a moment
+  'skill.download': 'Mboguejy .md',  // link: downloads the skill as a .md file
   'topbar.settings': 'Ñemboheko',
   'topbar.settingsLlm': 'LLM ñemboheko',
   'topbar.settingsBackup': 'Ñongatujey ñemboheko (Object Storage)',

@@ -409,6 +409,10 @@ body:not([data-view="list"]) .top-menus { padding-right: 12px; border-right: 1px
 .skill-bar { border-bottom: 1px solid var(--line); }
 .skill-bar button, .skill-diff-bar button { font-size: 13px; }
 .skill-modes { width: auto; }
+#skill-copy, #skill-download { display: inline-flex; align-items: center; gap: 6px; }
+#skill-download { font-size: 13px; color: var(--accent); padding: 6px 8px; }
+#skill-download:not(:hover) { text-decoration: none; }
+.skill-bar svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .skill-modes button { flex: none; padding: 5px 12px; }
 .skill-spacer { flex: 1; }
 #skill-versions-btn.active { background: #e8eefe; border-color: var(--accent); color: var(--accent); }
