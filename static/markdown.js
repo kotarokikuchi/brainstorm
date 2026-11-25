@@ -125,3 +125,16 @@ export function diffLines(a, b) {
   }
   return out;
 }
+
+// Kind of each source line, for the colours of the skill editor: 'meta' (front matter), 'h', 'quote', 'li', 'code' or ''
+export function lineKinds(text) {
+  const lines = text.split('\n');
+  const meta = lines[0] === '---' ? lines.indexOf('---', 1) : -1;
+  let code = false;
+  return lines.map((l, i) => {
+    if (i <= meta) return 'meta';
+    if (l.startsWith('```')) { code = !code; return 'code'; }
+    if (code) return 'code';
+    return /^#{1,6}\s/.test(l) ? 'h' : l.startsWith('>') ? 'quote' : ITEM.test(l) ? 'li' : '';
+  });
+}

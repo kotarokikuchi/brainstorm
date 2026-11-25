@@ -1754,6 +1754,7 @@ await ev(`document.querySelector('#skill-save-version').click()`); await sleep(1
 await ev(`document.querySelector('#skill-versions-btn').click()`); await sleep(800);
 assert.equal(await ev(`[...document.querySelectorAll('#skill-version-list li strong')].some(s => s.textContent === 'v1')`), true, 'named version appears in bold');
 await skType('**oi**\n\nnovo parágrafo'); await sleep(1500);
+assert.deepEqual(await ev(`[document.querySelectorAll('#skill-lines > div').length, document.querySelector('#skill-lines').textContent.replace(/\\s/g, ''), document.querySelector('#skill-lines').clientWidth === document.querySelector('#skill-text').clientWidth]`), [3, '**oi**novoparágrafo', true], 'the editor draws one numbered line per source line, as wide as the textarea');
 await ev(`(() => { const i = document.querySelector('#skill-tag-input'); i.value = 'extra'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); })()`); await sleep(1500);
 assert.deepEqual((await getSkill()).tags, ['teste', 'extra'], 'current tags differ from v1');
 const v1Btn = `[...document.querySelectorAll('#skill-version-list li')].find(li => li.querySelector('strong').textContent === 'v1')`;
