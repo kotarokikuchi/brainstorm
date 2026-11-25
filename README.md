@@ -77,8 +77,13 @@ A whiteboard with a hand-drawn look, for diagrams and sketches.
 Skills are Markdown files meant to be used as instructions for LLMs — a personal library of
 prompts and procedures.
 
-- **Editor:** Edit, Split and Preview modes; the preview updates as you type and never runs
-  scripts or loads remote images.
+- **Editor:** Edit, Split and Preview modes. The Markdown pane has line numbers, a highlighted
+  current line and colours for headings, lists, quotes and code. The preview is a sheet that updates
+  as you type and never runs scripts or loads remote images.
+- **Side by side:** the editor and the preview scroll together; the block under the cursor is marked
+  in the preview, and a click on the preview takes the cursor to its source line.
+- **Copy and download:** "Copy" puts the Markdown on the clipboard and "Download .md" saves it as a
+  file named after the skill.
 - **Tags:** add tags as chips; they show in the list and are found by the search.
 - **Versions:** on top of the automatic history, "Save version" stores a named version that is
   never pruned.
@@ -87,6 +92,9 @@ Any version can be compared with the current text, line by line, and restored (t
 goes to the history first):
 
 ![Comparing a saved version with the current text](screenshots/skill-versions.png)
+
+While a version is being compared, the editor and the comparison also scroll together, and the line
+under the cursor is marked in the comparison.
 
 ### Automatic backup
 

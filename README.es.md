@@ -82,8 +82,13 @@ Una pizarra con aspecto de dibujo a mano, para diagramas y bocetos.
 Los skills son archivos Markdown pensados para usarse como instrucciones para LLM: una biblioteca
 personal de prompts y procedimientos.
 
-- **Editor:** modos Editar, Dividir y Vista previa; la vista previa se actualiza mientras escribes y
-  nunca ejecuta scripts ni carga imágenes remotas.
+- **Editor:** modos Editar, Dividir y Vista previa. El panel de Markdown tiene números de línea,
+  resalta la línea actual y colorea títulos, listas, citas y código. La vista previa es una hoja que
+  se actualiza mientras escribes y nunca ejecuta scripts ni carga imágenes remotas.
+- **Lado a lado:** el editor y la vista previa se desplazan juntos; el bloque bajo el cursor queda
+  marcado en la vista previa, y un clic en la vista previa lleva el cursor a su línea de origen.
+- **Copiar y descargar:** "Copiar" pone el Markdown en el portapapeles y "Descargar .md" lo guarda
+  como un archivo con el nombre del skill.
 - **Etiquetas:** añade etiquetas en forma de chips; aparecen en la lista y la búsqueda las
   encuentra.
 - **Versiones:** además del historial automático, "Guardar versión" almacena una versión con nombre
@@ -93,6 +98,9 @@ Cualquier versión se puede comparar con el texto actual, línea por línea, y r
 actual pasa antes al historial):
 
 ![Comparación de una versión guardada con el texto actual](screenshots/es/skill-versions.png)
+
+Durante la comparación, el editor y la comparación también se desplazan juntos, y la línea bajo el
+cursor queda marcada en la comparación.
 
 ### Copia de seguridad automática
 

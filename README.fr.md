@@ -84,8 +84,14 @@ Un tableau blanc à l'aspect dessiné à la main, pour les schémas et les croqu
 Les skills sont des fichiers Markdown destinés à servir d'instructions aux LLM — une bibliothèque
 personnelle de prompts et de procédures.
 
-- **Éditeur :** modes Édition, Divisé et Aperçu ; l'aperçu se met à jour au fil de la frappe,
-  n'exécute jamais de script et ne charge jamais d'image distante.
+- **Éditeur :** modes Édition, Divisé et Aperçu. Le volet Markdown affiche les numéros de ligne, met
+  en évidence la ligne courante et colore les titres, les listes, les citations et le code. L'aperçu
+  est une feuille qui se met à jour au fil de la frappe, n'exécute jamais de script et ne charge
+  jamais d'image distante.
+- **Côte à côte :** l'éditeur et l'aperçu défilent ensemble ; le bloc sous le curseur est signalé
+  dans l'aperçu, et un clic dans l'aperçu place le curseur sur la ligne source.
+- **Copier et télécharger :** « Copier » place le Markdown dans le presse-papiers et « Télécharger
+  .md » l'enregistre dans un fichier au nom du skill.
 - **Étiquettes :** ajoutez des étiquettes sous forme de pastilles ; elles apparaissent dans la liste
   et la recherche les retrouve.
 - **Versions :** en plus de l'historique automatique, « Enregistrer une version » conserve une
@@ -95,6 +101,9 @@ N'importe quelle version peut être comparée au texte actuel, ligne par ligne, 
 texte actuel est d'abord versé dans l'historique) :
 
 ![Comparaison d'une version enregistrée avec le texte actuel](screenshots/fr/skill-versions.png)
+
+Pendant la comparaison, l'éditeur et la comparaison défilent aussi ensemble, et la ligne sous le
+curseur est signalée dans la comparaison.
 
 ### Sauvegarde automatique
 

@@ -84,8 +84,14 @@ Pizarra morotĩ ojoguáva pópe ojehaívape, ejapo hag̃ua diagrama ha boceto.
 Skill ha'e marandurenda Markdown ojeporúva instrucción ramo LLM-pe g̃uarã — peteĩ prompt ha
 procedimiento aty nde mba'éva.
 
-- **Mbosako'iha:** Mbosako'i, Mboja'o ha Jehecha ypy reko; jehecha ypy oñembopyahu rehai aja ha
-  araka'eve nomboguatái script ha nomyanyhẽi ta'ãnga ambue tendagua.
+- **Mbosako'iha:** Mbosako'i, Mboja'o ha Jehecha ypy reko. Markdown rendápe ojehechauka línea
+  papapy, oñemomba'eguasu línea ag̃agua ha oñembosa'y título, tysýi, cita ha código. Jehecha ypy
+  ha'e peteĩ kuatia oñembopyahúva rehai aja ha araka'eve nomboguatái script ha nomyanyhẽi ta'ãnga
+  ambue tendagua.
+- **Oñondive:** mbosako'iha ha jehecha ypy oku'e oñondive; bloque oĩva cursor guýpe oñemarka jehecha
+  ypýpe, ha peteĩ clic jehecha ypýpe ogueraha cursor línea ypykuépe.
+- **Mbohasarã ha mboguejy:** "Mbohasarã" omoĩ Markdown portapapeles-pe ha "Mboguejy .md" oñongatu
+  peteĩ marandurenda skill réra reheve.
 - **Teramoĩ:** embojuaju teramoĩ chip ramo; ojehechauka tysýipe ha ojejuhu jeheka rupive.
 - **Versionkuéra:** tembiasakue ijeheguíva ári, "Ñongatu versión" oñongatu peteĩ versión hérava
   araka'eve noñemboguéiva.
@@ -94,6 +100,9 @@ Oimeraẽ versión ikatu oñembojoja moñe'ẽrã ag̃agua ndive, peteĩteĩ lí
 ag̃agua oho raẽ tembiasakuépe):
 
 ![Oñembojoja versión ñongatupyre moñe'ẽrã ag̃agua ndive](screenshots/gn/skill-versions.png)
+
+Oñembojoja aja, mbosako'iha ha ñembojoja oku'e avei oñondive, ha línea oĩva cursor guýpe oñemarka
+ñembojojápe.
 
 ### Ñongatujey ijeheguíva
 
