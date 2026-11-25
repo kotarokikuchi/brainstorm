@@ -23,6 +23,7 @@ export default {
 
   // ---- Top bar ----
   'topbar.docOptions': 'Действия с документом',  // tooltip of the "…" button next to the title (also used for boards)
+  'topbar.back': 'Назад',  // Back button of an open document (skill bar; arrow tooltip for maps and boards): goes to the list of documents of the same type
   'topbar.present': 'Презентация',  // tooltip: presentation mode
   'topbar.logout': 'Выйти',  // tooltip: end the session
   'topbar.maps': 'Карты',

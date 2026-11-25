@@ -191,6 +191,7 @@ async function route() {
   const settings = location.hash.match(/^#\/settings\/(llm|backup)$/)?.[1];
   if (settings) { map = null; $('.brand').href = '#/'; openSettings(settings); return; }
   if (m) { await loadTree(); $('.brand').href = folderHref(folderOf(tree, m[2])); }  // going back lands in the document's folder
+  if (m) $('#back-btn').href = `#/${m[1]}s`;  // Back: the list of documents of the same type
   searchInput.value = '';  // navigating (opening a folder, going back) clears the search
   if (m?.[1] === 'board') { map = null; openBoard(m[2]); } else if (m?.[1] === 'skill') { map = null; openSkill(m[2]); } else if (m) openMap(m[2]);
   else {
