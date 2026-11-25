@@ -18,25 +18,6 @@ francés, chino (simplificado), ruso, alemán y guaraní.
 
 ## Funciones
 
-### Documentos y carpetas
-
-![Lista de documentos con carpetas, etiquetas, búsqueda y ordenación](screenshots/es/list.png)
-
-La página de inicio muestra todo lo que tienes: mapas mentales, pizarras y skills, organizados en
-carpetas y subcarpetas.
-
-- **Carpetas:** crear, renombrar directamente, mover (desde el menú o arrastrando y soltando) y
-  eliminar; los documentos de una carpeta eliminada suben un nivel.
-- **Buscar y ordenar:** busca por nombre (y por etiqueta, en el caso de los skills) en todas las
-  carpetas, incluida la papelera; ordena por última modificación o por nombre.
-- **Mapas ▾ / Pizarras ▾ / Skills ▾:** cada menú superior muestra todos los documentos de ese tipo,
-  con la carpeta en la que se encuentra cada uno, y crea uno nuevo en la carpeta que tengas abierta.
-- **Listas por tipo:** la lista de todos los mapas, pizarras o skills tiene un botón verde que crea
-  un documento de ese tipo, y un documento abierto tiene una flecha Volver que regresa a la lista de
-  su tipo.
-- **Duplicar, papelera y restaurar:** al eliminar se pide confirmación y el documento va a la
-  papelera, desde donde puedes restaurarlo o eliminarlo para siempre.
-
 ### Mapas mentales
 
 ![Mapa mental con ramas de colores, iconos de emoji, grupos, un comentario y un enlace](screenshots/es/map.png)
@@ -111,6 +92,25 @@ actual pasa antes al historial):
 
 Durante la comparación, el editor y la comparación también se desplazan juntos, y la línea bajo el
 cursor queda marcada en la comparación.
+
+### Documentos y carpetas
+
+![Lista de documentos con carpetas, etiquetas, búsqueda y ordenación](screenshots/es/list.png)
+
+La página de inicio muestra todo lo que tienes: mapas mentales, pizarras y skills, organizados en
+carpetas y subcarpetas.
+
+- **Carpetas:** crear, renombrar directamente, mover (desde el menú o arrastrando y soltando) y
+  eliminar; los documentos de una carpeta eliminada suben un nivel.
+- **Buscar y ordenar:** busca por nombre (y por etiqueta, en el caso de los skills) en todas las
+  carpetas, incluida la papelera; ordena por última modificación o por nombre.
+- **Mapas ▾ / Pizarras ▾ / Skills ▾:** cada menú superior muestra todos los documentos de ese tipo,
+  con la carpeta en la que se encuentra cada uno, y crea uno nuevo en la carpeta que tengas abierta.
+- **Listas por tipo:** la lista de todos los mapas, pizarras o skills tiene un botón verde que crea
+  un documento de ese tipo, y un documento abierto tiene una flecha Volver que regresa a la lista de
+  su tipo.
+- **Duplicar, papelera y restaurar:** al eliminar se pide confirmación y el documento va a la
+  papelera, desde donde puedes restaurarlo o eliminarlo para siempre.
 
 ### Copia de seguridad automática
 

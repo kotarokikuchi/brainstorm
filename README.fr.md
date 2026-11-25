@@ -18,26 +18,6 @@ espagnol, japonais, français, chinois (simplifié), russe, allemand et guarani.
 
 ## Fonctionnalités
 
-### Documents et dossiers
-
-![Liste des documents avec dossiers, étiquettes, recherche et tri](screenshots/fr/list.png)
-
-La page d'accueil répertorie tout ce que vous avez : cartes mentales, tableaux et skills, organisés
-en dossiers et sous-dossiers.
-
-- **Dossiers :** créer, renommer sur place, déplacer (par le menu ou par glisser-déposer) et
-  supprimer ; les documents d'un dossier supprimé remontent d'un niveau.
-- **Recherche et tri :** recherchez par nom (et par étiquette, pour les skills) dans tous les
-  dossiers, corbeille comprise ; triez par date de modification ou par nom.
-- **Cartes ▾ / Tableaux ▾ / Skills ▾ :** chaque menu de la barre supérieure répertorie tous les
-  documents de ce type, avec le dossier où chacun se trouve, et en crée un nouveau dans le dossier
-  ouvert.
-- **Listes par type :** la liste de toutes les cartes, de tous les tableaux ou de tous les skills
-  comporte un bouton vert qui crée un document de ce type, et un document ouvert affiche une flèche
-  Retour qui ramène à la liste de son type.
-- **Dupliquer, corbeille et restaurer :** la suppression demande confirmation et envoie le document
-  à la corbeille, d'où il peut être restauré ou supprimé définitivement.
-
 ### Cartes mentales
 
 ![Carte mentale avec des branches colorées, des icônes emoji, des groupes, un commentaire et un lien](screenshots/fr/map.png)
@@ -114,6 +94,26 @@ texte actuel est d'abord versé dans l'historique) :
 
 Pendant la comparaison, l'éditeur et la comparaison défilent aussi ensemble, et la ligne sous le
 curseur est signalée dans la comparaison.
+
+### Documents et dossiers
+
+![Liste des documents avec dossiers, étiquettes, recherche et tri](screenshots/fr/list.png)
+
+La page d'accueil répertorie tout ce que vous avez : cartes mentales, tableaux et skills, organisés
+en dossiers et sous-dossiers.
+
+- **Dossiers :** créer, renommer sur place, déplacer (par le menu ou par glisser-déposer) et
+  supprimer ; les documents d'un dossier supprimé remontent d'un niveau.
+- **Recherche et tri :** recherchez par nom (et par étiquette, pour les skills) dans tous les
+  dossiers, corbeille comprise ; triez par date de modification ou par nom.
+- **Cartes ▾ / Tableaux ▾ / Skills ▾ :** chaque menu de la barre supérieure répertorie tous les
+  documents de ce type, avec le dossier où chacun se trouve, et en crée un nouveau dans le dossier
+  ouvert.
+- **Listes par type :** la liste de toutes les cartes, de tous les tableaux ou de tous les skills
+  comporte un bouton vert qui crée un document de ce type, et un document ouvert affiche une flèche
+  Retour qui ramène à la liste de son type.
+- **Dupliquer, corbeille et restaurer :** la suppression demande confirmation et envoie le document
+  à la corbeille, d'où il peut être restauré ou supprimé définitivement.
 
 ### Sauvegarde automatique
 

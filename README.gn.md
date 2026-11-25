@@ -26,24 +26,6 @@ japonés, francés, chino simplificado, ruso, alemán ha avañe'ẽ.
 
 ## Tembiapoite
 
-### Kuatia ha ñongatuha
-
-![Kuatia rysýi ñongatuha, teramoĩ, jeheka ha ñemohenda reheve](screenshots/gn/list.png)
-
-Kuatiarogue ñepyrũha ohechauka opa mba'e erekóva: mapa mental, pizarra ha skill, oñemohendáva
-ñongatuha ha ñongatuha'ípe.
-
-- **Ñongatuha:** emoheñói, emboherajey hendaitépe, emongu'e (poravorã rupive térã embosyryrývo) ha
-  emboguete; kuatia oĩva ñongatuha oñemboguévape ohóta ñongatuha yvateguápe.
-- **Jeheka ha ñemohenda:** eheka téra rupi (ha teramoĩ rupi, skill-pe g̃uarã) opaite ñongatuhápe,
-  yty ryrúpe avei; emohenda ñemoambue ipyahuvéva térã téra rupi.
-- **Mapa ▾ / Pizarra ▾ / Skills ▾:** peteĩteĩ poravorã yvategua ohechauka opaite kuatia
-  upeichagua, iñongatuha reheve, ha omoheñói peteĩ pyahu ñongatuha erekóva ijurujávape.
-- **Tysýi peteĩteĩ hendápe:** opaite mapa, pizarra térã skill tysýipe oĩ peteĩ votõ hovyũ omoheñóiva
-  kuatia upeichagua, ha kuatia ijurujávape oĩ peteĩ hu'y Tapykue ojevýva itysýipe.
-- **Mbojoyvy, yty ryru ha mbojevy:** emboguete mboyve oporandu, ha upéi omondo kuatia yty ryrúpe;
-  upégui ikatu embojevy térã emboguete tapiarã.
-
 ### Mapa mental
 
 ![Mapa mental takã isa'ýva, emoji ta'ãngachu'i, aty, peteĩ je'erei ha peteĩ juajuha reheve](screenshots/gn/map.png)
@@ -116,6 +98,24 @@ ag̃agua oho raẽ tembiasakuépe):
 
 Oñembojoja aja, mbosako'iha ha ñembojoja oku'e avei oñondive, ha línea oĩva cursor guýpe oñemarka
 ñembojojápe.
+
+### Kuatia ha ñongatuha
+
+![Kuatia rysýi ñongatuha, teramoĩ, jeheka ha ñemohenda reheve](screenshots/gn/list.png)
+
+Kuatiarogue ñepyrũha ohechauka opa mba'e erekóva: mapa mental, pizarra ha skill, oñemohendáva
+ñongatuha ha ñongatuha'ípe.
+
+- **Ñongatuha:** emoheñói, emboherajey hendaitépe, emongu'e (poravorã rupive térã embosyryrývo) ha
+  emboguete; kuatia oĩva ñongatuha oñemboguévape ohóta ñongatuha yvateguápe.
+- **Jeheka ha ñemohenda:** eheka téra rupi (ha teramoĩ rupi, skill-pe g̃uarã) opaite ñongatuhápe,
+  yty ryrúpe avei; emohenda ñemoambue ipyahuvéva térã téra rupi.
+- **Mapa ▾ / Pizarra ▾ / Skills ▾:** peteĩteĩ poravorã yvategua ohechauka opaite kuatia
+  upeichagua, iñongatuha reheve, ha omoheñói peteĩ pyahu ñongatuha erekóva ijurujávape.
+- **Tysýi peteĩteĩ hendápe:** opaite mapa, pizarra térã skill tysýipe oĩ peteĩ votõ hovyũ omoheñóiva
+  kuatia upeichagua, ha kuatia ijurujávape oĩ peteĩ hu'y Tapykue ojevýva itysýipe.
+- **Mbojoyvy, yty ryru ha mbojevy:** emboguete mboyve oporandu, ha upéi omondo kuatia yty ryrúpe;
+  upégui ikatu embojevy térã emboguete tapiarã.
 
 ### Ñongatujey ijeheguíva
 
