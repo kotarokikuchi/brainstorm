@@ -4,7 +4,11 @@
 
 <h1 align="center">Brainstorm</h1>
 
+<div align="center">
+
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
+
+</div>
 
 Mapas mentales, pizarras de dibujo y skills (textos en Markdown para LLM, con vista previa,
 etiquetas y versiones con nombre) para uso personal, que se ejecutan en tu propia máquina.
