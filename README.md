@@ -29,7 +29,7 @@ subfolders.
 
 ### Mind maps
 
-![Mind map with coloured branches, emoji icons, a comment and a link](screenshots/map.png)
+![Mind map with coloured branches, emoji icons, groups, a comment and a link](screenshots/map.png)
 
 A keyboard-driven mind map editor: `Tab` adds a subtopic, `Enter` a sibling, and the arrow keys
 move around.

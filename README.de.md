@@ -29,7 +29,7 @@ Unterordnern.
 
 ### Mindmaps
 
-![Mindmap mit farbigen Zweigen, Emoji-Symbolen, einem Kommentar und einem Link](screenshots/de/map.png)
+![Mindmap mit farbigen Zweigen, Emoji-Symbolen, Gruppen, einem Kommentar und einem Link](screenshots/de/map.png)
 
 Ein Mindmap-Editor, der sich ganz über die Tastatur bedienen lässt: `Tab` fügt ein Unterthema hinzu,
 `Enter` ein Geschwisterthema, und mit den Pfeiltasten bewegst du dich durch die Mindmap.

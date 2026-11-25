@@ -30,7 +30,7 @@ en dossiers et sous-dossiers.
 
 ### Cartes mentales
 
-![Carte mentale avec des branches colorées, des icônes emoji, un commentaire et un lien](screenshots/fr/map.png)
+![Carte mentale avec des branches colorées, des icônes emoji, des groupes, un commentaire et un lien](screenshots/fr/map.png)
 
 Un éditeur de cartes mentales pensé pour le clavier : `Tab` ajoute un sous-sujet, `Enter` un sujet
 frère, et les touches fléchées permettent de se déplacer.

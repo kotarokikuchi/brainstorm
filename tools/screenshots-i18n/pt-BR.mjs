@@ -18,6 +18,7 @@ export const STRINGS = {
   'Code review': 'Revisão de código', 'Commit messages': 'Mensagens de commit', 'Meeting notes': 'Notas de reunião',
   'review': 'revisão', 'engineering': 'engenharia', 'security': 'segurança', 'writing': 'escrita', 'v1 – first draft': 'v1 – primeiro rascunho',
   'Work': 'Trabalho', 'Clients': 'Clientes', 'Personal': 'Pessoal', 'Prompt library': 'Biblioteca de prompts',
+  'Phase 1': 'Fase 1', 'Milestones': 'Marcos',
 };
 
 // the "Code review" skill: [named version, current text]

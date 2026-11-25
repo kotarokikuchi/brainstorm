@@ -33,7 +33,7 @@ Kuatiarogue ñepyrũha ohechauka opa mba'e erekóva: mapa mental, pizarra ha ski
 
 ### Mapa mental
 
-![Mapa mental takã isa'ýva, emoji ta'ãngachu'i, peteĩ je'erei ha peteĩ juajuha reheve](screenshots/gn/map.png)
+![Mapa mental takã isa'ýva, emoji ta'ãngachu'i, aty, peteĩ je'erei ha peteĩ juajuha reheve](screenshots/gn/map.png)
 
 Mapa mental mbosako'iha ojeporúva tairenda rupive: `Tab` ombojuaju subtéma, `Enter` ombojuaju téma
 ykegua, ha tairenda hu'ykuéra rupive reku'e mapápe.

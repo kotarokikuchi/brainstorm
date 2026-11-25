@@ -20,6 +20,7 @@ export const STRINGS = {
   'Code review': 'コードレビュー', 'Commit messages': 'コミットメッセージ', 'Meeting notes': '議事録',
   'review': 'レビュー', 'engineering': 'エンジニアリング', 'security': 'セキュリティ', 'writing': 'ライティング', 'v1 – first draft': 'v1 – 最初の下書き',
   'Work': '仕事', 'Clients': 'クライアント', 'Personal': '個人', 'Prompt library': 'プロンプト集',
+  'Phase 1': 'フェーズ 1', 'Milestones': 'マイルストーン',
 };
 
 // the "Code review" skill: [named version, current text]

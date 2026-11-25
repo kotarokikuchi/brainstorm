@@ -55,14 +55,21 @@ let n = 0; const id = () => 'n' + (++n);
 const node = (text, children = [], extra = {}) => ({ id: id(), text: tr(text), children, ...extra });
 const branch = (side, color, text, kids) => node(text, kids.map(k => (typeof k === 'string' ? node(k) : k)), { side, color });
 
-await put('/maps/launch', { version: 0, layout: 'map', links: [], root: node('Product launch', [
+const launch = { version: 0, layout: 'map', links: [], root: node('Product launch', [
   branch('right', '#2f5bea', 'Research', [node('User interviews', [], { icons: [{ ch: '✅', side: 'left' }] }), node('Competitors', [node('Pricing'), node('Positioning')]), 'Survey results']),
   branch('right', '#1e8e4e', 'Product', [node('MVP scope', [node('Must have', [], { icons: [{ ch: '1️⃣', side: 'left' }] }), node('Nice to have', [], { icons: [{ ch: '2️⃣', side: 'left' }] })]), 'Beta testers', node('Roadmap', [], { url: 'https://example.com/roadmap' })]),
   branch('right', '#c2410c', 'Risks', [node('Timeline', [], { icons: [{ ch: '⚠️', side: 'right' }] }), node('Budget', [], { icons: [{ ch: '💰', side: 'right' }] })]),
   branch('left', '#9333ea', 'Marketing', ['Landing page', node('Launch post', [], { comments: [{ id: 'c1', text: tr('Draft by Friday'), at: '2026-11-18T10:00:00Z' }] }), 'Newsletter', node('Demo video', [], { icons: [{ ch: '🚀', side: 'right' }] })]),
   branch('left', '#d97706', 'Team', ['Design', 'Engineering', 'Support']),
   branch('left', '#0891b2', 'Timeline', ['Private beta — March', 'Public launch — May']),
-]) });
+]) };
+// two groups: one across branches, with its own colour, and one around two sibling topics
+const idOf = (text) => { let hit; const walk = (n) => { if (n.text === tr(text)) hit ??= n.id; n.children.forEach(walk); }; walk(launch.root); return hit; };
+launch.groups = [
+  { id: 'g1', nodes: [idOf('Survey results'), idOf('MVP scope')], label: tr('Phase 1'), color: '#e5383b' },
+  { id: 'g2', nodes: [idOf('Private beta — March'), idOf('Public launch — May')], label: tr('Milestones') },
+];
+await put('/maps/launch', launch);
 await put('/maps/okrs', { version: 0, layout: 'org', links: [], root: node('Q1 goals', [branch(null, '#2f5bea', 'Growth', ['Sign-ups', 'Activation']), branch(null, '#1e8e4e', 'Quality', ['Bug backlog', 'Test coverage'])]) });
 await put('/maps/reading', { version: 0, layout: 'list', links: [], root: node('Reading list', [node('Books'), node('Articles'), node('Talks')]) });
 

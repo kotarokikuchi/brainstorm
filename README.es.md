@@ -29,7 +29,7 @@ carpetas y subcarpetas.
 
 ### Mapas mentales
 
-![Mapa mental con ramas de colores, iconos de emoji, un comentario y un enlace](screenshots/es/map.png)
+![Mapa mental con ramas de colores, iconos de emoji, grupos, un comentario y un enlace](screenshots/es/map.png)
 
 Un editor de mapas mentales pensado para el teclado: `Tab` añade un subtema, `Enter` un tema hermano
 y las flechas te mueven por el mapa.

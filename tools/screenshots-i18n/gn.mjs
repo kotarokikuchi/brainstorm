@@ -20,6 +20,7 @@ export const STRINGS = {
   'Code review': 'Código jehechajey', 'Commit messages': 'Commit marandu', 'Meeting notes': 'Aty jehaipy',
   'review': 'jehechajey', 'engineering': 'ingeniería', 'security': 'tekorosã', 'writing': 'jehai', 'v1 – first draft': 'v1 – borrador peteĩha',
   'Work': "Mba'apo", 'Clients': 'Clientekuéra', 'Personal': 'Personal', 'Prompt library': 'Prompt aty',
+  'Phase 1': 'Fase 1', 'Milestones': 'Hitos',
 };
 
 // the "Code review" skill: [named version, current text]
