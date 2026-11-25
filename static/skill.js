@@ -47,6 +47,7 @@ function followCursor() {
   const end = starts[k + 1] ?? text.value.split('\n').length;
   const y = box.top + box.height * (line - starts[k]) / Math.max(1, end - starts[k]);
   if (y > view.top + 40 && y < view.bottom - 40) return;
+  lead(text);  // this scroll must not pull the editor back
   page.scrollTo({ top: page.scrollTop + y - view.top - page.clientHeight / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
@@ -77,9 +78,10 @@ function placeLines() {
   $('#skill-pos').textContent = `${before.length}:${before.at(-1).length + 1}`;
 }
 
-// ---------- Compare: the editor and the diff move together ----------
+// ---------- The editor and the pane beside it (preview or comparison) scroll together ----------
 // Each diff row of a line that exists in the current text carries data-line; removed lines have none.
 let driver = null, driverTimer = 0;  // pane being scrolled by the user; the scroll events of the other one are our own
+let typed = 0;                       // time of the last key: scrolls caused by typing follow the cursor instead
 
 function lead(pane) {
   driver = pane;
@@ -87,27 +89,39 @@ function lead(pane) {
   driverTimer = setTimeout(() => { driver = null; }, 150);
 }
 
-// Puts at the top of the other pane the same line that is at the top of the pane that scrolled
+const sidePane = () => ($('#skill-diff').hidden ? $('.skill-page') : $('#skill-diff'));
+
+// Matching heights as pairs [y in the editor, y in the side pane], each measured from its first line:
+// one pair per preview block or per diff row of a line that still exists, plus the two ends
+function anchors() {
+  const lines = $('#skill-lines').children, diff = !$('#skill-diff').hidden;
+  const box = diff ? $('#skill-diff-lines') : $('#skill-preview');
+  const els = diff ? [...box.querySelectorAll('[data-line]')] : [...box.children];
+  const first = box.firstElementChild, last = box.lastElementChild, end = lines[lines.length - 1];
+  const pairs = [[0, 0]];
+  if (!first || !end) return pairs;
+  els.forEach((el, k) => {
+    const line = lines[diff ? el.dataset.line : starts[k]];
+    if (line) pairs.push([line.offsetTop - lines[0].offsetTop, el.offsetTop - first.offsetTop]);
+  });
+  pairs.push([end.offsetTop - lines[0].offsetTop + end.offsetHeight, last.offsetTop - first.offsetTop + last.offsetHeight]);
+  return pairs;
+}
+
+// y of one pane taken to the other, in a straight line between the two nearest pairs (from: 0 editor, 1 side pane)
+function across(pairs, y, from) {
+  const j = pairs.findLastIndex((p) => p[from] <= y), p = pairs[Math.max(j, 0)], q = pairs[j + 1] ?? p;
+  return p[1 - from] + (q[from] > p[from] ? (y - p[from]) / (q[from] - p[from]) : 0) * (q[1 - from] - p[1 - from]);
+}
+
+// Puts at the top of the other pane what is at the top of the pane that scrolled
 function scrollTogether(from) {
-  const text = $('#skill-text'), diff = $('#skill-diff');
-  if (diff.hidden) return;
+  const text = $('#skill-text'), side = sidePane();
   if (driver && driver !== from) { lead(driver); return; }
+  if (performance.now() - typed < 150 || !text.clientHeight || !side.clientHeight) return;
   lead(from);
-  const lines = $('#skill-lines').children, rows = $('#skill-diff-lines').children;
-  if (!lines.length || !rows[0]?.classList.contains('diff-line')) return;
-  const at = (list, y) => [...list].findIndex((r) => r.offsetTop - list[0].offsetTop + r.offsetHeight > y);
-  if (from === text) {
-    const i = at(lines, text.scrollTop), row = $(`#skill-diff-lines [data-line="${i}"]`);
-    if (!row) return;
-    const part = (text.scrollTop - (lines[i].offsetTop - lines[0].offsetTop)) / lines[i].offsetHeight;
-    diff.scrollTop = row.offsetTop - rows[0].offsetTop + part * row.offsetHeight;
-  } else {
-    let row = rows[at(rows, diff.scrollTop)];
-    const part = row?.dataset.line ? (diff.scrollTop - (row.offsetTop - rows[0].offsetTop)) / row.offsetHeight : 0;
-    while (row && !row.dataset.line) row = row.nextElementSibling;  // a removed line: goes on to the next one that still exists
-    const line = lines[row?.dataset.line];
-    if (line) text.scrollTop = line.offsetTop - lines[0].offsetTop + part * line.offsetHeight;
-  }
+  if (from === text) side.scrollTop = across(anchors(), text.scrollTop, 0);
+  else text.scrollTop = across(anchors(), side.scrollTop, 1);
 }
 
 // Marks in the diff the line of the cursor and brings it into view when it is outside
@@ -199,7 +213,27 @@ function bind() {
     raf = requestAnimationFrame(renderPreview);
   });
   text.addEventListener('scroll', () => { $('#skill-lines').scrollTop = text.scrollTop; scrollTogether(text); });
-  $('#skill-diff').addEventListener('scroll', () => scrollTogether($('#skill-diff')));
+  for (const pane of [$('#skill-diff'), $('.skill-page')]) pane.addEventListener('scroll', () => scrollTogether(pane));
+  for (const ev of ['keydown', 'input']) text.addEventListener(ev, () => { typed = performance.now(); });
+  // a click on the preview takes the editor to the source of that block
+  $('#skill-preview').addEventListener('click', (e) => {
+    const preview = e.currentTarget, k = [...preview.children].findIndex((b) => b.contains(e.target)), block = preview.children[k];
+    if (!skill || !block || !text.clientHeight || !getSelection().isCollapsed) return;  // selecting text to copy is not a click
+    const all = text.value.split('\n'), box = block.getBoundingClientRect();
+    let end = starts[k + 1] ?? all.length;
+    while (end > starts[k] + 1 && !all[end - 1].trim()) end--;  // without the blank lines after the block
+    // inside a long block (list, code), the line at the height of the click
+    const line = starts[k] + Math.floor(Math.min(.999, Math.max(0, (e.clientY - box.top) / box.height)) * (end - starts[k]));
+    const pos = all.slice(0, line).join('\n').length + (line ? 1 : 0);
+    text.setSelectionRange(pos, pos);
+    placeLines();
+    preview.querySelector(':scope > .editing')?.classList.remove('editing');
+    block.classList.add('editing');
+    const row = $('#skill-lines').children[line], y = row.offsetTop - text.scrollTop;
+    if (y > 40 && y < text.clientHeight - 40) return;
+    lead($('.skill-page'));  // this scroll must not pull the preview back
+    text.scrollTop = row.offsetTop - text.clientHeight / 2;
+  });
   document.addEventListener('selectionchange', () => { if (document.activeElement === text) { placeLines(); followCursor(); showInDiff(); } });
   new ResizeObserver(placeLines).observe(text);
   text.addEventListener('keydown', (e) => {
@@ -343,6 +377,7 @@ export async function openSkill(id) {
   text.scrollTop = Number.isFinite(place?.scroll) ? place.scroll : 0;
   if (Number.isFinite(place?.cursor)) text.setSelectionRange(place.cursor, place.cursor);
   drawLines();
+  scrollTogether(text);  // the preview starts at the place where the editor was left
 }
 
 export function renameSkill(title) {
