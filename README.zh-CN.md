@@ -2,7 +2,7 @@
   <img src="static/favicon.svg" alt="Brainstorm 标志" width="180">
 </p>
 
-# Brainstorm
+<h1 align="center">Brainstorm</h1>
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · **简体中文** · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
