@@ -32,6 +32,9 @@ en dossiers et sous-dossiers.
 - **Cartes ▾ / Tableaux ▾ / Skills ▾ :** chaque menu de la barre supérieure répertorie tous les
   documents de ce type, avec le dossier où chacun se trouve, et en crée un nouveau dans le dossier
   ouvert.
+- **Listes par type :** la liste de toutes les cartes, de tous les tableaux ou de tous les skills
+  comporte un bouton vert qui crée un document de ce type, et un document ouvert affiche une flèche
+  Retour qui ramène à la liste de son type.
 - **Dupliquer, corbeille et restaurer :** la suppression demande confirmation et envoie le document
   à la corbeille, d'où il peut être restauré ou supprimé définitivement.
 

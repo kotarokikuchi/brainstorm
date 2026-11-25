@@ -31,6 +31,9 @@ carpetas y subcarpetas.
   carpetas, incluida la papelera; ordena por última modificación o por nombre.
 - **Mapas ▾ / Pizarras ▾ / Skills ▾:** cada menú superior muestra todos los documentos de ese tipo,
   con la carpeta en la que se encuentra cada uno, y crea uno nuevo en la carpeta que tengas abierta.
+- **Listas por tipo:** la lista de todos los mapas, pizarras o skills tiene un botón verde que crea
+  un documento de ese tipo, y un documento abierto tiene una flecha Volver que regresa a la lista de
+  su tipo.
 - **Duplicar, papelera y restaurar:** al eliminar se pide confirmación y el documento va a la
   papelera, desde donde puedes restaurarlo o eliminarlo para siempre.
 

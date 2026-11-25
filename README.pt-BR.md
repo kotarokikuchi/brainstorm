@@ -31,6 +31,9 @@ e subpastas.
   incluindo a lixeira; ordene por data de modificação ou por nome.
 - **Mapas ▾ / Quadros ▾ / Skills ▾:** cada menu do topo lista todos os documentos daquele tipo, com
   a pasta em que estão, e cria um novo na pasta que estiver aberta.
+- **Listas por tipo:** a lista de todos os mapas, quadros ou skills tem um botão verde que cria um
+  documento daquele tipo, e um documento aberto tem uma seta de Voltar que retorna à lista do seu
+  tipo.
 - **Duplicar, lixeira e restaurar:** apagar pede confirmação e manda o documento para a lixeira, de
   onde ele pode ser restaurado ou apagado de vez.
 

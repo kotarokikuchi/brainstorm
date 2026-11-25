@@ -31,6 +31,8 @@ subfolders.
   included; sort by last modified or by name.
 - **Maps ▾ / Boards ▾ / Skills ▾:** each top menu lists every document of that kind, with the folder
   it lives in, and creates a new one in the folder you have open.
+- **Lists by kind:** the list of all maps, all boards or all skills has a green button that creates
+  a document of that kind, and an open document has a Back arrow that returns to its list.
 - **Duplicate, trash and restore:** deleting asks first and sends the document to the trash, from
   which it can be restored or removed for good.
 

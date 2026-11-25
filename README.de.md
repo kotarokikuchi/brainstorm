@@ -31,6 +31,9 @@ Unterordnern.
   den Papierkorb eingeschlossen; Sortierung nach letzter Änderung oder nach Name.
 - **Mindmaps ▾ / Boards ▾ / Skills ▾:** Jedes Menü in der oberen Leiste listet alle Dokumente dieser
   Art samt ihrem Ordner auf und legt ein neues im gerade geöffneten Ordner an.
+- **Listen nach Art:** Die Liste aller Mindmaps, Boards oder Skills hat eine grüne Schaltfläche, die
+  ein Dokument dieser Art anlegt, und ein geöffnetes Dokument hat einen Zurück-Pfeil, der zur Liste
+  seiner Art führt.
 - **Duplizieren, Papierkorb und Wiederherstellen:** Vor dem Löschen wird nachgefragt; das Dokument
   landet im Papierkorb, aus dem es wiederhergestellt oder endgültig gelöscht werden kann.
 

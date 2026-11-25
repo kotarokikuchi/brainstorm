@@ -39,6 +39,8 @@ Kuatiarogue ñepyrũha ohechauka opa mba'e erekóva: mapa mental, pizarra ha ski
   yty ryrúpe avei; emohenda ñemoambue ipyahuvéva térã téra rupi.
 - **Mapa ▾ / Pizarra ▾ / Skills ▾:** peteĩteĩ poravorã yvategua ohechauka opaite kuatia
   upeichagua, iñongatuha reheve, ha omoheñói peteĩ pyahu ñongatuha erekóva ijurujávape.
+- **Tysýi peteĩteĩ hendápe:** opaite mapa, pizarra térã skill tysýipe oĩ peteĩ votõ hovyũ omoheñóiva
+  kuatia upeichagua, ha kuatia ijurujávape oĩ peteĩ hu'y Tapykue ojevýva itysýipe.
 - **Mbojoyvy, yty ryru ha mbojevy:** emboguete mboyve oporandu, ha upéi omondo kuatia yty ryrúpe;
   upégui ikatu embojevy térã emboguete tapiarã.
 
