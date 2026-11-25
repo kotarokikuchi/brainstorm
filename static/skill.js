@@ -7,7 +7,7 @@ let skill = null;
 
 const $ = (s) => document.querySelector(s);
 const MODE = 'brainstorm:skillMode', MODES = ['edit', 'split', 'preview'];
-let mode = 'split', raf = 0, bound = false;
+let mode = 'split', raf = 0, bound = false, copied = 0;
 let starts = [];  // first source line of each block of the preview, in the order of its elements
 
 export const initSkill = (d) => { deps = d; };
@@ -172,6 +172,29 @@ function bind() {
     else if (e.key === 'Backspace' && !input.value && skill.tags.length) { skill.tags.pop(); renderTags(); deps.scheduleSave(skill); }
   });
   input.addEventListener('blur', () => { addTag(input.value); input.value = ''; });
+  $('#skill-copy').onclick = async () => {
+    if (!skill) return;
+    try { await navigator.clipboard.writeText(skill.content); } catch {
+      // no Clipboard API outside https/localhost: copies through a temporary field
+      const tmp = Object.assign(document.createElement('textarea'), { value: skill.content });
+      document.body.append(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      tmp.remove();
+    }
+    // said on the button: the status line is overwritten by the autosave
+    const label = $('#skill-copy span');
+    label.textContent = t('skill.copied');
+    clearTimeout(copied);
+    copied = setTimeout(() => { label.textContent = t('skill.copy'); }, 1500);
+  };
+  $('#skill-download').onclick = (e) => {
+    if (!skill) { e.preventDefault(); return; }
+    const a = e.currentTarget;
+    URL.revokeObjectURL(a.href);  // the file of the previous click
+    a.href = URL.createObjectURL(new Blob([skill.content], { type: 'text/markdown' }));
+    a.download = `${skill.title.replace(/[^\p{L}\p{N} _-]/gu, '').trim().slice(0, 60) || 'skill'}.md`;
+  };
   $('#skill-save-version').onclick = async () => {
     if (!skill) return;
     const label = prompt(t('skill.versionLabelPrompt'))?.trim();

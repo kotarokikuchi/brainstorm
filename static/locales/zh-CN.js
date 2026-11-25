@@ -373,6 +373,9 @@ export default {
   'skill.addTag': '添加标签',
   'skill.removeTag': '移除标签 {tag}',
   'skill.noVersions': '还没有版本。',
+  'skill.copy': '复制',  // button: copies the Markdown of the skill
+  'skill.copied': '已复制 Markdown',  // shown on the Copy button for a moment
+  'skill.download': '下载 .md',  // link: downloads the skill as a .md file
   'topbar.settings': '设置',
   'topbar.settingsLlm': '配置 LLM',
   'topbar.settingsBackup': '配置备份（Object Storage）',

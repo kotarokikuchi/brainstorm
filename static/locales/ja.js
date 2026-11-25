@@ -373,6 +373,9 @@ export default {
   'skill.addTag': 'タグを追加',
   'skill.removeTag': 'タグ {tag} を削除',
   'skill.noVersions': 'バージョンはまだありません。',
+  'skill.copy': 'コピー',  // button: copies the Markdown of the skill
+  'skill.copied': 'Markdownをコピーしました',  // shown on the Copy button for a moment
+  'skill.download': '.mdをダウンロード',  // link: downloads the skill as a .md file
   'topbar.settings': '設定',
   'topbar.settingsLlm': 'LLM の設定',
   'topbar.settingsBackup': 'バックアップの設定（オブジェクトストレージ）',

@@ -373,6 +373,9 @@ export default {
   'skill.addTag': 'Добавить тег',
   'skill.removeTag': 'Удалить тег {tag}',
   'skill.noVersions': 'Версий пока нет.',
+  'skill.copy': 'Копировать',  // button: copies the Markdown of the skill
+  'skill.copied': 'Markdown скопирован',  // shown on the Copy button for a moment
+  'skill.download': 'Скачать .md',  // link: downloads the skill as a .md file
   'topbar.settings': 'Настройки',
   'topbar.settingsLlm': 'Настроить LLM',
   'topbar.settingsBackup': 'Настроить резервное копирование (Object Storage)',

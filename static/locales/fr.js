@@ -373,6 +373,9 @@ export default {
   'skill.addTag': 'Ajouter une étiquette',
   'skill.removeTag': 'Retirer l’étiquette {tag}',
   'skill.noVersions': 'Aucune version pour l’instant.',
+  'skill.copy': 'Copier',  // button: copies the Markdown of the skill
+  'skill.copied': 'Markdown copié',  // shown on the Copy button for a moment
+  'skill.download': 'Télécharger .md',  // link: downloads the skill as a .md file
   'topbar.settings': 'Paramètres',
   'topbar.settingsLlm': 'Configurer les LLM',
   'topbar.settingsBackup': 'Configurer la sauvegarde (Object Storage)',
