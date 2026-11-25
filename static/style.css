@@ -126,6 +126,16 @@ button.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; s
 .switch input:checked + span { background: var(--accent); }
 .switch input:checked + span::after { left: 16px; }
 .boundary { pointer-events: none; }
+/* group: the area and the name do not take clicks meant for the background; only the border (and the name) select it */
+.group { pointer-events: none; }
+.group-hit { pointer-events: stroke; cursor: pointer; }
+.group-hit:hover { stroke: var(--c); stroke-opacity: .14; }
+.group-label { cursor: pointer; user-select: none; }
+#group-toolbar { transform: translate(-50%, calc(-100% - 14px)); }
+#group-color-btn .dot { width: 20px; height: 20px; border-radius: 50%; display: block; }
+#group-colors { flex-direction: column; align-items: stretch; transform: translateX(-50%); padding: 12px; }
+/* several topics selected: the bar keeps only what applies to all of them */
+#toolbar.multi .single, #toolbar:not(.multi) #group-btn { display: none; }
 .adder { position: absolute; width: 26px; height: 26px; padding: 0; border: none; border-radius: 50%; background: #2f80ff; color: #fff; font-size: 18px; line-height: 26px; transform: translate(-50%, -50%); }
 .adder:hover { background: var(--accent); }
 #hints { position: absolute; display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }

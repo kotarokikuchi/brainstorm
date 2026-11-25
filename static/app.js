@@ -1,6 +1,6 @@
 import {
   PALETTE, uid, newMap, branchToText, textToBranches, findNode, addChild, addSibling, removeNode, commitText,
-  History, fmtSize, layout, edgePath, navigate, moveNode, dropTarget, addLink, removeLink, linkPath, linkHandle, pasteBranch, safeUrl, sideToward, indentNode, outdentNode, branchColor, toMarkdown, slides, cloudPath, branchBounds, MARKERS, markerShape, safeColor, wrapLines, isHex, hexColor, sanitizeBranch, FILE_ID,
+  History, fmtSize, layout, edgePath, navigate, moveNode, moveNodes, topLevel, removeNodes, addGroup, removeGroup, cleanGroups, groupBounds, dropTarget, addLink, removeLink, linkPath, linkHandle, pasteBranch, safeUrl, sideToward, indentNode, outdentNode, branchColor, toMarkdown, slides, cloudPath, branchBounds, MARKERS, markerShape, safeColor, wrapLines, isHex, hexColor, sanitizeBranch, FILE_ID,
 } from './model.js';
 import { folderOf, childFolders, folderPath, removeFolder, placeDoc, subtree, moveFolder, folderOptions, sortItems, searchItems } from './folders.js';
 import { initBoard, openBoard, closeBoard, currentBoard, newBoard, boardSvg, boardPlace, renameBoard } from './board.js';
@@ -35,6 +35,8 @@ let toolbarOn = false;   // floating bar visible (only after clicking a node)
 let focusId = null;      // focus mode: id of the branch shown as the centre (null = whole map)
 let outlineOn = false;   // outline mode: editable list in place of the map      // {id, isNew} while the input is active
 let boxes = [];          // boxes from the last render
+const multi = new Set(); // every selected id while two or more topics are selected ("selected" is the last one clicked)
+let selectedGroup = null; // id of the selected group (the border around several topics)
 let history = new History();
 const view = { x: 0, y: 0, k: 1 };  // viewport translation + scale
 const WIDTHS = { thin: 1.5, medium: 3, thick: 5 };
@@ -82,12 +84,12 @@ const mapKeys = (e) => map && !editing && !presenting && document.body.dataset.v
 function copyBranchTo(e) {
   actions.copy();
   e.clipboardData.setData(BRANCH, clipboard);
-  e.clipboardData.setData('text/plain', branchToText(JSON.parse(clipboard)));  // indented list for other programs
+  e.clipboardData.setData('text/plain', [].concat(JSON.parse(clipboard)).map(b => branchToText(b)).join('\n'));  // indented list for other programs
   e.preventDefault();
 }
 document.addEventListener('copy', (e) => { if (mapKeys(e) && selected) copyBranchTo(e); });
 document.addEventListener('cut', (e) => {  // cut = copy and delete (the central node stays)
-  if (!mapKeys(e) || !selected || selected === map.root.id) return;
+  if (!mapKeys(e) || !selected || (!multi.size && selected === map.root.id)) return;
   clearTimeout(pendingMapCut);
   copyBranchTo(e);
   deleteSelected();
@@ -98,7 +100,7 @@ document.addEventListener('paste', (e) => {
   const json = e.clipboardData.getData(BRANCH), text = e.clipboardData.getData('text/plain');
   if (json.length > MAX_CLIP) { clearTimeout(pendingMapPaste); e.preventDefault(); return; }  // too big: refuse
   let branches = [];
-  try { branches = json ? [JSON.parse(json)] : textToBranches(text.slice(0, 100000)); } catch { /* invalid branch: ignore */ }
+  try { branches = json ? [].concat(JSON.parse(json)) : textToBranches(text.slice(0, 100000)); } catch { /* invalid branch: ignore */ }
   if (!branches.length || !branches.every(b => okBranch(b))) return;
   clearTimeout(pendingMapPaste);
   e.preventDefault();
@@ -507,7 +509,10 @@ async function openMap(id) {
   map = doc;
   if (map.type && map.type !== 'map') { const type = map.type; map = null; location.hash = `#/${type}/${id}`; return; }  // old board or skill address
   history = new History();
+  cleanGroups(map);  // the file may have been edited by hand
   selected = map.root.id;
+  multi.clear();
+  selectedGroup = null;
   toolbarOn = false;
   focusId = null;
   outlineOn = false;
@@ -598,12 +603,17 @@ function render() {
     while (id && !boxes.some(b => b.id === id)) id = findNode(map.root, id)?.parent?.id;
     selected = id ?? focusId ?? map.root.id;
   }
+  // several topics selected: only the visible ones count, and the set is dropped once "selected" is no longer in it
+  // (a new topic, an arrow key, an undo...)
+  for (const id of multi) if (!boxes.some(b => b.id === id)) multi.delete(id);
+  if (multi.size < 2 || !multi.has(selected)) multi.clear();
   $('#focus-bar').hidden = !focusId;
   if (focusId) $('#focus-title').textContent = findNode(map.root, focusId).node.text;
   viewport.setAttribute('transform', `translate(${view.x} ${view.y}) scale(${view.k})`);
   viewport.replaceChildren();
   // in the list, longest edges first: the trunk is segmented with each branch's colour
   const edges = map.layout === 'list' ? [...res.edges].reverse() : res.edges;
+  drawGroups();
   // "show as outline": dashed area around the branch, behind everything
   for (const b of boxes) {
     if (!findNode(map.root, b.id).node.boundary) continue;
@@ -629,19 +639,21 @@ function render() {
     }
   }
   drawLinks();
+  drawGroupLabels();
   if (drag?.active) drawDrop();
   if (editing) placeInput();
   if (outlineOn) renderOutline();
   placeAnchors();
   placeOverlays();
   placeLinkBar();
+  placeGroupBar();
 }
 
 const warned = new Set();  // invalid nodes already reported in the console
 function drawNode(b) {
   const n = findNode(map.root, b.id).node;
   const g = el('g', { class: 'node', 'data-id': b.id }, viewport);
-  g.addEventListener('click', (ev) => { ev.stopPropagation(); select(b.id, true); });
+  g.addEventListener('click', (ev) => { ev.stopPropagation(); if (ev.ctrlKey || ev.metaKey) togglePick(b.id); else select(b.id, true); });
   g.addEventListener('dblclick', (ev) => { ev.stopPropagation(); startEdit(b.id, false); });
   if (drag?.active && drag.ids.has(b.id)) g.classList.add('dragging');
   // effective shape: root without a box, 1st level pill, the rest underlined
@@ -687,7 +699,7 @@ function drawNode(b) {
     lines.forEach((line, i) => { el('tspan', { x: tx, y: y0 + i * lh }, t).textContent = line; });
   }
   if (L || R) drawInlineIcons(b, cy, g, n);  // after the text: the node's textContent still starts with its text
-  if (b.id === selected && !selectedLink) {
+  if ((b.id === selected || multi.has(b.id)) && !selectedLink && !selectedGroup) {
     el('rect', { class: 'selected-ring', x: b.x - 4, y: b.y - 4, width: b.w + 8, height: b.h + 8, rx: 8 }, g);
   }
   if (n.children.length && b.depth > 0) drawToggle(b, n, g);
@@ -718,14 +730,90 @@ function drawToggle(b, n, g) {
 // the floating bar only appears when the node was clicked (not on open or keyboard navigation)
 function select(id, byClick = false) {
   selected = id;
+  multi.clear();
   toolbarOn = byClick;
-  selectedLink = null;
+  selectedLink = selectedGroup = null;
   nodeMenu.hidden = true;
   render();
 }
 
+// the selected topics: several (Ctrl+click) or the single one
+const picked = () => (multi.size ? [...multi] : selected ? [selected] : []);
+
+// Ctrl+click: adds the topic to the selection, or takes it out
+function togglePick(id) {
+  if (!selected || selectedLink || selectedGroup) return select(id, true);
+  if (!multi.size && id === selected) return;
+  if (!multi.size) multi.add(selected);
+  if (multi.delete(id)) selected = [...multi].at(-1);
+  else { multi.add(id); selected = id; }
+  if (multi.size < 2) multi.clear();
+  toolbarOn = true;
+  closeNodePops();
+  render();
+}
+
+// ---------- Groups: a border around the selected topics ----------
+const currentGroup = () => (map?.groups ?? []).find(g => g.id === selectedGroup);
+
+function groupPicked() {
+  if (multi.size < 2) return;
+  let group = null;
+  mutate(() => { group = addGroup(map, [...multi]); });
+  if (!group) return;
+  multi.clear();
+  selectedGroup = group.id;  // selected right away: the bar offers the name and the colour
+  render();
+}
+
+function setGroup(changes) {
+  const g = currentGroup();
+  if (g) mutate(() => { for (const [k, v] of Object.entries(changes)) { if (v == null) delete g[k]; else g[k] = v; } });
+}
+
+// behind everything: dashed area around the visible branches of the group's topics, with its name on top
+function drawGroups() {
+  groupLabels = [];
+  for (const g of map.groups ?? []) {
+    const r = groupBounds(map, boxes, g);
+    if (!r) continue;  // every topic hidden (collapsed branch, focus on another one)
+    const color = hexColor(g.color) || branchColor(map.root, g.nodes.find(id => boxes.some(b => b.id === id)));
+    const sel = g.id === selectedGroup, shape = { x: r.x, y: r.y, width: r.w, height: r.h, rx: 18 };
+    el('rect', { ...shape, class: 'group', fill: color, 'fill-opacity': 0.06, stroke: color, 'stroke-width': sel ? 2.5 : 1.5, 'stroke-dasharray': '10 5' }, viewport);
+    const pick = (e) => { e.stopPropagation(); if (selectedGroup !== g.id) groupColors.hidden = true; selectedGroup = g.id; selectedLink = null; multi.clear(); closeNodePops(); render(); };
+    // only the border takes the click: inside, the topics and the background keep working
+    el('rect', { ...shape, class: 'group-hit', fill: 'none', stroke: 'transparent', 'stroke-width': 12, style: `--c:${color}` }, viewport).addEventListener('click', pick);
+    if (g.label) groupLabels.push({ g, r, color, pick });
+  }
+}
+
+// the names go on top of everything (a tag on the top border), so lines and topics never hide them
+let groupLabels = [];
+function drawGroupLabels() {
+  for (const { g, r, color, pick } of groupLabels) {
+    const tag = el('g', { class: 'group-label' }, viewport), font = '600 12px "Noto Sans", sans-serif';
+    ctx.font = font;
+    const w = ctx.measureText(g.label).width + 16;
+    el('rect', { x: r.x + 14, y: r.y - 11, width: w, height: 22, rx: 11, fill: color }, tag);
+    el('text', { x: r.x + 14 + w / 2, y: r.y, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: textOn(color), style: `font: ${font}` }, tag).textContent = g.label;
+    tag.addEventListener('click', pick);
+  }
+}
+
+const groupBar = $('#group-toolbar'), groupColors = $('#group-colors');
+function placeGroupBar() {
+  const g = !outlineOn && currentGroup(), r = g && groupBounds(map, boxes, g);
+  groupBar.hidden = !r;
+  if (groupBar.hidden) { groupColors.hidden = true; return; }
+  const x = view.x + (r.x + r.w / 2) * view.k, y = view.y + r.y * view.k;
+  Object.assign(groupBar.style, { left: `${x}px`, top: `${y}px` });
+  Object.assign(groupColors.style, { left: `${x}px`, top: `${y + 8}px` });
+  groupBar.querySelector('.dot').style.background = hexColor(g.color) || branchColor(map.root, g.nodes.find(id => boxes.some(b => b.id === id)));
+  for (const s of groupColors.querySelectorAll('[data-value]')) s.classList.toggle('active', s.dataset.value === (g.color ?? ''));
+}
+
 // ---------- Mutations + history ----------
-const snapshot = () => JSON.stringify({ root: map.root, layout: map.layout, links: map.links ?? [] });
+const snapshot = () => JSON.stringify({ root: map.root, layout: map.layout, links: map.links ?? [], groups: map.groups ?? [] });
 
 function mutate(fn) {
   const before = snapshot();
@@ -750,6 +838,17 @@ function deleteSelected() {
     mutate(() => removeLink(map, id));
     return;
   }
+  if (selectedGroup) {
+    const id = selectedGroup;
+    selectedGroup = null;
+    mutate(() => removeGroup(map, id));  // only the border: the topics stay
+    return;
+  }
+  if (multi.size) {
+    if (!topLevel(map, [...multi]).length) return;  // only the central topic: nothing to delete
+    mutate(() => { selected = removeNodes(map, [...multi]); multi.clear(); });
+    return;
+  }
   if (!selected || selected === map.root.id) return;
   mutate(() => { selected = removeNode(map, selected); });
 }
@@ -765,7 +864,9 @@ function load(state) {
   map.root = s.root;
   map.layout = s.layout;
   map.links = s.links ?? [];
+  map.groups = s.groups ?? [];
   if (!map.links.some(k => k.id === selectedLink)) selectedLink = null;
+  if (!map.groups.some(g => g.id === selectedGroup)) selectedGroup = null;
   if (selected !== null && !findNode(map.root, selected)) selected = map.root.id;
 }
 
@@ -864,6 +965,9 @@ document.addEventListener('keydown', (ev) => {
   } else if (ctrl && (key.toLowerCase() === 'b' || key.toLowerCase() === 'i')) {
     ev.preventDefault();
     toggleText(key.toLowerCase() === 'b' ? 'textBold' : 'textItalic');
+  } else if (ctrl && key.toLowerCase() === 'g') {
+    ev.preventDefault();
+    groupPicked();
   } else if (ctrl && key.toLowerCase() === 'c') {
     actions.copy();
   } else if (ctrl && key.toLowerCase() === 'x') {
@@ -886,10 +990,11 @@ document.addEventListener('keydown', (ev) => {
     actions.sibling();
   } else if (key === 'Escape') {
     // Esc closes whatever is open; with nothing open, it leaves focus mode
-    const busy = linking || selectedLink || nodePops.some(p => !p.hidden) || [...document.querySelectorAll('.link-pop')].some(p => !p.hidden);
+    const busy = linking || selectedLink || selectedGroup || multi.size || nodePops.some(p => !p.hidden) || [...document.querySelectorAll('.link-pop')].some(p => !p.hidden);
     if (!busy && focusId) setFocus(null);
     linking = null;
-    selectedLink = null;
+    selectedLink = selectedGroup = null;
+    multi.clear();
     closeNodePops();
     closeLinkPops();
     render();
@@ -1025,10 +1130,11 @@ function fillCustomRows() {
   }
 }
 
+// applies to every selected topic
 function setStyle(changes) {
-  const n = findNode(map.root, selected).node;
-  if (Object.entries(changes).every(([k, v]) => (n[k] ?? null) === (v ?? null))) return;
-  mutate(() => Object.assign(n, changes));
+  const nodes = picked().map(id => findNode(map.root, id).node);
+  if (nodes.every(n => Object.entries(changes).every(([k, v]) => (n[k] ?? null) === (v ?? null)))) return;
+  mutate(() => { for (const n of nodes) Object.assign(n, changes); });
 }
 
 const applyColor = (prop, v) => setStyle(prop === 'color' ? { color: v || null, fillNone: false } : { [prop]: v || null });
@@ -1059,16 +1165,19 @@ $('#undo').onclick = undo;
 $('#redo').onclick = redo;
 
 function placeOverlays() {
-  const b = drag?.active || linking || selectedLink || outlineOn ? null : boxes.find(b => b.id === selected);
+  const b = drag?.active || linking || selectedLink || selectedGroup || outlineOn ? null : boxes.find(b => b.id === selected);
   toolbar.hidden = !b || !toolbarOn;
+  toolbar.classList.toggle('multi', multi.size > 0);  // several topics: only what applies to all of them
   if (toolbar.hidden) closeNodePops();
-  addChildBtn.hidden = addSiblingBtn.hidden = hints.hidden = !b || !!editing;
+  addChildBtn.hidden = addSiblingBtn.hidden = hints.hidden = !b || !!editing || multi.size > 0;
   if (!b) return;
   const sx = (x) => view.x + x * view.k, sy = (y) => view.y + y * view.k;
   const n = findNode(map.root, b.id).node;
   const pos = (el, x, y) => { el.style.left = `${x}px`; el.style.top = `${y}px`; };
 
-  pos(toolbar, sx(b.x + b.w / 2), sy(b.y));
+  // with several topics, the bar goes above the highest one, centred over them all, so it covers none of them
+  const sel = multi.size ? boxes.filter(x => multi.has(x.id)) : [b];
+  pos(toolbar, sx((Math.min(...sel.map(x => x.x)) + Math.max(...sel.map(x => x.x + x.w))) / 2), sy(Math.min(...sel.map(x => x.y))));
   // popovers below the node, but never past the bottom edge of the screen
   const below = (pop, x) => pos(pop, x, Math.max(8, Math.min(sy(b.y + b.h) + 14, svg.clientHeight - pop.offsetHeight - 8)));
   below(stylePop, sx(b.x + b.w / 2) - 140);
@@ -1224,7 +1333,7 @@ svg.addEventListener('pointermove', (e) => {
 });
 svg.addEventListener('pointerup', () => {
   if (pan && !pan.moved) {
-    selected = selectedLink = null;
+    selected = selectedLink = selectedGroup = null;
     stylePop.hidden = nodeMenu.hidden = true;
     render();
   }
@@ -1240,8 +1349,10 @@ viewport.addEventListener('pointerdown', (e) => {
   if (!g || e.button !== 0 || editing || linking || e.target.closest('.toggle') || g.dataset.id === map.root.id) return;
   const ids = new Set();
   const collect = (n) => { ids.add(n.id); n.children.forEach(collect); };
-  collect(findNode(map.root, g.dataset.id).node);
-  drag = { id: g.dataset.id, ids, sx: e.clientX, sy: e.clientY, active: false, target: null };
+  // dragging one of several selected topics takes them all
+  const many = multi.has(g.dataset.id) ? topLevel(map, [...multi]) : null;
+  for (const id of many ?? [g.dataset.id]) collect(findNode(map.root, id).node);
+  drag = { id: g.dataset.id, ids, many, sx: e.clientX, sy: e.clientY, active: false, target: null };
 });
 
 window.addEventListener('pointermove', (e) => {
@@ -1253,19 +1364,20 @@ window.addEventListener('pointermove', (e) => {
   const r = svg.getBoundingClientRect();
   drag.x = (e.clientX - r.left - view.x) / view.k;
   drag.y = (e.clientY - r.top - view.y) / view.k;
-  drag.target = dropTarget(map, boxes, drag.id, drag.x, drag.y);
+  // with several topics, none of the dragged branches can be the target
+  drag.target = dropTarget(map, drag.many ? boxes.filter(b => !drag.ids.has(b.id)) : boxes, drag.id, drag.x, drag.y);
   render();
 });
 
 window.addEventListener('pointerup', () => {
   if (!drag) return;
-  const { id, active, target } = drag;
+  const { id, active, target, many } = drag;
   drag = null;
   svg.classList.remove('panning');
   if (!active) return;
   if (target) {
     history.push(snapshot());
-    if (moveNode(map, id, target.parentId, target.index, target.side)) {
+    if (many ? moveNodes(map, many, target.parentId, target.index, target.side) : moveNode(map, id, target.parentId, target.index, target.side)) {
       selected = id;
       scheduleSave();
     } else {
@@ -1285,7 +1397,7 @@ function drawDrop() {
     el('path', { d: edgePath(p.kind ?? map.layout, p, ph), fill: 'none', stroke: '#d4d2de', 'stroke-width': 3, class: 'drop-placeholder' }, viewport);
     el('rect', { ...ph, x: ph.x, y: ph.y, width: W, height: H, rx: 6, fill: '#e2e0ea', class: 'drop-placeholder' }, viewport);
   }
-  const text = findNode(map.root, drag.id).node.text;
+  const text = findNode(map.root, drag.id).node.text + (drag.many?.length > 1 ? `  +${drag.many.length - 1}` : '');
   const g = el('g', { class: 'drag-ghost' }, viewport);
   el('rect', { x: drag.x + 8, y: drag.y - 14, width: Math.max(60, text.length * 8 + 20), height: 28, rx: 8, fill: '#fff', stroke: '#2f80ff', 'stroke-width': 2 }, g);
   el('text', { x: drag.x + 18, y: drag.y, 'dominant-baseline': 'central', style: `font: ${fontFor(2)}` }, g).textContent = text;
@@ -1473,9 +1585,14 @@ const actions = {
   },
   link: () => { linking = { from: selected, target: null, byClick: true }; render(); },
   // src: source map (images and attachments are copied when pasting into another map); system: see "Map clipboard"
-  copy: () => { clipboard = JSON.stringify({ ...findNode(map.root, selected).node, src: map.id }); },
-  cut: () => { if (selected === map.root.id) return; actions.copy(); deleteSelected(); },
-  paste: () => { if (clipboard) pasteBranches([JSON.parse(clipboard)]); },
+  // several topics travel as a list of branches; a single one as the branch itself (as other versions expect)
+  copy: () => {
+    const ids = multi.size ? topLevel(map, [...multi]) : [];
+    const branches = (ids.length ? ids : [selected]).map(id => ({ ...findNode(map.root, id).node, src: map.id }));
+    clipboard = JSON.stringify(branches.length === 1 ? branches[0] : branches);
+  },
+  cut: () => { if (!multi.size && selected === map.root.id) return; actions.copy(); deleteSelected(); },
+  paste: () => { if (clipboard) pasteBranches([].concat(JSON.parse(clipboard))); },
   delete: deleteSelected,
 };
 
@@ -1722,6 +1839,23 @@ linkMenu.onclick = (e) => {
   if (a === 'delete') deleteSelected();
 };
 
+// group bar: colour, name, remove the border
+$('#group-btn').onclick = groupPicked;
+groupColors.querySelector('.swatches').append(...['', ...PALETTE, ...EXTRA_COLORS].map(swatch));
+for (const p of [groupBar, groupColors]) p.addEventListener('mousedown', (e) => { if (e.target.closest('button')) e.preventDefault(); });
+$('#group-color-btn').onclick = () => { groupColors.hidden = !groupColors.hidden; };
+groupColors.onclick = (e) => {
+  const v = e.target.closest('[data-value]')?.dataset.value;
+  if (v !== undefined) { groupColors.hidden = true; setGroup({ color: v || null }); }
+};
+$('#group-name-btn').onclick = () => {
+  const g = currentGroup();
+  if (!g) return;
+  const label = prompt(t('map.group.namePrompt'), g.label ?? '');
+  if (label !== null && (label.trim() || null) !== (g.label ?? null)) setGroup({ label: label.trim() || null });
+};
+$('#group-delete-btn').onclick = deleteSelected;
+
 // ---------- Resizing a node ----------
 let resizing = null;  // {node, sx, w0, sign, factor, pushed} while dragging the dot
 
@@ -1930,7 +2064,8 @@ function toggleText(prop) {
   const hit = findNode(map.root, selected);
   const cur = prop === 'textBold' ? isBold(hit.node, hit.depth) : !!hit.node.textItalic;
   const def = prop === 'textBold' ? hit.depth <= 1 : false;
-  setStyle({ [prop]: !cur === def ? null : !cur });
+  // several topics (of different levels, each with its own default): the explicit value goes to all of them
+  setStyle({ [prop]: !multi.size && !cur === def ? null : !cur });
 }
 
 $('#text-btn').onclick = () => openNodePop(textPop);
@@ -2141,7 +2276,7 @@ async function standaloneSvg() {
   const clone = svg.cloneNode(true);
   clone.removeAttribute('id');
   clone.querySelector('#viewport').removeAttribute('transform');
-  const uiOnly = '.selected-ring, .resize-handle, .link-bend, .link-end, .link-hit, .anchor-dot, .link-preview, .link-target, .drop-placeholder, .drag-ghost';
+  const uiOnly = '.selected-ring, .group-hit, .resize-handle, .link-bend, .link-end, .link-hit, .anchor-dot, .link-preview, .link-target, .drop-placeholder, .drag-ghost';
   for (const e of clone.querySelectorAll(uiOnly)) e.remove();
   const defs = clone.querySelector('defs');
   for (const id of new Set([...clone.querySelectorAll('use')].map(u => u.getAttribute('href')))) {
@@ -2244,7 +2379,7 @@ $('#history-list').addEventListener('click', async (e) => {
   const old = await r.json();
   historyPanel.hidden = true;
   // restoring is a change like any other: it goes into undo and is saved over the current one
-  mutate(() => { map.root = old.root; map.layout = old.layout ?? 'map'; map.links = old.links ?? []; });
+  mutate(() => { map.root = old.root; map.layout = old.layout ?? 'map'; map.links = old.links ?? []; map.groups = old.groups ?? []; cleanGroups(map); });
 });
 
 // ---------- Map menu (title): duplicate / move to trash ----------

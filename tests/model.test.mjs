@@ -686,3 +686,68 @@ test('toMarkdown percent-encodes parentheses in a URL so it cannot leave the lin
   const md = toMarkdown({ root: { text: 'R', children: [{ text: 'T', url: 'https://x/)[click](javascript:alert(1))', children: [] }] } });
   assert.ok(md.includes('[T](https://x/%29[click]%28javascript:alert%281%29%29)'), md);
 });
+
+// ---- Multiple selection and groups ----
+import { topLevel, removeNodes, moveNodes, addGroup, removeGroup, cleanGroups, groupBounds } from '../static/model.js';
+
+test('topLevel drops the root and topics inside another selected branch, in document order', () => {
+  const { m, r1, l1, r2, g1, g2 } = sample('map');
+  assert.deepEqual(topLevel(m, [g2.id, r2.id, r1.id, m.root.id, g1.id]), [r1.id, r2.id]);
+  assert.deepEqual(topLevel(m, [g2.id, l1.id, g1.id]), [g1.id, g2.id, l1.id]);
+  assert.deepEqual(topLevel(m, ['nope']), []);
+});
+
+test('removeNodes deletes every selected branch and returns the parent of the first', () => {
+  const { m, r1, l1, r2, g1, g2 } = sample('map');
+  assert.equal(removeNodes(m, [g1.id, l1.id]), r1.id);
+  assert.deepEqual(m.root.children.map(c => c.id), [r1.id, r2.id]);
+  assert.deepEqual(r1.children.map(c => c.id), [g2.id]);
+  assert.equal(removeNodes(m, [m.root.id]), null, 'the root never goes');
+});
+
+test('moveNodes moves the selected branches together, in order, all or nothing', () => {
+  const { m, r1, l1, r2, g1, g2 } = sample('map');
+  assert.equal(moveNodes(m, [g2.id, g1.id], r2.id, 0), true);
+  assert.deepEqual(r2.children.map(c => c.id), [g1.id, g2.id], 'document order is kept');
+  assert.deepEqual(r1.children, []);
+  // reordering inside the same parent: the two land together after the third
+  const g3 = addChild(m, r2.id);
+  assert.equal(moveNodes(m, [g1.id, g2.id], r2.id, 3), true);
+  assert.deepEqual(r2.children.map(c => c.id), [g3.id, g1.id, g2.id]);
+  // a target inside one of the moved branches refuses the whole move
+  assert.equal(moveNodes(m, [l1.id, r2.id], g3.id, 0), false);
+  assert.deepEqual(m.root.children.map(c => c.id), [r1.id, l1.id, r2.id]);
+});
+
+test('groups: created from 2+ existing topics, cleaned when topics vanish, removed by id', () => {
+  const { m, r1, l1, g1 } = sample('map');
+  assert.equal(addGroup(m, [r1.id]), null, 'one topic is not a group');
+  assert.equal(addGroup(m, [r1.id, r1.id, 'nope']), null, 'duplicates and unknown ids do not count');
+  const g = addGroup(m, [g1.id, l1.id, 'nope']);
+  assert.deepEqual(g.nodes, [g1.id, l1.id]);
+  removeNode(m, r1.id);  // takes g1 with it
+  assert.deepEqual(m.groups.map(x => x.nodes), [[l1.id]], 'a vanished topic leaves the group');
+  removeNode(m, l1.id);
+  assert.deepEqual(m.groups, [], 'a group with no topics goes away');
+  const g2 = addGroup(m, m.root.children.map(c => c.id).concat(m.root.id));
+  assert.equal(removeGroup(m, g2.id), true);
+  assert.equal(removeGroup(m, g2.id), false);
+});
+
+test('cleanGroups drops malformed groups and fields of the wrong type', () => {
+  const { m, r1, l1 } = sample('map');
+  m.groups = [null, { id: 'a', nodes: 'x' }, { id: 5, nodes: [r1.id, l1.id] }, { id: 'ok', nodes: [r1.id, l1.id, 7], color: 'red', label: 9 }];
+  cleanGroups(m);
+  assert.deepEqual(m.groups, [{ id: 'ok', nodes: [r1.id, l1.id] }]);
+});
+
+test('groupBounds encloses the visible branches of the members, or is null when none shows', () => {
+  const { m, r1, l1, g1, g2 } = sample('map');
+  const res = layout(m, measure), by = byId(res);
+  const b = groupBounds(m, res.nodes, { id: 'g', nodes: [r1.id, l1.id] }, 10);
+  assert.equal(b.x, by[l1.id].x - 10, 'left edge: the left topic');
+  assert.equal(b.x + b.w, Math.max(by[g1.id].x + by[g1.id].w, by[g2.id].x + by[g2.id].w) + 10, 'right edge: the children of the right topic');
+  r1.collapsed = true;
+  const res2 = layout(m, measure);
+  assert.equal(groupBounds(m, res2.nodes, { id: 'g', nodes: [g1.id, g2.id] }, 10), null, 'members hidden in a collapsed branch');
+});

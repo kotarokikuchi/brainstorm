@@ -197,14 +197,15 @@
     <div id="toolbar" class="card" hidden>
       <button id="style-btn" class="icon" data-i18n-title="map.toolbar.style" title="Cor e forma"><svg viewBox="0 0 24 24"><use href="#i-bucket-droplet"/></svg></button>
       <button id="text-btn" class="icon" data-i18n-title="map.toolbar.text" title="Estilo do texto"><svg viewBox="0 0 24 24"><use href="#i-text-color"/></svg></button>
-      <button id="image-btn" class="icon" data-i18n-title="map.toolbar.image" title="Imagem"><svg viewBox="0 0 24 24"><use href="#i-photo"/></svg></button>
-      <button id="icon-btn" class="icon" data-i18n-title="map.toolbar.icons" title="Ícones"><span class="emoji">😀</span></button>
-      <button id="attach-btn" class="icon" data-i18n-title="map.toolbar.attachments" title="Anexos"><svg viewBox="0 0 24 24"><use href="#i-paperclip"/></svg></button>
-      <button id="url-btn" class="icon" data-i18n-title="common.link" title="Link"><svg viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
-      <button id="comment-btn" class="icon" data-i18n-title="map.toolbar.comments" title="Comentários (Alt+Shift+C)"><svg viewBox="0 0 24 24"><use href="#i-message"/></svg></button>
-      <button id="link-btn" class="icon" data-i18n-title="map.connect" title="Ligar a outro nó"><svg viewBox="0 0 24 24"><use href="#i-line"/></svg></button>
+      <button id="image-btn" class="icon single" data-i18n-title="map.toolbar.image" title="Imagem"><svg viewBox="0 0 24 24"><use href="#i-photo"/></svg></button>
+      <button id="icon-btn" class="icon single" data-i18n-title="map.toolbar.icons" title="Ícones"><span class="emoji">😀</span></button>
+      <button id="attach-btn" class="icon single" data-i18n-title="map.toolbar.attachments" title="Anexos"><svg viewBox="0 0 24 24"><use href="#i-paperclip"/></svg></button>
+      <button id="url-btn" class="icon single" data-i18n-title="common.link" title="Link"><svg viewBox="0 0 24 24"><use href="#i-link"/></svg></button>
+      <button id="comment-btn" class="icon single" data-i18n-title="map.toolbar.comments" title="Comentários (Alt+Shift+C)"><svg viewBox="0 0 24 24"><use href="#i-message"/></svg></button>
+      <button id="link-btn" class="icon single" data-i18n-title="map.connect" title="Ligar a outro nó"><svg viewBox="0 0 24 24"><use href="#i-line"/></svg></button>
+      <button id="group-btn" class="icon" data-i18n-title="map.toolbar.group" title="Agrupar em um contorno (Ctrl+G)"><svg viewBox="0 0 24 24"><use href="#i-lasso"/></svg></button>
       <button id="delete-btn" class="icon" data-i18n-title="map.toolbar.delete" title="Apagar (Del)"><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg></button>
-      <button id="more-btn" class="icon" data-i18n-title="common.moreOptions" title="Mais opções"><svg viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
+      <button id="more-btn" class="icon single" data-i18n-title="common.moreOptions" title="Mais opções"><svg viewBox="0 0 24 24"><use href="#i-dots"/></svg></button>
     </div>
     <div id="image-pop" class="card" hidden>
       <label id="image-drop" class="drop">
@@ -272,6 +273,13 @@
       <hr>
       <button data-action="delete" class="danger"><span data-i18n="common.delete">Apagar</span> <kbd>Del</kbd></button>
     </div>
+    <!-- bar of the selected group (border around several topics) -->
+    <div id="group-toolbar" class="card" hidden>
+      <button id="group-color-btn" class="icon" data-i18n-title="map.link.color" title="Cor"><span class="dot"></span></button>
+      <button id="group-name-btn" class="icon" data-i18n-title="map.group.name" title="Nome do grupo"><svg viewBox="0 0 24 24"><use href="#i-pencil"/></svg></button>
+      <button id="group-delete-btn" class="icon" data-i18n-title="map.group.delete" title="Remover o contorno (os nós ficam)"><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg></button>
+    </div>
+    <div id="group-colors" class="card" hidden><p data-i18n="map.style.themeColors">Cores do tema</p><div class="swatches"></div></div>
     <!-- bar of the selected link -->
     <div id="link-toolbar" class="card" hidden>
       <button id="link-color-btn" class="icon" data-i18n-title="map.link.color" title="Cor"><span class="dot"></span></button>

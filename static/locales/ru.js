@@ -118,6 +118,7 @@ export default {
   'map.toolbar.text': 'Стиль текста',
   'map.toolbar.image': 'Изображение',
   'map.toolbar.icons': 'Значки',
+  'map.toolbar.group': 'Объединить в группу (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Вложения',
   'map.toolbar.comments': 'Комментарии (Alt+Shift+C)',
   'map.toolbar.delete': 'Удалить (Del)',
@@ -220,6 +221,9 @@ export default {
   'map.link.addLabel': 'Добавить подпись',  // menu item
   'map.link.delete': 'Удалить связь',  // menu item
   'map.link.labelPrompt': 'Подпись связи',  // prompt
+  'map.group.name': 'Название группы',  // tooltip: bar of the selected group
+  'map.group.delete': 'Убрать рамку (темы останутся)',  // tooltip: bar of the selected group
+  'map.group.namePrompt': 'Название группы',  // prompt
   'map.link.exitTop': 'Выход сверху',  // tooltip: side of the topic the connection leaves from
   'map.link.exitRight': 'Выход справа',
   'map.link.exitBottom': 'Выход снизу',
