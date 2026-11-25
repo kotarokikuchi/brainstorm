@@ -77,8 +77,13 @@ Um quadro branco com aparência de desenho à mão, para diagramas e esboços.
 Os skills são arquivos Markdown feitos para servir de instruções para LLMs — uma biblioteca pessoal
 de prompts e procedimentos.
 
-- **Editor:** modos Editar, Dividir e Preview; o preview é atualizado enquanto você digita e nunca
-  executa scripts nem carrega imagens remotas.
+- **Editor:** modos Editar, Dividir e Preview. O painel de Markdown tem números de linha, destaque
+  da linha atual e cores para títulos, listas, citações e código. O preview é uma folha que se
+  atualiza enquanto você digita e nunca executa scripts nem carrega imagens remotas.
+- **Lado a lado:** o editor e o preview rolam juntos; o bloco sob o cursor fica marcado no preview,
+  e um clique no preview leva o cursor à linha de origem.
+- **Copiar e baixar:** "Copiar" põe o Markdown na área de transferência e "Baixar .md" salva um
+  arquivo com o nome do skill.
 - **Tags:** adicione tags em forma de chips; elas aparecem na lista e são encontradas pela busca.
 - **Versões:** além do histórico automático, "Salvar versão" guarda uma versão nomeada que nunca é
   descartada.
@@ -87,6 +92,9 @@ Qualquer versão pode ser comparada com o texto atual, linha a linha, e restaura
 atual vai para o histórico):
 
 ![Comparação de uma versão salva com o texto atual](screenshots/pt-BR/skill-versions.png)
+
+Durante a comparação, o editor e a comparação também rolam juntos, e a linha sob o cursor fica
+marcada na comparação.
 
 ### Backup automático
 

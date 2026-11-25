@@ -81,8 +81,14 @@ Ein Whiteboard im handgezeichneten Look, für Diagramme und Skizzen.
 Skills sind Markdown-Dateien, die als Anweisungen für LLMs gedacht sind – eine persönliche
 Bibliothek aus Prompts und Abläufen.
 
-- **Editor:** die Modi „Bearbeiten“, „Geteilt“ und „Vorschau“; die Vorschau aktualisiert sich beim
-  Tippen und führt niemals Skripte aus oder lädt Bilder aus dem Netz.
+- **Editor:** die Modi „Bearbeiten“, „Geteilt“ und „Vorschau“. Der Markdown-Bereich zeigt
+  Zeilennummern, hebt die aktuelle Zeile hervor und färbt Überschriften, Listen, Zitate und Code.
+  Die Vorschau ist ein Blatt, das sich beim Tippen aktualisiert und niemals Skripte ausführt oder
+  Bilder aus dem Netz lädt.
+- **Nebeneinander:** Editor und Vorschau scrollen gemeinsam; der Block unter dem Cursor wird in der
+  Vorschau markiert, und ein Klick in die Vorschau setzt den Cursor in die zugehörige Quellzeile.
+- **Kopieren und herunterladen:** „Kopieren“ legt das Markdown in die Zwischenablage, und „.md
+  herunterladen“ speichert es als Datei mit dem Namen des Skills.
 - **Tags:** Füge Tags als Chips hinzu; sie erscheinen in der Liste und werden von der Suche
   gefunden.
 - **Versionen:** Zusätzlich zum automatischen Verlauf legt „Version speichern“ eine benannte Version
@@ -92,6 +98,9 @@ Jede Version lässt sich Zeile für Zeile mit dem aktuellen Text vergleichen und
 aktuelle Text wandert vorher in den Verlauf):
 
 ![Vergleich einer gespeicherten Version mit dem aktuellen Text](screenshots/de/skill-versions.png)
+
+Während des Vergleichs scrollen Editor und Vergleich ebenfalls gemeinsam, und die Zeile unter dem
+Cursor wird im Vergleich markiert.
 
 ### Automatisches Backup
 
