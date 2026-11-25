@@ -31,7 +31,7 @@ FILE_RE = re.compile(r"[a-f0-9]{32}(\.[a-z0-9]{1,10})?")
 SESSION_COOKIE = "brainstorm_session"
 SESSION_RE = re.compile(rf"(?:^|;)\s*{SESSION_COOKIE}=([A-Za-z0-9_-]+)\s*(?:;|$)")
 SESSION_TTL = 30 * 86400
-PUBLIC = {"/login.html", "/login.js", "/style.css", "/i18n.js"}  # plus /fonts/ and /locales/ (look and texts of the login page)
+PUBLIC = {"/login.html", "/login.js", "/style.css", "/i18n.js", "/favicon.svg"}  # plus /fonts/ and /locales/ (look and texts of the login page)
 PUBLIC_DIRS = ("/fonts/", "/locales/")
 # the one from .env.example (and the one it shipped with before v1.7.2): the app refuses to start with them
 EXAMPLE_PASSWORDS = {"change-this-password", "troque-esta-senha"}

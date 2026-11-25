@@ -25,7 +25,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 
 .topbar { height: 52px; display: flex; align-items: center; gap: 16px; padding: 0 16px; background: #fff; border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 18px; color: var(--ink); text-decoration: none; }
-.logo { width: 22px; height: 22px; border-radius: 6px; background: linear-gradient(135deg, #e43fa4, #8b3fd9); }
+.logo { width: 24px; height: 24px; background: url(favicon.svg) center / contain no-repeat; }
 /* a long title (or long menu names in some languages) is cut with an ellipsis; nothing else in the bar shrinks,
    so the buttons on the right never leave the screen */
 .topbar > * { flex-shrink: 0; }

@@ -693,7 +693,7 @@ class AuthTest(unittest.TestCase):
         self.assertEqual(self.call("GET", "/app.js")[0], 302)
         status, headers, _ = self.call("GET", f"/api/maps/abc/files/{'0' * 32}.png")
         self.assertEqual((status, headers["Cache-Control"]), (401, "no-store"), "an attachment 401 is not cached")
-        for public in ("/login.html", "/style.css", "/fonts/kalam-latin-400-normal.woff2"):
+        for public in ("/login.html", "/style.css", "/favicon.svg", "/fonts/kalam-latin-400-normal.woff2"):
             self.assertEqual(self.call("GET", public)[0], 200, public)
 
     def test_login_page_texts_are_public(self):
