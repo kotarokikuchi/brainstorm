@@ -662,6 +662,87 @@ assert.equal((await orcNode()).icons, undefined, 'remove all icons');
 await ev(`document.querySelector('#icon-side [data-value="right"]').click()`);
 await key('Escape');
 
+// several topics: Ctrl+click adds to the selection; style, delete and copy act on all; Ctrl+G puts a border around them
+const ctrlClick = (prefix) => ev(`[...document.querySelectorAll('.node')].find(g => g.textContent.startsWith('${prefix}')).dispatchEvent(new MouseEvent('click', { bubbles: true, ctrlKey: true }))`);
+const rings = () => ev(`document.querySelectorAll('.selected-ring').length`);
+// displayed for real: a button hidden by CSS has no offsetParent
+const vis = (sel) => ev(`!!document.querySelector('${sel}')?.offsetParent`);
+await clickNode('Orçamento');
+await key('Tab'); await typeText('multiA'); await key('Enter');
+await key('Enter'); await typeText('multiB'); await key('Enter');
+await sleep(900);
+const multiKids = async () => (await orcNode()).children.filter(c => c.text.startsWith('multi'));
+assert.equal((await multiKids()).length, 2, 'two topics to select');
+await clickNode('multiA');
+await ctrlClick('multiB');
+assert.equal(await rings(), 2, 'Ctrl+click selects a second topic');
+assert.deepEqual([await vis('#group-btn'), await vis('#image-btn'), await vis('#style-btn'), await vis('#delete-btn')], [true, false, true, true], 'the bar keeps only what applies to all');
+await ctrlClick('multiB');
+assert.equal(await rings(), 1, 'Ctrl+click again takes it out');
+await ctrlClick('multiB');
+await key('b', 2);
+await sleep(900);
+assert.deepEqual((await multiKids()).map(c => c.textBold), [true, true], 'Ctrl+B applies to every selected topic');
+await key('z', 2);
+await sleep(900);
+assert.deepEqual((await multiKids()).map(c => c.textBold ?? null), [null, null], 'one undo step for all of them');
+// group: Ctrl+G creates the border and selects it; name, colour; Delete removes only the border
+await clickNode('multiA'); await ctrlClick('multiB');
+await key('g', 2);
+await sleep(900);
+let groups = (await getMap()).groups;
+assert.deepEqual(groups.map(g => g.nodes), [(await multiKids()).map(c => c.id)], 'the group holds the selected topics');
+assert.deepEqual([await ev(`document.querySelectorAll('#viewport .group').length`), await vis('#group-toolbar'), await rings()], [1, true, 0], 'border drawn and selected');
+await ev(`window.prompt = () => ' Fase 1 '`);
+await ev(`document.querySelector('#group-name-btn').click()`);
+await ev(`document.querySelector('#group-color-btn').click()`);
+await ev(`document.querySelector('#group-colors [data-value="#e5383b"]').click()`);
+await sleep(900);
+groups = (await getMap()).groups;
+assert.deepEqual([groups[0].label, groups[0].color, await ev(`document.querySelector('.group-label').textContent`)], ['Fase 1', '#e5383b', 'Fase 1'], 'name and colour of the group');
+await key('Escape');
+assert.equal(await vis('#group-toolbar'), false, 'Esc leaves the group');
+await ev(`document.querySelector('.group-hit').dispatchEvent(new MouseEvent('click', { bubbles: true }))`);
+assert.equal(await vis('#group-toolbar'), true, 'clicking the border selects the group');
+await key('Delete');
+await sleep(900);
+assert.deepEqual([(await getMap()).groups, (await multiKids()).length], [[], 2], 'Delete removes the border, not the topics');
+await key('z', 2);
+await sleep(900);
+assert.equal((await getMap()).groups.length, 1, 'undo brings the group back');
+// copy two topics and paste them under another one
+await clickNode('multiA'); await ctrlClick('multiB');
+await key('c', 2);
+await clickNode('Cronograma');
+const cronKids = async () => (await getMap()).root.children.find(c => c.text.startsWith('Cronograma')).children.map(c => c.text);
+const cronBefore = await cronKids();
+await key('v', 2);
+await sleep(900);
+assert.deepEqual((await cronKids()).slice(cronBefore.length), ['multiA', 'multiB'], 'both topics are pasted, in order');
+await key('z', 2);
+await sleep(900);
+// dragging one of the selected topics moves them all, in one undo step
+await clickNode('multiA'); await ctrlClick('multiB');
+const ma = await rect('multiA'), cr = await rect('Cronograma');
+const cronLeft = (await getMap()).root.children.find(c => c.text.startsWith('Cronograma')).side === 'left';
+const [mx0, my0, mx1, my1] = [ma.x + ma.w / 2, ma.y + ma.h / 2, cronLeft ? cr.x + 3 : cr.x + cr.w - 3, cr.y + cr.h / 2];
+await mouse('mousePressed', mx0, my0);
+for (let i = 1; i <= 5; i++) { await mouse('mouseMoved', mx0 + (mx1 - mx0) * i / 5, my0 + (my1 - my0) * i / 5); await sleep(30); }
+await mouse('mouseReleased', mx1, my1);
+await sleep(900);
+const moved = await cronKids(), at = moved.indexOf('multiA');
+assert.deepEqual([moved.length, moved.slice(at, at + 2)], [cronBefore.length + 2, ['multiA', 'multiB']], 'dragging one selected topic moves them all, together and in order');
+assert.equal(await rings(), 2, 'both stay selected after the move');
+await key('z', 2);
+await sleep(900);
+assert.equal((await multiKids()).length, 2, 'one undo step brings both back');
+// delete both; the group, left with no topics, goes with them
+await clickNode('multiA'); await ctrlClick('multiB');
+await key('Delete');
+await sleep(900);
+assert.deepEqual([(await multiKids()).length, (await getMap()).groups, await rings()], [0, [], 1], 'Delete removes every selected topic');
+await key('Escape');
+
 // focus mode: Ctrl+. shows only the branch; Esc leaves; "Focar neste ramo" menu; "Sair do foco" button
 await clickNode('Cronograma');
 await key('.', 2);

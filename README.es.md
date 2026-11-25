@@ -39,6 +39,8 @@ y las flechas te mueven por el mapa.
   arrastrando y soltando.
 - **Conexiones entre temas:** une dos temas cualesquiera con una conexión curva que tiene su propio
   color y sus propios marcadores en los extremos.
+- **Selección múltiple y grupos:** `Ctrl`+clic selecciona varios temas para darles estilo, moverlos,
+  copiarlos o eliminarlos juntos; `Ctrl+G` los rodea con un contorno, con nombre y color propios.
 - **Enfoque y presentación:** enfoca una rama como si fuera el mapa completo, o presenta el mapa
   tema por tema.
 - **Historial:** deshacer y rehacer, además de un historial de versiones que guarda una copia cada 2

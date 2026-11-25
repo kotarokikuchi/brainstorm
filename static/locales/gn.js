@@ -119,6 +119,7 @@ export default {
   'map.toolbar.text': 'Moñe\'ẽrã mbohekoha',
   'map.toolbar.image': 'Ta\'ãnga',
   'map.toolbar.icons': 'Ta\'ãngachu\'i',
+  'map.toolbar.group': 'Emoheñói aty (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Moirũha',
   'map.toolbar.comments': 'Je\'erei (Alt+Shift+C)',
   'map.toolbar.delete': 'Mboguete (Del)',
@@ -221,6 +222,9 @@ export default {
   'map.link.addLabel': 'Embojuaju teramoĩ',  // menu item
   'map.link.delete': 'Emboguete joaju',  // menu item
   'map.link.labelPrompt': 'Joaju teramoĩ',  // prompt
+  'map.group.name': 'Aty réra',  // tooltip: bar of the selected group
+  'map.group.delete': 'Mboguete contorno (témakuéra opyta)',  // tooltip: bar of the selected group
+  'map.group.namePrompt': 'Aty réra',  // prompt
   'map.link.exitTop': 'Osẽ yvate rupi',  // tooltip: side of the topic the connection leaves from
   'map.link.exitRight': 'Osẽ akatúa rupi',
   'map.link.exitBottom': 'Osẽ iguy rupi',

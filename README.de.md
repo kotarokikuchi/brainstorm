@@ -39,6 +39,9 @@ Ein Mindmap-Editor, der sich ganz über die Tastatur bedienen lässt: `Tab` füg
   anordnen.
 - **Verbindungen zwischen Themen:** Verbinde zwei beliebige Themen durch eine geschwungene
   Verbindung mit eigener Farbe und eigenen Pfeilspitzen an den Enden.
+- **Mehrfachauswahl und Gruppen:** `Ctrl`+Klick wählt mehrere Themen aus, um sie gemeinsam zu
+  gestalten, zu verschieben, zu kopieren oder zu löschen; `Ctrl+G` zieht einen Rahmen um sie, mit
+  eigenem Namen und eigener Farbe.
 - **Fokus und Präsentation:** Fokussiere einen Zweig, als wäre er die ganze Mindmap, oder
   präsentiere die Mindmap Thema für Thema.
 - **Verlauf:** Rückgängig und Wiederholen sowie ein Versionsverlauf, der alle 2 Minuten

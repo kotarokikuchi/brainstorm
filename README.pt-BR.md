@@ -38,6 +38,8 @@ setas navegam pelo mapa.
   comentários e um link por tópico; os ramos recolhem e expandem, e arrastar e soltar os reorganiza.
 - **Ligações entre tópicos:** ligue dois tópicos quaisquer com uma ligação curva, que tem cor e
   pontas próprias.
+- **Seleção múltipla e grupos:** `Ctrl`+clique seleciona vários tópicos para estilizar, mover,
+  copiar ou apagar juntos; `Ctrl+G` coloca um contorno em volta deles, com nome e cor próprios.
 - **Foco e apresentação:** foque em um ramo como se ele fosse o mapa inteiro, ou apresente o mapa
   tópico por tópico.
 - **Histórico:** desfazer e refazer, além de um histórico de versões que guarda uma cópia a cada

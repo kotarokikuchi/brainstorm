@@ -118,6 +118,7 @@ export default {
   'map.toolbar.text': 'Textstil',
   'map.toolbar.image': 'Bild',
   'map.toolbar.icons': 'Symbole',
+  'map.toolbar.group': 'In einem Rahmen gruppieren (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Anhänge',
   'map.toolbar.comments': 'Kommentare (Alt+Shift+C)',
   'map.toolbar.delete': 'Löschen (Del)',
@@ -220,6 +221,9 @@ export default {
   'map.link.addLabel': 'Beschriftung hinzufügen',  // menu item
   'map.link.delete': 'Verbindung löschen',  // menu item
   'map.link.labelPrompt': 'Beschriftung der Verbindung',  // prompt
+  'map.group.name': 'Gruppenname',  // tooltip: bar of the selected group
+  'map.group.delete': 'Rahmen entfernen (Themen bleiben)',  // tooltip: bar of the selected group
+  'map.group.namePrompt': 'Gruppenname',  // prompt
   'map.link.exitTop': 'Ausgang oben',  // tooltip: side of the topic the connection leaves from
   'map.link.exitRight': 'Ausgang rechts',
   'map.link.exitBottom': 'Ausgang unten',

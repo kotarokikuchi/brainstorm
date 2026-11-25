@@ -43,6 +43,8 @@ ykegua, ha tairenda hu'ykuéra rupive reku'e mapápe.
   emohenda jey.
 - **Joaju téma pa'ũme:** embojoaju oimeraẽva mokõi téma peteĩ línea karẽ rupive; kóva oguereko
   isa'y tee ha hu'y ñepyrũ ha pahápe.
+- **Heta téma jeporavo ha aty:** `Ctrl`+clic rupive eiporavo heta téma, ha ikatu embosa'y, emomýi,
+  emonguatia térã emboguete oñondive; `Ctrl+G` omoĩ peteĩ contorno hesekuéra, héra ha isa'y reheve.
 - **Jesareko ha jehechauka:** ejesareko peteĩ takãre ha'éramoguáicha mapa oĩmbáva, térã ehechauka
   mapa peteĩteĩ téma.
 - **Tembiasakue:** mboguevi ha japojey, ha avei versión rembiasakue oñongatúva peteĩ copia 2 minuto

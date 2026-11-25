@@ -38,6 +38,8 @@ move around.
   link per topic; branches collapse and expand, and drag and drop reorganises them.
 - **Links between topics:** connect any two topics with a curved connection that has its own colour
   and end markers.
+- **Multiple selection and groups:** `Ctrl`+click selects several topics to style, move, copy or
+  delete together; `Ctrl+G` puts a border around them, with its own name and colour.
 - **Focus and presentation:** focus on one branch as if it were the whole map, or present the map
   topic by topic.
 - **History:** undo and redo, plus a version history that keeps a copy every 2 minutes of editing

@@ -118,6 +118,7 @@ export default {
   'map.toolbar.text': '文本样式',
   'map.toolbar.image': '图片',
   'map.toolbar.icons': '图标',
+  'map.toolbar.group': '用边框编组 (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': '附件',
   'map.toolbar.comments': '评论 (Alt+Shift+C)',
   'map.toolbar.delete': '删除 (Del)',
@@ -220,6 +221,9 @@ export default {
   'map.link.addLabel': '添加标签',  // menu item
   'map.link.delete': '删除连线',  // menu item
   'map.link.labelPrompt': '连线标签',  // prompt
+  'map.group.name': '分组名称',  // tooltip: bar of the selected group
+  'map.group.delete': '移除边框（保留主题）',  // tooltip: bar of the selected group
+  'map.group.namePrompt': '分组名称',  // prompt
   'map.link.exitTop': '从上方引出',  // tooltip: side of the topic the connection leaves from
   'map.link.exitRight': '从右侧引出',
   'map.link.exitBottom': '从下方引出',

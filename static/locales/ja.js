@@ -118,6 +118,7 @@ export default {
   'map.toolbar.text': 'テキストのスタイル',
   'map.toolbar.image': '画像',
   'map.toolbar.icons': 'アイコン',
+  'map.toolbar.group': '枠で囲んでグループ化 (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': '添付ファイル',
   'map.toolbar.comments': 'コメント (Alt+Shift+C)',
   'map.toolbar.delete': '削除 (Del)',
@@ -220,6 +221,9 @@ export default {
   'map.link.addLabel': 'ラベルを追加',  // menu item
   'map.link.delete': '接続を削除',  // menu item
   'map.link.labelPrompt': '接続のラベル',  // prompt
+  'map.group.name': 'グループ名',  // tooltip: bar of the selected group
+  'map.group.delete': '枠を削除（トピックは残ります）',  // tooltip: bar of the selected group
+  'map.group.namePrompt': 'グループ名',  // prompt
   'map.link.exitTop': '上から出す',  // tooltip: side of the topic the connection leaves from ("exit from top")
   'map.link.exitRight': '右から出す',
   'map.link.exitBottom': '下から出す',

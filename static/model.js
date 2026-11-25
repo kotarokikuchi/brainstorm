@@ -103,7 +103,65 @@ export function removeNode(map, nodeId) {
     walk(hit.node);
     map.links = map.links.filter(k => !gone.has(k.from) && !gone.has(k.to));
   }
+  cleanGroups(map);
   return hit.parent.id;
+}
+
+// ---- Multiple selection ----
+// the ids without the root and without topics that already travel inside another selected branch, in document order
+export function topLevel(map, ids) {
+  const want = new Set(ids), out = [];
+  const walk = (n) => { if (n !== map.root && want.has(n.id)) out.push(n.id); else n.children.forEach(walk); };
+  walk(map.root);
+  return out;
+}
+
+// removes every selected branch; returns the id to select next (the parent of the first), or null if none went
+export function removeNodes(map, ids) {
+  let next = null;
+  for (const id of topLevel(map, ids)) { const parent = removeNode(map, id); next ??= parent; }
+  return next;
+}
+
+// moves the selected branches under parentId, together and in document order, starting at index; all or nothing
+export function moveNodes(map, ids, parentId, index, side = null) {
+  const list = topLevel(map, ids);
+  if (!list.length || !findNode(map.root, parentId) || list.some(id => findNode(findNode(map.root, id).node, parentId))) return false;
+  for (const id of list) {
+    moveNode(map, id, parentId, index, side);
+    index = findNode(map.root, parentId).node.children.findIndex(c => c.id === id) + 1;  // the next lands right after
+  }
+  return true;
+}
+
+// ---- Groups: one border around any set of topics ({id, nodes: [ids], color?, label?} in map.groups) ----
+export function addGroup(map, ids) {
+  const nodes = [...new Set(ids)].filter(id => findNode(map.root, id));
+  if (nodes.length < 2) return null;
+  const group = { id: uid(), nodes };
+  (map.groups ??= []).push(group);
+  return group;
+}
+
+export function removeGroup(map, groupId) {
+  const before = map.groups?.length ?? 0;
+  map.groups = (map.groups ?? []).filter(g => g.id !== groupId);
+  return map.groups.length < before;
+}
+
+// keeps the groups drawable: topics that no longer exist leave them, a group with no topics goes away, and
+// (the file may have been edited by hand) malformed groups and fields of the wrong type are dropped
+export function cleanGroups(map) {
+  if (map.groups == null) return;
+  const alive = new Set();
+  const walk = (n) => { alive.add(n.id); n.children.forEach(walk); };
+  walk(map.root);
+  map.groups = (Array.isArray(map.groups) ? map.groups : []).filter(g => g && typeof g.id === 'string' && Array.isArray(g.nodes)).map(g => {
+    const out = { id: g.id, nodes: g.nodes.filter(id => alive.has(id)) };
+    if (isHex(g.color)) out.color = g.color;
+    if (typeof g.label === 'string' && g.label) out.label = g.label;
+    return out;
+  }).filter(g => g.nodes.length);
 }
 
 // ---- Links (free arrows between two nodes) ----
@@ -575,6 +633,15 @@ export function branchBounds(map, boxes, nodeId, pad = 12) {
   const bs = boxes.filter(b => ids.has(b.id));
   const x = Math.min(...bs.map(b => b.x)) - pad, y = Math.min(...bs.map(b => b.y)) - pad;
   return { x, y, w: Math.max(...bs.map(b => b.x + b.w)) + pad - x, h: Math.max(...bs.map(b => b.y + b.h)) + pad - y };
+}
+
+// rectangle enclosing the visible branches of the group's topics; null when none of them is on screen
+export function groupBounds(map, boxes, group, pad = 18) {
+  const shown = new Set(boxes.map(b => b.id));
+  const rs = group.nodes.filter(id => shown.has(id)).map(id => branchBounds(map, boxes, id, pad));
+  if (!rs.length) return null;
+  const x = Math.min(...rs.map(r => r.x)), y = Math.min(...rs.map(r => r.y));
+  return { x, y, w: Math.max(...rs.map(r => r.x + r.w)) - x, h: Math.max(...rs.map(r => r.y + r.h)) - y };
 }
 
 // greedy word wrap to fit maxW: breaks at spaces and between CJK characters (text with no spaces); a Latin word
