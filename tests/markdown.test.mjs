@@ -89,6 +89,12 @@ test('unclosed link opener stays linear', () => {
   assert.ok(performance.now() - t0 < 200);
 });
 
+test('renderMarkdown reports the first source line of each top-level block', () => {
+  const starts = [];
+  r('---\na: 1\n---\n\n# T\n\ntext\nmore\n\n> q\n> - x\n\n- a\n- b', starts);
+  assert.deepEqual(starts, [0, 4, 6, 9, 12], 'front matter, heading, paragraph, quote (its inner blocks do not count), list');
+});
+
 test('lineKinds classifies each source line for the editor colours', () => {
   assert.deepEqual(lineKinds('# T\ntext\n> q\n- a\n  2. b\n```js\n# not a title\n```\n---'),
     ['h', '', 'quote', 'li', 'li', 'code', 'code', 'code', '']);

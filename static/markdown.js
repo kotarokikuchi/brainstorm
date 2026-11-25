@@ -51,13 +51,15 @@ function list(items) {
   return h + `</${tag}>`;
 }
 
-function blocks(lines, depth = 0) {
+// starts (optional array) receives the first line of each block, in the order of the elements produced
+function blocks(lines, depth = 0, starts) {
   let html = '';
   let i = 0;
   if (lines[0] === '---') {
     const end = lines.indexOf('---', 1);
     if (end > 0) {
       html += `<pre class="front-matter"><code>${esc(lines.slice(1, end).join('\n'))}</code></pre>`;
+      starts?.push(0);
       i = end + 1;
     }
   }
@@ -65,6 +67,7 @@ function blocks(lines, depth = 0) {
     const l = lines[i];
     let m;
     if (!l.trim()) { i++; continue; }
+    starts?.push(i);
     if ((m = FENCE.exec(l))) {
       const code = [];
       for (i++; i < lines.length && !lines[i].startsWith('```'); i++) code.push(lines[i]);
@@ -100,8 +103,8 @@ function blocks(lines, depth = 0) {
   return html;
 }
 
-export function renderMarkdown(src) {
-  return blocks(String(src).replace(/\0/g, '').replace(/\r\n?/g, '\n').split('\n'));
+export function renderMarkdown(src, starts) {
+  return blocks(String(src).replace(/\0/g, '').replace(/\r\n?/g, '\n').split('\n'), 0, starts);
 }
 
 const split = s => (s === '' ? [] : s.split('\n'));
