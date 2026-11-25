@@ -7,14 +7,14 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
-</div>
-
 Mind maps, drawing boards and skills (Markdown texts for LLMs, with preview, tags and named
 versions) for personal use, running on your own machine.
 
 No dependencies: the server is Python's standard library plus SQLite, and the frontend is plain
 JavaScript. The interface is available in English, Portuguese (Brazil), Spanish, Japanese, French,
 Chinese (Simplified), Russian, German and Guarani.
+
+</div>
 
 ## Features
 

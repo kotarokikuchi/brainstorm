@@ -7,14 +7,14 @@
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
-</div>
-
 Mapas mentais, quadros de desenho e skills (textos em Markdown para LLMs, com preview, tags e
 versões nomeadas) para uso pessoal, rodando na sua própria máquina.
 
 Sem dependências: o servidor é a biblioteca padrão do Python mais SQLite, e o frontend é JavaScript
 puro. A interface está disponível em inglês, português (Brasil), espanhol, japonês, francês, chinês
 (simplificado), russo, alemão e guarani.
+
+</div>
 
 ## Funcionalidades
 

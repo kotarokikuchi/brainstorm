@@ -13,12 +13,16 @@
 > jejavy, ikatu emoĩporã. This translation was produced by machine and has not yet been reviewed by
 > a native speaker. Corrections are welcome.
 
+<div align="center">
+
 Mapa mental, pizarra emoha'ãnga hag̃ua ha skill (moñe'ẽrã Markdown LLM-pe g̃uarã, jehecha ypy,
 teramoĩ ha versión hérava reheve), nde jeporurã, oikóva ne mohendahápe.
 
 Dependencia'ỹre: mohendahavusu oiporu Python biblioteca estándar ha SQLite añoite, ha frontend
 ha'e JavaScript año. Interfaz oĩ ko'ã ñe'ẽme: inglés, portugués (Brasil), karaiñe'ẽ (español),
 japonés, francés, chino simplificado, ruso, alemán ha avañe'ẽ.
+
+</div>
 
 ## Tembiapoite
 

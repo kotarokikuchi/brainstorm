@@ -7,11 +7,11 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **日本語** · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
-</div>
-
 個人利用のためのマインドマップ、描画ボード、スキル（プレビュー、タグ、名前付きバージョンを備えた LLM 向けの Markdown テキスト）を、自分のマシン上で動かせます。
 
 依存関係はありません。サーバーは Python の標準ライブラリと SQLite だけで動き、フロントエンドは素の JavaScript です。インターフェースは英語、ポルトガル語（ブラジル）、スペイン語、日本語、フランス語、中国語（簡体字）、ロシア語、ドイツ語、グアラニー語に対応しています。
+
+</div>
 
 ## 機能
 
