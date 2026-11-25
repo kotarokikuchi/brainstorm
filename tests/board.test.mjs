@@ -229,3 +229,23 @@ test('sanitizeElement drops badly typed fields so drawing never throws', () => {
   assert.equal(sanitizeElement({ type: 'note', x: 0, y: 0, text: 'a', fontSize: 28 }).fontSize, 28);
   assert.deepEqual(sanitizeElement({ type: 'line', x: 0, y: 0, points: [[0, 0], [1, 1]] }).points, [[0, 0], [1, 1]]);
 });
+
+import { alignElements } from '../static/board-model.js';
+
+test('alignElements centres the selected elements on the middle of their bounding box', () => {
+  const a = createElement('rectangle', [0, 0]); Object.assign(a, { w: 100, h: 20 });
+  const b = createElement('ellipse', [200, 100]); Object.assign(b, { w: 40, h: 60 });
+  const ln = createElement('line', [50, 300]); ln.points = [[0, 0], [20, 40]];
+  const other = createElement('rectangle', [900, 900]); Object.assign(other, { w: 10, h: 10 });
+  const els = [a, b, ln, other], ids = [a.id, b.id, ln.id];
+  const cx = (e) => { const r = elementBounds(e); return r.x + r.w / 2; }, cy = (e) => { const r = elementBounds(e); return r.y + r.h / 2; };
+  // bounding box: x 0..240, y 0..340
+  assert.equal(alignElements(els, ids, 'h'), true);
+  assert.deepEqual([a, b, ln].map(cx), [120, 120, 120], 'same vertical axis');
+  assert.deepEqual([a, b, ln].map(cy), [10, 130, 320], 'heights untouched');
+  assert.equal(alignElements(els, ids, 'v'), true);
+  assert.deepEqual([a, b, ln].map(cy), [170, 170, 170], 'same horizontal axis');
+  assert.deepEqual([other.x, other.y], [900, 900], 'what is not selected stays');
+  assert.equal(alignElements(els, ids, 'v'), false, 'already aligned: nothing moves');
+  assert.equal(alignElements(els, [a.id], 'h'), false, 'one element has nothing to align with');
+});

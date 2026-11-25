@@ -285,6 +285,9 @@ export default {
   'board.props.backward': 'Ebene nach hinten',
   'board.props.forward': 'Ebene nach vorne',
   'board.props.toFront': 'In den Vordergrund',
+  'board.props.align': 'Ausrichten',  // with two or more elements selected
+  'board.props.alignH': 'Horizontal zentrieren',  // tooltip: the elements get the same vertical axis
+  'board.props.alignV': 'Vertikal zentrieren',  // tooltip: the elements get the same horizontal axis
   'board.props.actions': 'Aktionen',
   'board.props.link': 'Link (Ctrl+K)',  // tooltip
 

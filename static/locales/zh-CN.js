@@ -285,6 +285,9 @@ export default {
   'board.props.backward': '下移一层',
   'board.props.forward': '上移一层',
   'board.props.toFront': '置于顶层',
+  'board.props.align': '对齐',  // with two or more elements selected
+  'board.props.alignH': '水平居中',  // tooltip: the elements get the same vertical axis
+  'board.props.alignV': '垂直居中',  // tooltip: the elements get the same horizontal axis
   'board.props.actions': '操作',
   'board.props.link': '链接 (Ctrl+K)',  // tooltip
 

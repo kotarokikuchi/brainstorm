@@ -1092,6 +1092,21 @@ await sleep(900);
 assert.deepEqual((await boardEls()).slice(-2).map(e => e.id), [els[1].id, els[2].id], 'button goes up a layer');
 await key('a', 2);
 assert.equal(await selCount(), 6, 'Ctrl+A selects all');
+// align: with several elements selected, centring gives them all the same axis; one undo step brings them back
+const centre = (e, i) => (e.points ? e[i ? 'y' : 'x'] + (Math.min(...e.points.map(p => p[i])) + Math.max(...e.points.map(p => p[i]))) / 2 : e[i ? 'y' : 'x'] + e[i ? 'h' : 'w'] / 2);
+const spread = (els, i) => Math.round(Math.max(...els.map(e => centre(e, i))) - Math.min(...els.map(e => centre(e, i))));
+const unaligned = await boardEls();
+assert.ok(spread(unaligned, 0) > 0 && spread(unaligned, 1) > 0, 'the elements start out of line');
+assert.equal(await ev(`!document.querySelector('#board-align-row').hidden`), true, 'align buttons with several elements');
+await ev(`document.querySelector('#board-props [data-act="align-h"]').click()`);
+await sleep(900);
+assert.deepEqual([spread(await boardEls(), 0), spread(await boardEls(), 1)], [0, spread(unaligned, 1)], 'centred horizontally: same x, heights untouched');
+await ev(`document.querySelector('#board-props [data-act="align-v"]').click()`);
+await sleep(900);
+assert.deepEqual([spread(await boardEls(), 0), spread(await boardEls(), 1)], [0, 0], 'centred vertically too');
+await key('z', 2); await key('z', 2);
+await sleep(900);
+assert.deepEqual([spread(await boardEls(), 0), spread(await boardEls(), 1)], [spread(unaligned, 0), spread(unaligned, 1)], 'two undo steps put everything back');
 await key('Escape');
 assert.equal(await selCount(), 0, 'Esc drops the selection');
 

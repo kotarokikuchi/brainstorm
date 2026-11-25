@@ -285,6 +285,9 @@ export default {
   'board.props.backward': 'Uma para trás',
   'board.props.forward': 'Uma para frente',
   'board.props.toFront': 'Para a frente de tudo',
+  'board.props.align': 'Alinhar',  // with two or more elements selected
+  'board.props.alignH': 'Centralizar na horizontal',  // tooltip: the elements get the same vertical axis
+  'board.props.alignV': 'Centralizar na vertical',  // tooltip: the elements get the same horizontal axis
   'board.props.actions': 'Ações',
   'board.props.link': 'Link (Ctrl+K)',  // tooltip
 

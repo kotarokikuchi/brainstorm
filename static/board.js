@@ -3,7 +3,7 @@
 
 import {
   createElement, resizeTo, elementPaths, fillPath, elementBounds, DEFAULTS, elementAt, elementsInBox,
-  moveElements, resizeElement, bringToFront, sendToBack, duplicateElements, elementsHitBy, paint, elementsInPolygon, forwardOne, backwardOne, okElement, sanitizeElement,
+  moveElements, alignElements, resizeElement, bringToFront, sendToBack, duplicateElements, elementsHitBy, paint, elementsInPolygon, forwardOne, backwardOne, okElement, sanitizeElement,
 } from './board-model.js';
 import { History, safeUrl, wrapLines, isHex, FILE_ID } from './model.js';
 import { t } from './i18n.js';
@@ -586,6 +586,7 @@ function act(name) {
   else if (name === 'back') board.elements = sendToBack(board.elements, selection);
   else if (name === 'forward') board.elements = forwardOne(board.elements, selection);
   else if (name === 'backward') board.elements = backwardOne(board.elements, selection);
+  else if (name === 'align-h' || name === 'align-v') alignElements(board.elements, selection, name.slice(6));
   changed(before);
 }
 
@@ -627,6 +628,7 @@ function renderProps() {
   props.hidden = !(sel.length || STYLED.has(tool));
   $('#board-font-row').hidden = !(sel.some(x => HAS_TEXT.has(x.type)) || HAS_TEXT.has(tool));
   $('#board-sel-actions').hidden = !sel.length;
+  $('#board-align-row').hidden = sel.length < 2;  // aligning takes at least two elements
   if (props.hidden) return;
   const cur = sel[0] ?? style;
   for (const group of props.querySelectorAll('[data-prop]')) {

@@ -337,7 +337,7 @@ body.presenting #canvas { cursor: default; }
 
 #board-props { left: 16px; top: 80px; width: 236px; flex-direction: column; align-items: stretch; padding: 12px; gap: 2px; max-height: calc(100% - 160px); overflow: hidden auto; }
 #board-view { user-select: none; -webkit-user-select: none; }
-#board-props[hidden], #board-sel-actions[hidden] { display: none; }
+#board-props[hidden], #board-sel-actions[hidden], #board-align-row[hidden] { display: none; }
 #board-props p { margin: 8px 0 4px; font-size: 12px; color: var(--muted); }
 #board-props .swatches { grid-template-columns: repeat(6, 1fr); gap: 6px; }
 #board-props .swatches button { width: 24px; height: 24px; border-radius: 6px; }
