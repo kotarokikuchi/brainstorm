@@ -1,8 +1,7 @@
 <p align="center">
-  <img src="static/favicon.svg" alt="Brainstorm-Logo" width="180">
+  <img src="static/favicon.svg" alt="Brainstorm-Logo" width="180"><br>
+  <img src="screenshots/wordmark.svg" alt="Brainstorm" height="72">
 </p>
-
-<h3 align="center">Brainstorm</h3>
 
 <div align="center">
 
