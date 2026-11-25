@@ -1772,6 +1772,18 @@ await ev(`(() => { const t = document.querySelector('#skill-text'); t.focus(); t
 assert.deepEqual(await ev(`(() => { const p = document.querySelector('.skill-page'), e = document.querySelector('#skill-preview > .editing'), b = e.getBoundingClientRect(), v = p.getBoundingClientRect(); return [e.textContent, p.scrollTop > 0, b.top >= v.top && b.bottom <= v.bottom]; })()`), ['parágrafo 79', true, true], 'the preview marks the block under the cursor and scrolls to it');
 await ev(`(() => { const t = document.querySelector('#skill-text'); t.setSelectionRange(0, 0); document.dispatchEvent(new Event('selectionchange')); })()`); await sleep(1200);
 assert.deepEqual(await ev(`[document.querySelector('#skill-preview > .editing').textContent, document.querySelector('.skill-page').scrollTop]`), ['parágrafo 0', 0], 'moving the cursor to the top brings the preview back');
+// split: the editor and the preview scroll together, and a click on the preview shows its source
+await ev(`document.querySelector('#skill-text').scrollTop = 1e6`); await sleep(500);
+const tops = await ev(`(() => { const t = document.querySelector('#skill-text'), p = document.querySelector('.skill-page'), l = [...document.querySelector('#skill-lines').children], v = p.getBoundingClientRect().top;
+  const src = l.find(r => r.offsetTop - l[0].offsetTop + r.offsetHeight > t.scrollTop && r.textContent.trim());
+  const out = [...document.querySelector('#skill-preview').children].find(b => b.getBoundingClientRect().bottom > v);
+  return [parseInt(src.textContent.split(' ')[1]), parseInt(out.textContent.split(' ')[1]), p.scrollTop > 500]; })()`);
+// the sheet of the preview starts 50px lower than the first line of the editor, hence up to two paragraphs apart at the very top
+assert.ok(tops[2] && Math.abs(tops[0] - tops[1]) <= 2, `scrolling the editor takes the preview to the same paragraph (${tops})`);
+await ev(`document.querySelector('.skill-page').scrollTop = 0`); await sleep(500);
+assert.equal(await ev(`document.querySelector('#skill-text').scrollTop`), 0, 'scrolling the preview to the top takes the editor along');
+await ev(`document.activeElement.blur(); document.querySelector('#skill-preview').children[70].click()`); await sleep(500);  // a real click takes the focus out of the editor
+assert.deepEqual(await ev(`(() => { const t = document.querySelector('#skill-text'), c = document.querySelector('#skill-lines .cur'), b = c.getBoundingClientRect(), v = t.getBoundingClientRect(); return [t.selectionStart === t.value.indexOf('parágrafo 70'), c.textContent, b.top >= v.top && b.bottom <= v.bottom, document.querySelector('#skill-preview > .editing').textContent, document.querySelector('.skill-page').scrollTop]; })()`), [true, 'parágrafo 70', true, 'parágrafo 70', 0], 'a click on a preview block puts the cursor on its source line, in view, without moving the preview');
 // compare: the editor and the diff scroll together, and the cursor is shown in the diff
 await ev(`${v1Btn}.querySelector('[data-compare]').click()`); await sleep(800);
 const inDiff = (sel) => `(() => { const d = document.querySelector('#skill-diff'), r = document.querySelector(${JSON.stringify(sel)}); if (!r) return null; const b = r.getBoundingClientRect(), v = d.getBoundingClientRect(); return b.top >= v.top && b.bottom <= v.bottom; })()`;
