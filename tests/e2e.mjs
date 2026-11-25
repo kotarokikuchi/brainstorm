@@ -1760,6 +1760,12 @@ assert.deepEqual((await getSkill()).tags, ['teste', 'extra'], 'current tags diff
 const v1Btn = `[...document.querySelectorAll('#skill-version-list li')].find(li => li.querySelector('strong').textContent === 'v1')`;
 await ev(`${v1Btn}.querySelector('[data-compare]').click()`); await sleep(800);
 assert.ok(await ev(`document.querySelectorAll('#skill-diff-lines .diff-line.add').length`) > 0, 'compare shows an added line');
+await ev(`document.querySelector('#skill-close-compare').click()`);
+await ev(`(() => { const t = document.querySelector('#skill-text'); t.focus(); t.value = Array.from({ length: 80 }, (_, i) => 'parágrafo ' + i).join('\\n\\n'); t.setSelectionRange(t.value.length, t.value.length); t.dispatchEvent(new Event('input')); })()`); await sleep(1200);
+assert.deepEqual(await ev(`(() => { const p = document.querySelector('.skill-page'), e = document.querySelector('#skill-preview > .editing'), b = e.getBoundingClientRect(), v = p.getBoundingClientRect(); return [e.textContent, p.scrollTop > 0, b.top >= v.top && b.bottom <= v.bottom]; })()`), ['parágrafo 79', true, true], 'the preview marks the block under the cursor and scrolls to it');
+await ev(`(() => { const t = document.querySelector('#skill-text'); t.setSelectionRange(0, 0); document.dispatchEvent(new Event('selectionchange')); })()`); await sleep(1200);
+assert.deepEqual(await ev(`[document.querySelector('#skill-preview > .editing').textContent, document.querySelector('.skill-page').scrollTop]`), ['parágrafo 0', 0], 'moving the cursor to the top brings the preview back');
+await skType('**oi**\n\nnovo parágrafo'); await sleep(1500);
 dialogAccept = true;
 await ev(`${v1Btn}.querySelector('[data-restore]').click()`); await sleep(1500);
 assert.equal(await ev(`document.querySelector('#skill-text').value`), '**oi**', 'restore brings back the version text');

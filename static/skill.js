@@ -8,6 +8,7 @@ let skill = null;
 const $ = (s) => document.querySelector(s);
 const MODE = 'brainstorm:skillMode', MODES = ['edit', 'split', 'preview'];
 let mode = 'split', raf = 0, bound = false;
+let starts = [];  // first source line of each block of the preview, in the order of its elements
 
 export const initSkill = (d) => { deps = d; };
 export const currentSkill = () => skill;
@@ -26,7 +27,27 @@ function setMode(m) {
 }
 
 function renderPreview() {
-  if (skill) $('#skill-preview').innerHTML = renderMarkdown(skill.content);  // output already escaped by renderMarkdown
+  if (!skill) return;
+  starts = [];
+  $('#skill-preview').innerHTML = renderMarkdown(skill.content, starts);  // output already escaped by renderMarkdown
+  followCursor();
+}
+
+// Marks in the preview the block under the cursor and brings it into view when it is outside
+function followCursor() {
+  const text = $('#skill-text'), page = $('.skill-page'), preview = $('#skill-preview');
+  if (document.activeElement !== text || !page.clientHeight) return;
+  const line = text.value.slice(0, text.selectionStart).split('\n').length - 1;
+  const k = starts.findLastIndex((s) => s <= line), block = preview.children[k];
+  preview.querySelector(':scope > .editing')?.classList.remove('editing');
+  if (!block) return;
+  block.classList.add('editing');
+  // inside a long block (list, code), aims at the height of the line and not at the top of the block
+  const box = block.getBoundingClientRect(), view = page.getBoundingClientRect();
+  const end = starts[k + 1] ?? text.value.split('\n').length;
+  const y = box.top + box.height * (line - starts[k]) / Math.max(1, end - starts[k]);
+  if (y > view.top + 40 && y < view.bottom - 40) return;
+  page.scrollTo({ top: page.scrollTop + y - view.top - page.clientHeight / 2, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
 // The textarea only types (transparent text); the text seen is drawn behind it, one block per line,
@@ -131,7 +152,7 @@ function bind() {
     raf = requestAnimationFrame(renderPreview);
   });
   text.addEventListener('scroll', () => { $('#skill-lines').scrollTop = text.scrollTop; });
-  document.addEventListener('selectionchange', () => { if (document.activeElement === text) placeLines(); });
+  document.addEventListener('selectionchange', () => { if (document.activeElement === text) { placeLines(); followCursor(); } });
   new ResizeObserver(placeLines).observe(text);
   text.addEventListener('keydown', (e) => {
     if (!skill || e.key !== 'Tab' || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
