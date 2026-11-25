@@ -77,6 +77,53 @@ function placeLines() {
   $('#skill-pos').textContent = `${before.length}:${before.at(-1).length + 1}`;
 }
 
+// ---------- Compare: the editor and the diff move together ----------
+// Each diff row of a line that exists in the current text carries data-line; removed lines have none.
+let driver = null, driverTimer = 0;  // pane being scrolled by the user; the scroll events of the other one are our own
+
+function lead(pane) {
+  driver = pane;
+  clearTimeout(driverTimer);
+  driverTimer = setTimeout(() => { driver = null; }, 150);
+}
+
+// Puts at the top of the other pane the same line that is at the top of the pane that scrolled
+function scrollTogether(from) {
+  const text = $('#skill-text'), diff = $('#skill-diff');
+  if (diff.hidden) return;
+  if (driver && driver !== from) { lead(driver); return; }
+  lead(from);
+  const lines = $('#skill-lines').children, rows = $('#skill-diff-lines').children;
+  if (!lines.length || !rows[0]?.classList.contains('diff-line')) return;
+  const at = (list, y) => [...list].findIndex((r) => r.offsetTop - list[0].offsetTop + r.offsetHeight > y);
+  if (from === text) {
+    const i = at(lines, text.scrollTop), row = $(`#skill-diff-lines [data-line="${i}"]`);
+    if (!row) return;
+    const part = (text.scrollTop - (lines[i].offsetTop - lines[0].offsetTop)) / lines[i].offsetHeight;
+    diff.scrollTop = row.offsetTop - rows[0].offsetTop + part * row.offsetHeight;
+  } else {
+    let row = rows[at(rows, diff.scrollTop)];
+    const part = row?.dataset.line ? (diff.scrollTop - (row.offsetTop - rows[0].offsetTop)) / row.offsetHeight : 0;
+    while (row && !row.dataset.line) row = row.nextElementSibling;  // a removed line: goes on to the next one that still exists
+    const line = lines[row?.dataset.line];
+    if (line) text.scrollTop = line.offsetTop - lines[0].offsetTop + part * line.offsetHeight;
+  }
+}
+
+// Marks in the diff the line of the cursor and brings it into view when it is outside
+function showInDiff() {
+  const text = $('#skill-text'), diff = $('#skill-diff');
+  if (diff.hidden || document.activeElement !== text) return;
+  const row = $(`#skill-diff-lines [data-line="${text.value.slice(0, text.selectionStart).split('\n').length - 1}"]`);
+  $('#skill-diff-lines .cur')?.classList.remove('cur');
+  if (!row) return;
+  row.classList.add('cur');
+  const box = row.getBoundingClientRect(), view = diff.getBoundingClientRect();
+  if (box.top > view.top + 40 && box.bottom < view.bottom - 40) return;
+  lead(text);  // this scroll must not pull the editor back
+  diff.scrollTop += box.top - view.top - diff.clientHeight / 2;
+}
+
 function renderTags() {
   const chips = skill.tags.map((tag) => {
     const chip = document.createElement('span');
@@ -151,8 +198,9 @@ function bind() {
     cancelAnimationFrame(raf);
     raf = requestAnimationFrame(renderPreview);
   });
-  text.addEventListener('scroll', () => { $('#skill-lines').scrollTop = text.scrollTop; });
-  document.addEventListener('selectionchange', () => { if (document.activeElement === text) { placeLines(); followCursor(); } });
+  text.addEventListener('scroll', () => { $('#skill-lines').scrollTop = text.scrollTop; scrollTogether(text); });
+  $('#skill-diff').addEventListener('scroll', () => scrollTogether($('#skill-diff')));
+  document.addEventListener('selectionchange', () => { if (document.activeElement === text) { placeLines(); followCursor(); showInDiff(); } });
   new ResizeObserver(placeLines).observe(text);
   text.addEventListener('keydown', (e) => {
     if (!skill || e.key !== 'Tab' || e.shiftKey || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -245,10 +293,12 @@ function bind() {
     }
     const diff = diffLines(old.content ?? '', skill.content);
     const box = $('#skill-diff-lines');
+    let line = 0;
     if (!diff) box.replaceChildren(Object.assign(document.createElement('p'), { textContent: t('skill.diffTooLarge'), className: 'skill-diff-msg' }));
     else box.replaceChildren(...diff.map((l) => {
       const row = document.createElement('div');
       row.className = `diff-line ${l.op}`;
+      if (l.op !== 'del') row.dataset.line = line++;  // its line in the current text, for the synchronised scroll
       const gutter = document.createElement('span');
       gutter.textContent = { add: '+', del: '−', same: '' }[l.op];
       row.append(gutter, Object.assign(document.createElement('code'), { textContent: l.text || ' ' }));
@@ -256,6 +306,7 @@ function bind() {
     }));
     $('#skill-view').classList.add('comparing');
     $('#skill-diff').hidden = false;
+    scrollTogether(text);
   });
 }
 
