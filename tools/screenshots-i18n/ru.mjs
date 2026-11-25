@@ -20,6 +20,7 @@ export const STRINGS = {
   'Code review': 'Ревью кода', 'Commit messages': 'Сообщения коммитов', 'Meeting notes': 'Заметки со встреч',
   'review': 'ревью', 'engineering': 'разработка', 'security': 'безопасность', 'writing': 'тексты', 'v1 – first draft': 'v1 – первый черновик',
   'Work': 'Работа', 'Clients': 'Клиенты', 'Personal': 'Личное', 'Prompt library': 'Библиотека промптов',
+  'Phase 1': 'Этап 1', 'Milestones': 'Вехи',
 };
 
 // the "Code review" skill: [named version, current text]

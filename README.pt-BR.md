@@ -29,7 +29,7 @@ e subpastas.
 
 ### Mapas mentais
 
-![Mapa mental com ramos coloridos, ícones de emoji, um comentário e um link](screenshots/pt-BR/map.png)
+![Mapa mental com ramos coloridos, ícones de emoji, grupos, um comentário e um link](screenshots/pt-BR/map.png)
 
 Um editor de mapas mentais guiado pelo teclado: `Tab` cria um tópico filho, `Enter` um irmão, e as
 setas navegam pelo mapa.

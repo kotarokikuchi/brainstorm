@@ -18,6 +18,7 @@ export const STRINGS = {
   'Code review': 'Code-Review', 'Commit messages': 'Commit-Nachrichten', 'Meeting notes': 'Besprechungsnotizen',
   'engineering': 'entwicklung', 'security': 'sicherheit', 'writing': 'schreiben', 'v1 – first draft': 'v1 – erster Entwurf',
   'Work': 'Arbeit', 'Clients': 'Kunden', 'Personal': 'Privat', 'Prompt library': 'Prompt-Bibliothek',
+  'Milestones': 'Meilensteine',
 };
 
 // the "Code review" skill: [named version, current text]
