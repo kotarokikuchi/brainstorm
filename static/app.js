@@ -251,6 +251,8 @@ function renderList() {
   const { items, trash } = listData, query = searchInput.value.trim();
   // breadcrumb: My maps › Work › Clients
   const crumbs = [{ id: null, name: t('list.root') }, ...folderPath(tree, listFolder)];
+  $('#list-new').hidden = !listKind;
+  $('#list-new span').textContent = { board: t('list.newBoard'), skill: t('list.newSkill') }[listKind] ?? t('list.newMap');
   if (listKind) crumbs.push({ kind: true, name: { board: t('topbar.boards'), skill: t('topbar.skills') }[listKind] ?? t('topbar.maps') });
   $('#list-title').replaceChildren(...crumbs.flatMap((c, i) => {
     const sep = Object.assign(document.createElement('span'), { className: 'crumb-sep', textContent: '›' });
@@ -469,6 +471,8 @@ $('#trash-list').addEventListener('click', async (e) => {
   } else return;
   showList(listFolder);
 });
+
+$('#list-new').onclick = () => $(`#new-${listKind}`).click();  // same action as the item of the top menu
 
 $('#new-board').onclick = async () => {
   const b = newBoard(uid(), t('doc.untitledBoard'));
