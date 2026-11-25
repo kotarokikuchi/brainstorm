@@ -4,7 +4,11 @@
 
 <h1 align="center">Brainstorm</h1>
 
+<div align="center">
+
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · **简体中文** · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
+
+</div>
 
 思维导图、绘图白板和技能（供 LLM 使用的 Markdown 文本，支持预览、标签和命名版本），供个人使用，运行在你自己的机器上。
 

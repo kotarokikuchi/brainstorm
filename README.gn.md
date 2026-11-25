@@ -4,7 +4,11 @@
 
 <h1 align="center">Brainstorm</h1>
 
+<div align="center">
+
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · **Avañe'ẽ**
+
+</div>
 
 > Ko moñe'ẽasa ojapo máquina ha ndohechajeýi gueteri avave oñe'ẽva avañe'ẽ imitã guive. Rejuhúrõ
 > jejavy, ikatu emoĩporã. This translation was produced by machine and has not yet been reviewed by

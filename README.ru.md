@@ -4,7 +4,11 @@
 
 <h1 align="center">Brainstorm</h1>
 
+<div align="center">
+
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · **Русский** · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
+
+</div>
 
 Интеллект-карты, доски для рисования и навыки (тексты в Markdown для LLM с предпросмотром, тегами и
 именованными версиями) для личного использования — всё работает на вашем собственном компьютере.

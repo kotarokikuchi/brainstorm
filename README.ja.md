@@ -4,7 +4,11 @@
 
 <h1 align="center">Brainstorm</h1>
 
+<div align="center">
+
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · **日本語** · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
+
+</div>
 
 個人利用のためのマインドマップ、描画ボード、スキル（プレビュー、タグ、名前付きバージョンを備えた LLM 向けの Markdown テキスト）を、自分のマシン上で動かせます。
 
