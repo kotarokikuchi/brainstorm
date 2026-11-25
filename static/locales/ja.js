@@ -23,7 +23,7 @@ export default {
 
   // ---- Top bar ----
   'topbar.docOptions': 'マップのオプション',  // tooltip of the "…" button next to the title (also for boards)
-  'topbar.back': '戻る',  // Back button of an open document (skill bar; arrow tooltip for maps and boards): goes to the list of documents of the same type
+  'topbar.back': '戻る',  // Back of an open document (button in the skill bar; tooltip of the arrow in the top bar): goes to the list of documents of the same type
   'topbar.present': 'プレゼンテーション',  // tooltip: presentation mode
   'topbar.logout': 'ログアウト',  // tooltip: end the session
   'topbar.maps': 'マップ',

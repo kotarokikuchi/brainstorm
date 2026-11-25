@@ -1739,7 +1739,7 @@ const skillDocs = async () => (await (await fetch(BASE + '/api/maps')).json()).f
 const nSkills0 = (await skillDocs()).length;
 await ev(`document.querySelector('#skills-menu-btn').click(); document.querySelector('#new-skill').click()`); await sleep(1500);
 assert.match(await ev(`location.hash`), /^#\/skill\/[a-z0-9-]+$/, 'New skill opens the skill');
-assert.deepEqual(await ev(`(() => { const b = document.querySelector('#skill-back'); return [b.offsetParent !== null, b.textContent, b.getAttribute('href'), document.querySelector('#back-btn').offsetParent]; })()`), [true, 'Voltar', '#/skills', null], 'an open skill has a Back button to the list of skills, and no second arrow in the top bar');
+assert.deepEqual(await ev(`(() => { const b = document.querySelector('#skill-back'); const a = document.querySelector('#back-btn'); return [b.offsetParent !== null, b.textContent, b.getAttribute('href'), a.offsetParent !== null, a.getAttribute('href')]; })()`), [true, 'Voltar', '#/skills', true, '#/skills'], 'an open skill has a Back button and the Back arrow of the top bar, both to the list of skills');
 const skId = (await ev(`location.hash`)).split('/').pop();
 assert.equal((await skillDocs()).length, nSkills0 + 1, 'skill created');
 assert.equal(await ev(`document.querySelector('#skill-text').value`), '# Skill sem título\n\n## Quando usar\n\n## Instruções\n', 'skeleton is the pt-BR template');

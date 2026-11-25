@@ -23,7 +23,7 @@ export default {
 
   // ---- Top bar ----
   'topbar.docOptions': 'Mindmap-Optionen',  // tooltip of the "…" button next to the title (also used for boards)
-  'topbar.back': 'Zurück',  // Back button of an open document (skill bar; arrow tooltip for maps and boards): goes to the list of documents of the same type
+  'topbar.back': 'Zurück',  // Back of an open document (button in the skill bar; tooltip of the arrow in the top bar): goes to the list of documents of the same type
   'topbar.present': 'Präsentieren',  // tooltip: presentation mode
   'topbar.logout': 'Abmelden',  // tooltip: end the session
   'topbar.maps': 'Mindmaps',
