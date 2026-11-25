@@ -7,14 +7,14 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · **Deutsch** · [Avañe'ẽ](README.gn.md)
 
-</div>
-
 Mindmaps, Zeichen-Boards und Skills (Markdown-Texte für LLMs, mit Vorschau, Tags und benannten
 Versionen) für den persönlichen Gebrauch, die auf deinem eigenen Rechner laufen.
 
 Keine Abhängigkeiten: Der Server besteht aus der Python-Standardbibliothek plus SQLite, das Frontend
 aus reinem JavaScript. Die Oberfläche gibt es auf Englisch, Portugiesisch (Brasilien), Spanisch,
 Japanisch, Französisch, Chinesisch (vereinfacht), Russisch, Deutsch und Guarani.
+
+</div>
 
 ## Funktionen
 
