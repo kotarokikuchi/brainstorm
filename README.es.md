@@ -65,6 +65,10 @@ Una pizarra con aspecto de dibujo a mano, para diagramas y bocetos.
   dejaste.
 - **Copiar y pegar:** entre pizarras, y también imágenes o texto de otros programas.
 - **Exportar:** PNG y SVG.
+- **Pedir al LLM:** el mismo logo flotante abre una petición en la pizarra. Con ella se envía un
+  resumen de las formas (posición, tamaño y texto, nunca imágenes), y la respuesta es una lista de
+  operaciones de dibujo: el LLM puede crear formas, notas, textos y flechas, y cambiar o borrar lo
+  que existe. Una respuesta que toca formas existentes pregunta antes, y un Ctrl+Z lo deshace todo.
 
 ### Skills
 
@@ -135,9 +139,10 @@ requiere dos clics, hace antes una copia del estado actual y es todo o nada. Má
 
 Guarda claves de API de Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter o un servidor
 compatible con OpenAI, con un modelo predeterminado por proveedor y un proveedor predeterminado. Las
-claves se quedan en el servidor (la pantalla solo muestra sus últimos caracteres) y las usa el
-asistente de los skills, que envía sus peticiones al proveedor predeterminado. Anthropic tiene un
-modelo predeterminado incorporado; en los demás proveedores hay que indicar el modelo.
+claves se quedan en el servidor (la pantalla solo muestra sus últimos caracteres) y las usan los
+asistentes de los skills y de las pizarras, que envían sus peticiones al proveedor predeterminado.
+Anthropic tiene un modelo predeterminado incorporado; en los demás proveedores hay que indicar el
+modelo.
 
 ### Inicio de sesión e idiomas
 
@@ -239,9 +244,10 @@ pestañas abiertas se recargan. Una copia procedente de una versión más recien
 rechaza.
 
 **Configurar LLM** guarda las claves de API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter o un
-servidor compatible con OpenAI) que usa el asistente de los skills: se almacenan solo en el
-servidor, y la pantalla muestra únicamente el final, enmascarado. Una petición al asistente envía el
-texto completo del skill al proveedor predeterminado.
+servidor compatible con OpenAI) que usan los asistentes de los skills y de las pizarras: se
+almacenan solo en el servidor, y la pantalla muestra únicamente el final, enmascarado. Una petición
+envía al proveedor predeterminado el texto completo del skill, o un resumen de las formas de la
+pizarra.
 
 Para guardar los adjuntos directamente en un disco externo, usa `BRAINSTORM_FILES=/path/to/disk`
 (con Docker, consulta el comentario en `docker-compose.yml`).
@@ -274,6 +280,7 @@ inicio de sesión (como dentro del contenedor, que solo publica el puerto en `12
 python3 -m unittest test_app        # servidor
 python3 -m unittest test_backup     # cliente S3 (SigV4), copia de seguridad y restauración contra un S3 falso
 python3 -m unittest test_llm        # peticiones al LLM, contra un proveedor falso
+python3 -m unittest test_llm_board  # lo que el asistente de las pizarras acepta del LLM
 node --test tests/*.test.mjs        # lógica de mapas, pizarras, skills y carpetas
 node tests/e2e.mjs                  # de extremo a extremo en Chrome headless (~1,5 min, cinco partes en paralelo)
 ```

@@ -66,6 +66,11 @@ Un tableau blanc à l'aspect dessiné à la main, pour les schémas et les croqu
 - **Copier-coller :** entre tableaux, ainsi que des images ou du texte provenant d'autres
   programmes.
 - **Export :** PNG et SVG.
+- **Demander au LLM :** le même logo flottant ouvre une demande sur un tableau. Un résumé des formes
+  (position, taille et texte, jamais les images) est envoyé avec elle, et la réponse est une liste
+  d'opérations de dessin : le LLM peut créer des formes, des notes, des textes et des flèches, et
+  modifier ou supprimer l'existant. Une réponse qui touche à des formes existantes demande d'abord
+  confirmation, et un seul Ctrl+Z annule le tout.
 
 ### Skills
 
@@ -138,9 +143,9 @@ automatique vers Wasabi](#sauvegarde-automatique-vers-wasabi-ou-un-autre-s3).
 
 Stocke les clés API d'Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter ou d'un serveur
 compatible OpenAI, avec un modèle par défaut pour chaque fournisseur et un fournisseur par défaut.
-Les clés restent sur le serveur — l'écran n'en affiche que les derniers caractères — et servent à
-l'assistant des skills, qui envoie ses demandes au fournisseur par défaut. Anthropic a un modèle par
-défaut intégré ; pour les autres fournisseurs, il faut indiquer le modèle.
+Les clés restent sur le serveur — l'écran n'en affiche que les derniers caractères — et servent aux
+assistants des skills et des tableaux, qui envoient leurs demandes au fournisseur par défaut.
+Anthropic a un modèle par défaut intégré ; pour les autres fournisseurs, il faut indiquer le modèle.
 
 ### Connexion et langues
 
@@ -246,9 +251,10 @@ attente (elles répondent 503), et les onglets ouverts se rechargent à la fin. 
 d'une version plus récente de l'application est refusée.
 
 **Configurer les LLM** regroupe les clés API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter ou un
-serveur compatible OpenAI) utilisées par l'assistant des skills : elles sont stockées uniquement sur
-le serveur, et l'écran n'en affiche que la fin, le reste étant masqué. Une demande à l'assistant
-envoie le texte entier du skill au fournisseur par défaut.
+serveur compatible OpenAI) utilisées par les assistants des skills et des tableaux : elles sont
+stockées uniquement sur le serveur, et l'écran n'en affiche que la fin, le reste étant masqué. Une
+demande envoie au fournisseur par défaut le texte entier du skill, ou un résumé des formes du
+tableau.
 
 Pour conserver les pièces jointes directement sur un disque externe, utilisez
 `BRAINSTORM_FILES=/path/to/disk` (avec Docker, voir le commentaire dans `docker-compose.yml`).
@@ -280,6 +286,7 @@ conteneur, qui ne publie le port que sur `127.0.0.1`), définissez `BRAINSTORM_A
 python3 -m unittest test_app        # serveur
 python3 -m unittest test_backup     # client S3 (SigV4), sauvegarde et restauration sur un faux S3
 python3 -m unittest test_llm        # demandes au LLM, sur un faux fournisseur
+python3 -m unittest test_llm_board  # ce que l'assistant des tableaux accepte du LLM
 node --test tests/*.test.mjs        # logique des cartes, tableaux, skills et dossiers
 node tests/e2e.mjs                  # de bout en bout dans Chrome headless (~1,5 min, cinq parties en parallèle)
 ```
