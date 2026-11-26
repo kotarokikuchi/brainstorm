@@ -1,6 +1,6 @@
 // E2E part: the mind map: image, attachments, comments, text style, icons, groups, focus, outline, export, history, presentation, trash.
 // Run by tests/e2e.mjs with the other parts, or alone: node tests/e2e/map-rich.mjs
-import { assert, BASE, clickNode, cmd, dlg, ev, finish, getMap, key, login, menu, mouse, n, rect, recursos, shown, sleep, status, tab, texts, typeText, unloadBlocked, visible } from './harness.mjs';
+import { assert, BASE, fakeProvider, clickNode, cmd, dlg, ev, finish, getMap, key, login, menu, mouse, n, rect, recursos, shown, sleep, status, tab, texts, typeText, unloadBlocked, visible } from './harness.mjs';
 
 await login('#/map/demo');
 
@@ -482,5 +482,69 @@ await ev(`document.querySelector('#trash').open = true`);
 await ev(`document.querySelector('#trash-list [data-purge="${extra[0]}"]').click()`);
 await sleep(800);
 assert.ok(!(await trashIds()).includes(extra[0]), 'delete permanently');
+
+// assistant: the same floating logo and request as in skills and boards; the answer is a list of operations on topics,
+// and nothing outside the closed list of kinds and fields reaches the map
+const fake = await fakeProvider();
+await fake.use();
+await fetch(BASE + '/api/maps/aimap', { method: 'PUT', body: JSON.stringify({ version: 0, layout: 'map', root: n('Mapa central', [
+  n('Pesquisa', [n('Entrevistas')], 'left', '#2f5bea'),
+  n('Produto', [], 'right', '#e5383b'),
+]) }) });
+await ev(`location.hash = '#/map/aimap'`); await sleep(1500);
+const aiMap = async () => (await fetch(BASE + '/api/maps/aimap')).json();
+const outline = (node) => [node.text, ...node.children.map(outline)];
+const aiBox = () => ev(`(() => { const d = document.querySelector('#ai'), q = s => d.querySelector(s); return { open: d.open, llm: q('#ai-llm span').textContent, hint: q('#ai-hint').textContent.slice(0, 21), busy: !q('#ai-busy').hidden, error: q('#ai-error').hidden ? '' : q('#ai-error').textContent }; })()`);
+const aiSend = (text) => ev(`(() => { document.querySelector('#ai-prompt').value = ${JSON.stringify(text)}; document.querySelector('#ai-send').click(); })()`);
+const aiNote = () => ev(`document.querySelector('#map-ai-usage').hidden ? '' : document.querySelector('#map-ai-usage').textContent`);
+assert.deepEqual(await ev(`(() => { const b = document.querySelector('#map-ai-btn').getBoundingClientRect(), d = document.querySelector('#dock').getBoundingClientRect(); return [b.width > 0, b.bottom <= d.top]; })()`), [true, true], 'the assistant logo floats over the map, above the zoom controls');
+await ev(`document.querySelector('#map-ai-btn').click()`); await sleep(600);
+assert.deepEqual(await aiBox(), { open: true, llm: 'Usando Personalizado (compatível com OpenAI) · fake-1', hint: 'Os textos dos tópicos', busy: false, error: '' }, 'the request shows the selected LLM and what a map sends');
+fake.says(JSON.stringify({ operations: [
+  { op: 'update', id: 't1', text: 'Lançamento' },
+  { op: 'add', parent: 't1', text: 'Riscos', name: 'n1', color: '#e5383b', shape: 'cloud', icons: ['⚠️', '🦄'] },
+  { op: 'add', parent: 'n1', text: 'Orçamento' },
+  { op: 'add', parent: 't3', text: 'Cinco usuários\u202e' },
+  { op: 'link', from: 't4', to: 'n1', label: 'depende' },
+  { op: 'add', parent: 't1', text: 'Limpo', id: 'evil', url: 'javascript:alert(1)', image: { id: 'f'.repeat(32) }, children: [{ text: 'aninhado' }], onclick: 'alert(1)', color: 'red' },
+  { op: 'add', parent: 't99', text: 'sem pai' },
+  { op: 'delete', id: 't1' },
+  { op: 'eval', code: 'alert(1)' },
+] }), { prompt_tokens: 500, completion_tokens: 80 });
+await aiSend('acrescente os riscos'); await sleep(500);
+assert.equal((await aiBox()).busy, true, 'a spinner shows while the LLM works');
+await sleep(2500);
+assert.equal((await aiBox()).open, false, 'an answer that only adds, and names a centre still called by its first name, is applied without a question');
+assert.equal(await aiNote(), 'Tópicos: 4 criados, 1 alterados, 0 apagados · 3 operações inválidas descartadas · Entrada: 500 tokens · Saída: 80 tokens · 1 caracteres ocultos removidos da resposta', 'beside the logo: what was done, what was refused and what it cost');
+const sentMap = fake.seen[0].body.messages[1].content;
+assert.ok(/<map-([0-9a-f]{16})>\n\{"id": "t1", "text": "Mapa central", "children": \[\{"id": "t2", "text": "Pesquisa", "children": \[\{"id": "t3", "text": "Entrevistas"\}\]\}, \{"id": "t4", "text": "Produto"\}\]\}\n<\/map-\1>\n\n<request-\1>\nacrescente os riscos\n<\/request-\1>$/.test(sentMap), `the map goes as a tree of texts between tags with a random id: ${sentMap.slice(-400)}`);
+await sleep(1500);
+let grown = await aiMap();
+assert.deepEqual(outline(grown.root), ['Lançamento', ['Pesquisa', ['Entrevistas', ['Cinco usuários']]], ['Produto'], ['Riscos', ['Orçamento']], ['Limpo']], 'the operations became topics');
+const riscos = grown.root.children[2], limpo = grown.root.children[3];
+assert.deepEqual([riscos.color, riscos.shape, riscos.icons], ['#e5383b', 'cloud', [{ ch: '⚠️', side: 'left' }]], 'colour, shape and only the icons the app offers');
+assert.ok(limpo.id !== 'evil' && !('url' in limpo) && !('image' in limpo) && !('onclick' in limpo) && /^#[0-9a-f]{6}$/i.test(limpo.color), 'ids are made here, nothing outside the list of fields is stored, and an invalid colour is ignored');
+assert.deepEqual(grown.links.map(k => [k.from, k.to, k.label]), [[grown.root.children[1].id, riscos.id, 'depende']], 'a relation arrow between an existing topic and a new one');
+await key('z', 2); await sleep(1500);
+assert.deepEqual(outline((await aiMap()).root), ['Mapa central', ['Pesquisa', ['Entrevistas']], ['Produto']], 'one Ctrl+Z takes the whole answer back');
+// an answer that changes or deletes what exists asks first; a topic of the map cannot order that by itself
+fake.says(JSON.stringify({ operations: [{ op: 'update', id: 't2', text: 'Descoberta' }, { op: 'delete', id: 't4' }] }));
+dlg.accept = false;
+await ev(`document.querySelector('#map-ai-btn').click()`); await sleep(600);
+await aiSend('renomeie Pesquisa e apague Produto'); await sleep(2500);
+assert.equal(dlg.last, 'A resposta altera 1 e apaga 1 tópicos que já existem. Aplicar?');
+assert.deepEqual([(await aiBox()).error, outline((await aiMap()).root)], ['Nada foi aplicado.', ['Mapa central', ['Pesquisa', ['Entrevistas']], ['Produto']]], 'refusing the question leaves the map alone');
+dlg.accept = true;
+await aiSend('renomeie Pesquisa e apague Produto'); await sleep(4000);
+assert.deepEqual([(await aiBox()).open, outline((await aiMap()).root)], [false, ['Mapa central', ['Descoberta', ['Entrevistas']]]], 'accepting it renames one topic and deletes the other');
+assert.equal(await aiNote(), 'Tópicos: 0 criados, 1 alterados, 1 apagados', 'beside the logo: what changed');
+const aiVersions = await (await fetch(BASE + '/api/maps/aimap/history')).json();
+assert.ok((await Promise.all(aiVersions.map(h => fetch(BASE + '/api/maps/aimap/history/' + h.version).then(r => r.json())))).some(b => b.root.children.some(c => c.text === 'Produto')), 'the map from before the change went to the version history');
+fake.says('Não sei fazer isso.');
+await ev(`document.querySelector('#map-ai-btn').click()`); await sleep(600);
+await aiSend('qualquer coisa'); await sleep(2500);
+assert.equal((await aiBox()).error, 'A resposta não trouxe nenhum desenho válido. Nada foi alterado.', 'an answer that is not a set of operations changes nothing');
+await ev(`document.querySelector('#ai-cancel').click()`);
+await fake.drop();
 
 finish();

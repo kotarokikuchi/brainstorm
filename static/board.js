@@ -864,7 +864,7 @@ function askAboutBoard() {
       // the model into it. And the board as it is goes to the version history before being changed.
       const { changed: c, deleted: d } = boardChanges(data.operations, ids);
       if (c || d) {
-        if (!confirm(t('ai.boardConfirm', { changed: c, deleted: d }))) return t('ai.boardDeclined');
+        if (!confirm(t('ai.boardConfirm', { changed: c, deleted: d }))) return t('ai.declined');
         await deps.flushSave();
         const h = board === doc && await deps.api('POST', `/${doc.id}/history`, {});
         if (board !== doc) return null;

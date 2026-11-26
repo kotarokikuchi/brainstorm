@@ -394,9 +394,13 @@ export default {
   'ai.boardPlaceholder': 'Mba\'épa rembosako\'ise térã remoambuese ko pizarra-pe?',  // empty request box, on a board
   'ai.boardHint': 'Peteĩ ñemombyky umi ysaja rehegua (tenda, tuichakue ha moñe\'ẽrã) oho jerure ndive; ta\'ãnga ndohói. LLM ikatu omoheñói, omoambue ha ombogue ysaja. Ctrl+Z ombojevy.',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': 'Ñembohovái omoambue {changed} ha ombogue {deleted} ysaja oĩmava. Ejapóta?',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': 'Ndojejapói mba\'eve.',  // the person refused that question
+  'ai.declined': 'Ndojejapói mba\'eve.',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': 'Ysaja: {added} oñemoheñói, {changed} oñemoambue, {deleted} oñembogue',  // beside the logo: what the answer did to the board
   'ai.boardNamed': 'Pizarra réra: {title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': 'Mba\'épa remoheñóise térã remoambuese ko mapa-pe?',  // empty request box, on a map
+  'ai.mapHint': 'Umi téma moñe\'ẽrã oho jerure ndive; ta\'ãnga, marandurenda, comentario ha enlace ndohói. LLM ikatu omoheñói, omoambue, omongu\'e ha ombogue téma. Ctrl+Z ombojevy.',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': 'Ñembohovái omoambue {changed} ha ombogue {deleted} téma oĩmava. Ejapóta?',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': 'Téma: {added} oñemoheñói, {changed} oñemoambue, {deleted} oñembogue',  // beside the logo: what the answer did to the map
   'ai.rejected': '{n} tembiapo ndoikóiva oñemombo',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'Ñembohovái ndoguerúi ta\'ãnga oikóva. Noñemoambuéi mba\'eve.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Oĩma peteĩ jerure LLM-pe oikóva. Eha\'arõ opa peve.',  // error: the server handles one request to the LLM at a time
@@ -410,7 +414,7 @@ export default {
   'topbar.settingsLlm': 'LLM ñemboheko',
   'topbar.settingsBackup': 'Ñongatujey ñemboheko (Object Storage)',
   'settings.llm.title': 'LLM ñemboheko',
-  'settings.llm.hint': 'API clave oiporúva umi pytyvõhára skill ha pizarra pegua, ohenóiva LLM ypygua. Oñeñongatu mohendahavusúpe añoite: oñeñongatu rire, ojehechauka tai pahagua añoite, ha araka\'eve ndoikéi ñongatujeýpe.',
+  'settings.llm.hint': 'API clave oiporúva umi pytyvõhára mapa, pizarra ha skill pegua, ohenóiva LLM ypygua. Oñeñongatu mohendahavusúpe añoite: oñeñongatu rire, ojehechauka tai pahagua añoite, ha araka\'eve ndoikéi ñongatujeýpe.',
   'settings.llm.custom': 'Mboavapyre (ojokupytýva OpenAI ndive)',
   'settings.llm.key': 'API clave',
   'settings.llm.keyPlaceholder': 'Emboja clave',

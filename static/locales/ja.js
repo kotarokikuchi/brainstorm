@@ -393,9 +393,13 @@ export default {
   'ai.boardPlaceholder': 'このボードで描きたいもの、変更したいことを入力してください',  // empty request box, on a board
   'ai.boardHint': '図形の概要（位置・サイズ・テキスト）が依頼と一緒に送信されます。画像は送信されません。LLM は図形の作成・変更・削除ができます。Ctrl+Z で元に戻せます。',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': '回答は既存の図形を {changed} 個変更し、{deleted} 個削除します。適用しますか？',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': '何も適用されませんでした。',  // the person refused that question
+  'ai.declined': '何も適用されませんでした。',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': '図形: 作成 {added}、変更 {changed}、削除 {deleted}',  // beside the logo: what the answer did to the board
   'ai.boardNamed': 'ボード名: {title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': 'このマップで作成したいもの、変更したいことを入力してください',  // empty request box, on a map
+  'ai.mapHint': 'トピックのテキストが依頼と一緒に送信されます。画像、添付ファイル、コメント、リンクは送信されません。LLM はトピックの作成・変更・移動・削除ができます。Ctrl+Z で元に戻せます。',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': '回答は既存のトピックを {changed} 個変更し、{deleted} 個削除します。適用しますか？',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': 'トピック: 作成 {added}、変更 {changed}、削除 {deleted}',  // beside the logo: what the answer did to the map
   'ai.rejected': '無効な操作を {n} 件破棄しました',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': '回答に有効な描画が含まれていません。何も変更されていません。',  // error: the answer had no usable drawing operation
   'ai.busy': 'LLM への依頼がすでに進行中です。完了するまでお待ちください。',  // error: the server handles one request to the LLM at a time
@@ -409,7 +413,7 @@ export default {
   'topbar.settingsLlm': 'LLM の設定',
   'topbar.settingsBackup': 'バックアップの設定（オブジェクトストレージ）',
   'settings.llm.title': 'LLM の設定',
-  'settings.llm.hint': 'スキルとボードのアシスタントが使う API キーです。アシスタントは既定に設定された LLM を呼び出します。キーはサーバーにだけ保存され、保存後は末尾の数文字しか表示されません。バックアップにも含まれません。',
+  'settings.llm.hint': 'マップ、ボード、スキルのアシスタントが使う API キーです。アシスタントは既定に設定された LLM を呼び出します。キーはサーバーにだけ保存され、保存後は末尾の数文字しか表示されません。バックアップにも含まれません。',
   'settings.llm.custom': 'カスタム（OpenAI 互換）',
   'settings.llm.key': 'API キー',
   'settings.llm.keyPlaceholder': 'キーを貼り付け',

@@ -751,3 +751,92 @@ test('groupBounds encloses the visible branches of the members, or is null when 
   const res2 = layout(m, measure);
   assert.equal(groupBounds(m, res2.nodes, { id: 'g', nodes: [g1.id, g2.id] }, 10), null, 'members hidden in a collapsed branch');
 });
+
+// ---- LLM assistant: operations on topics ----
+import { aiSummary, aiChanges, aiApply } from '../static/model.js';
+
+// Plan → (Research → Interviews), Product; named t1..t4 for the model
+function aiMap() {
+  const m = newMap('ai', 'Plan');
+  const research = addChild(m, m.root.id); research.text = 'Research';
+  const interviews = addChild(m, research.id); interviews.text = 'Interviews';
+  const product = addChild(m, m.root.id); product.text = 'Product';
+  return { m, research, interviews, product, ids: aiSummary(m).ids };
+}
+const texts = (n) => [n.text, ...n.children.map(texts)];
+
+test('aiSummary sends only the texts, in reading order, and keeps the ids here', () => {
+  const { m, research, interviews, product } = aiMap();
+  research.url = 'https://x'; research.comments = [{ text: 'secret' }]; research.image = { id: 'f'.repeat(32) };
+  const { tree, ids } = aiSummary(m);
+  assert.deepEqual(tree, { text: 'Plan', children: [{ text: 'Research', children: [{ text: 'Interviews', children: [] }] }, { text: 'Product', children: [] }] });
+  assert.deepEqual(ids, [m.root.id, research.id, interviews.id, product.id]);
+  assert.equal(aiSummary(m, 2).ids.length, 2, 'a cap on how many topics are described');
+  assert.deepEqual(aiSummary(m, 2).tree, { text: 'Plan', children: [{ text: 'Research', children: [] }] });
+});
+
+test('aiApply adds topics, also under topics named in the same answer', () => {
+  const { m, ids } = aiMap();
+  const did = aiApply(m, [
+    { op: 'add', parent: 't1', text: '  Risks\n and   issues ', name: 'n1', color: '#e5383b', shape: 'cloud', icons: ['🔥', '💣', '⚠️'] },
+    { op: 'add', parent: 'n1', text: 'Budget', name: 'n2' },
+    { op: 'add', parent: 'n2', text: 'Overrun' },
+    { op: 'add', parent: 't3', text: 'Five users' },
+  ], ids, ['🔥', '⚠️']);
+  assert.deepEqual([did.added, did.changed, did.deleted], [4, 0, 0]);
+  assert.deepEqual(texts(m.root), ['Plan', ['Research', ['Interviews', ['Five users']]], ['Product'], ['Risks and issues', ['Budget', ['Overrun']]]]);
+  const risks = m.root.children[2];
+  assert.deepEqual([risks.color, risks.shape, risks.icons, did.first], ['#e5383b', 'cloud', [{ ch: '🔥', side: 'left' }, { ch: '⚠️', side: 'left' }], risks.id], 'only icons the app offers');
+  assert.ok(risks.id !== 'n1' && ['left', 'right'].includes(risks.side), 'ids are made here, and a branch of the centre gets a side');
+});
+
+test('aiApply ignores what the server would never send but a forged answer could', () => {
+  const { m, ids } = aiMap();
+  const before = JSON.stringify(m);
+  const forged = [
+    { op: 'add', parent: 't9', text: 'x' }, { op: 'add', parent: 'n1', text: 'x' }, { op: 'add', parent: 't1', text: '   ' }, { op: 'add', parent: 't1', text: 5 },
+    { op: 'add', parent: '__proto__', text: 'x' }, { op: 'update', id: 't9', text: 'x' }, { op: 'move', id: 't1', parent: 't2' }, { op: 'move', id: 't2', parent: 't3' },
+    { op: 'delete', id: 't1' }, { op: 'delete', id: 'all' }, { op: 'link', from: 't2', to: 't2' }, { op: 'eval' }, null, 'x', 7,
+  ];
+  assert.equal(aiApply(m, forged, ids), null, 'nothing done');
+  assert.equal(JSON.stringify(m), before, 'the map is untouched: no root delete, no move into its own branch');
+  const did = aiApply(m, [{ op: 'add', parent: 't1', text: 'ok', id: 'evil', url: 'javascript:1', image: { id: 'x' }, children: [{ text: 'nested' }], color: 'red', shape: 'star', icons: 'x' }], ids);
+  const n = m.root.children.at(-1);
+  assert.deepEqual([did.added, n.text, n.children, 'url' in n, 'image' in n, n.shape, 'icons' in n, n.id === 'evil'], [1, 'ok', [], false, false, null, false, false]);
+  assert.ok(/^#[0-9a-f]{6}$/i.test(n.color), 'an invalid colour leaves the colour the branch got from the palette');
+});
+
+test('aiApply updates, moves, deletes and links existing topics', () => {
+  const { m, research, interviews, product, ids } = aiMap();
+  m.links = [{ id: 'k1', from: interviews.id, to: product.id }];
+  const did = aiApply(m, [
+    { op: 'update', id: 't1', text: 'Launch plan' },
+    { op: 'update', id: 't4', text: 'Product scope', shape: 'pill', icons: [] },
+    { op: 'add', parent: 't1', text: 'Team', name: 'n1' },
+    { op: 'move', id: 't3', parent: 'n1', index: 0 },
+    { op: 'link', from: 't4', to: 'n1', label: ' builds ' },
+    { op: 'delete', id: 't2' },
+  ], ids);
+  assert.deepEqual(texts(m.root), ['Launch plan', ['Product scope'], ['Team', ['Interviews']]]);
+  assert.deepEqual([did.added, did.changed, did.deleted], [1, 3, 1], 'the centre, Product and the moved Interviews changed; Research was deleted');
+  assert.deepEqual(m.links.map(k => [k.from, k.to, k.label]), [[interviews.id, product.id, undefined], [product.id, m.root.children[1].id, 'builds']]);
+  assert.ok(!findNode(m.root, research.id));
+});
+
+test('aiApply counts a deleted branch whole and forgets what was made inside it', () => {
+  const { m, ids } = aiMap();
+  const did = aiApply(m, [{ op: 'add', parent: 't3', text: 'New under Interviews' }, { op: 'update', id: 't3', text: 'Talks' }, { op: 'delete', id: 't2' }], ids);
+  assert.deepEqual([did.added, did.changed, did.deleted, did.first], [0, 0, 3, null]);
+  assert.deepEqual(texts(m.root), ['Plan', ['Product']]);
+});
+
+test('aiChanges says how much of what exists an answer touches', () => {
+  const { m, ids } = aiMap();
+  const answer = [{ op: 'add', parent: 't1', text: 'x' }, { op: 'update', id: 't4', text: 'y' }, { op: 'move', id: 't3', parent: 't4' },
+    { op: 'update', id: 't3', text: 'z' }, { op: 'delete', id: 't2' }, { op: 'delete', id: 't9' }, { op: 'delete', id: 't1' }];
+  assert.deepEqual(aiChanges(m, answer, ids), { changed: 1, deleted: 2 }, 'Research goes with Interviews, which no longer counts as changed');
+  assert.deepEqual(aiChanges(m, [{ op: 'add', parent: 't1', text: 'x' }, { op: 'link', from: 't2', to: 't4' }], ids), { changed: 0, deleted: 0 }, 'adding asks nothing');
+  assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'New name' }], ids, ['Plan']), { changed: 0, deleted: 0 }, 'naming a centre that still has a placeholder name');
+  assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'New name' }], ids, ['Central topic']), { changed: 1, deleted: 0 }, 'a centre somebody named');
+  assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'New', color: '#ff0000' }], ids, ['Plan']), { changed: 1, deleted: 0 });
+});

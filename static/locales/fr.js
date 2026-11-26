@@ -393,9 +393,13 @@ export default {
   'ai.boardPlaceholder': 'Que voulez-vous dessiner ou modifier sur ce tableau ?',  // empty request box, on a board
   'ai.boardHint': 'Un résumé des formes (position, taille et texte) est envoyé avec la demande ; les images ne le sont pas. Le LLM peut créer, modifier et supprimer des formes. Ctrl+Z annule.',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': 'La réponse modifie {changed} et supprime {deleted} formes existantes. L’appliquer ?',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': 'Rien n’a été appliqué.',  // the person refused that question
+  'ai.declined': 'Rien n’a été appliqué.',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': 'Formes : {added} créées, {changed} modifiées, {deleted} supprimées',  // beside the logo: what the answer did to the board
   'ai.boardNamed': 'Nom du tableau : {title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': 'Que voulez-vous créer ou modifier dans cette carte ?',  // empty request box, on a map
+  'ai.mapHint': 'Les textes des sujets sont envoyés avec la demande ; les images, pièces jointes, commentaires et liens ne le sont pas. Le LLM peut créer, modifier, déplacer et supprimer des sujets. Ctrl+Z annule.',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': 'La réponse modifie {changed} et supprime {deleted} sujets existants. L’appliquer ?',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': 'Sujets : {added} créés, {changed} modifiés, {deleted} supprimés',  // beside the logo: what the answer did to the map
   'ai.rejected': '{n} opérations non valides écartées',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'La réponse ne contenait aucun dessin valide. Rien n’a été modifié.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Une demande au LLM est déjà en cours. Attendez qu’elle se termine.',  // error: the server handles one request to the LLM at a time
@@ -409,7 +413,7 @@ export default {
   'topbar.settingsLlm': 'Configurer les LLM',
   'topbar.settingsBackup': 'Configurer la sauvegarde (Object Storage)',
   'settings.llm.title': 'Configurer les LLM',
-  'settings.llm.hint': 'Clés API utilisées par les assistants des skills et des tableaux, qui appellent le LLM marqué par défaut. Elles sont stockées uniquement sur le serveur : une fois enregistrées, seuls leurs derniers caractères sont affichés, et elles ne sont jamais incluses dans la sauvegarde.',
+  'settings.llm.hint': 'Clés API utilisées par les assistants des cartes, des tableaux et des skills, qui appellent le LLM marqué par défaut. Elles sont stockées uniquement sur le serveur : une fois enregistrées, seuls leurs derniers caractères sont affichés, et elles ne sont jamais incluses dans la sauvegarde.',
   'settings.llm.custom': 'Personnalisé (compatible OpenAI)',
   'settings.llm.key': 'Clé API',
   'settings.llm.keyPlaceholder': 'Collez la clé',

@@ -393,9 +393,13 @@ export default {
   'ai.boardPlaceholder': 'Что вы хотите нарисовать или изменить на этой доске?',  // empty request box, on a board
   'ai.boardHint': 'Вместе с запросом отправляется сводка фигур (положение, размер и текст); изображения не отправляются. LLM может создавать, изменять и удалять фигуры. Ctrl+Z отменяет.',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': 'Ответ изменяет существующих фигур: {changed}, удаляет: {deleted}. Применить?',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': 'Ничего не применено.',  // the person refused that question
+  'ai.declined': 'Ничего не применено.',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': 'Фигуры: создано {added}, изменено {changed}, удалено {deleted}',  // beside the logo: what the answer did to the board
   'ai.boardNamed': 'Название доски: {title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': 'Что вы хотите создать или изменить в этой карте?',  // empty request box, on a map
+  'ai.mapHint': 'Вместе с запросом отправляются тексты тем; изображения, вложения, комментарии и ссылки не отправляются. LLM может создавать, изменять, перемещать и удалять темы. Ctrl+Z отменяет.',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': 'Ответ изменяет существующих тем: {changed}, удаляет: {deleted}. Применить?',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': 'Темы: создано {added}, изменено {changed}, удалено {deleted}',  // beside the logo: what the answer did to the map
   'ai.rejected': 'Отброшено недопустимых операций: {n}',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'В ответе нет допустимого рисунка. Ничего не изменено.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Запрос к LLM уже выполняется. Дождитесь его завершения.',  // error: the server handles one request to the LLM at a time
@@ -409,7 +413,7 @@ export default {
   'topbar.settingsLlm': 'Настроить LLM',
   'topbar.settingsBackup': 'Настроить резервное копирование (Object Storage)',
   'settings.llm.title': 'Настроить LLM',
-  'settings.llm.hint': 'API-ключи для помощников в навыках и на досках, которые обращаются к LLM, выбранной по умолчанию. Они хранятся только на сервере: после сохранения видны лишь последние символы, а в резервную копию ключи не попадают.',
+  'settings.llm.hint': 'API-ключи для помощников в картах, на досках и в навыках, которые обращаются к LLM, выбранной по умолчанию. Они хранятся только на сервере: после сохранения видны лишь последние символы, а в резервную копию ключи не попадают.',
   'settings.llm.custom': 'Свой сервер (совместимый с OpenAI)',
   'settings.llm.key': 'API-ключ',
   'settings.llm.keyPlaceholder': 'Вставьте ключ',

@@ -393,9 +393,13 @@ export default {
   'ai.boardPlaceholder': 'O que você quer desenhar ou mudar neste quadro?',  // empty request box, on a board
   'ai.boardHint': 'Um resumo das formas (posição, tamanho e texto) vai junto com o pedido; imagens não vão. A LLM pode criar, alterar e apagar formas. Ctrl+Z desfaz.',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': 'A resposta altera {changed} e apaga {deleted} formas que já existem. Aplicar?',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': 'Nada foi aplicado.',  // the person refused that question
+  'ai.declined': 'Nada foi aplicado.',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': 'Formas: {added} criadas, {changed} alteradas, {deleted} apagadas',  // beside the logo: what the answer did to the board
   'ai.boardNamed': 'Nome do quadro: {title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': 'O que você quer criar ou mudar neste mapa?',  // empty request box, on a map
+  'ai.mapHint': 'Os textos dos tópicos vão junto com o pedido; imagens, anexos, comentários e links não vão. A LLM pode criar, alterar, mover e apagar tópicos. Ctrl+Z desfaz.',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': 'A resposta altera {changed} e apaga {deleted} tópicos que já existem. Aplicar?',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': 'Tópicos: {added} criados, {changed} alterados, {deleted} apagados',  // beside the logo: what the answer did to the map
   'ai.rejected': '{n} operações inválidas descartadas',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'A resposta não trouxe nenhum desenho válido. Nada foi alterado.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Já há um pedido à LLM em andamento. Aguarde ele terminar.',  // error: the server handles one request to the LLM at a time
@@ -409,7 +413,7 @@ export default {
   'topbar.settingsLlm': 'Configurar LLM',
   'topbar.settingsBackup': 'Configurar backup (Object Storage)',
   'settings.llm.title': 'Configurar LLM',
-  'settings.llm.hint': 'Chaves de API usadas pelos assistentes dos skills e dos quadros, que chamam a LLM marcada como padrão. Ficam guardadas só no servidor: depois de salvas, aparecem apenas os últimos caracteres, e nunca entram no backup.',
+  'settings.llm.hint': 'Chaves de API usadas pelos assistentes dos mapas, dos quadros e dos skills, que chamam a LLM marcada como padrão. Ficam guardadas só no servidor: depois de salvas, aparecem apenas os últimos caracteres, e nunca entram no backup.',
   'settings.llm.custom': 'Personalizado (compatível com OpenAI)',
   'settings.llm.key': 'Chave de API',
   'settings.llm.keyPlaceholder': 'Cole a chave',

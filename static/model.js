@@ -739,3 +739,96 @@ export function toMarkdown(map) {
 
 // ---- Presentation: overview (null) and one slide per main branch ----
 export const slides = (map) => [null, ...map.root.children.map(c => c.id)];
+
+// ---- LLM assistant: operations on topics, already rebuilt by the server from a closed list (llm_map.py) ----
+// The model knows the topics as t1, t2... in reading order: ids[0] is t1 (the centre), ids[1] is t2, and so on.
+const AI_SHAPES = new Set(['underline', 'rect', 'rounded', 'pill', 'cloud']);
+const AI_TOPICS = 1500, AI_SENT_DEPTH = 55, AI_DEPTH = 40, AI_TEXT = 300, AI_LABEL = 80, AI_ICONS = 3;
+
+// What is sent: the texts of the tree and nothing else. tree goes in the request; ids stays here.
+export function aiSummary(map, max = AI_TOPICS) {
+  const ids = [];
+  const walk = (n, depth) => {
+    ids.push(n.id);
+    const item = { text: String(n.text ?? '').slice(0, AI_TEXT), children: [] };
+    if (depth < AI_SENT_DEPTH) for (const c of n.children) { if (ids.length >= max) break; item.children.push(walk(c, depth + 1)); }
+    return item;
+  };
+  return { tree: walk(map.root, 0), ids };
+}
+
+// the topic the model called t1, t2..., if it was sent and still exists: {node, parent, depth} or null
+const aiTopic = (map, name, ids) => {
+  const m = typeof name === 'string' && /^[t]([1-9][0-9]{0,3})$/.exec(name);  // [t] in brackets: the check of translation keys takes the letter followed by a parenthesis for a call
+  return (m && ids[m[1] - 1] && findNode(map.root, ids[m[1] - 1])) || null;
+};
+const aiText = (v, limit = AI_TEXT) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, limit) : '');
+
+// How many existing topics an answer would change (rename, restyle, move) and delete, branches included: asked
+// about before anything is applied. Giving a name to the centre of a map that still has one of the placeholder
+// names does not count: nothing a person wrote is replaced.
+export function aiChanges(map, ops, ids, placeholders = []) {
+  const changed = new Set(), deleted = new Set();
+  const all = (n) => { deleted.add(n.id); n.children.forEach(all); };
+  for (const op of ops) {
+    const hit = ['update', 'move', 'delete'].includes(op?.op) ? aiTopic(map, op.id, ids) : null;
+    if (!hit) continue;
+    if (op.op === 'delete') { if (hit.parent) all(hit.node); continue; }
+    const naming = op.op === 'update' && !hit.parent && placeholders.includes(hit.node.text) && Object.keys(op).every(k => ['op', 'id', 'text'].includes(k));
+    if (!naming) changed.add(hit.node.id);
+  }
+  for (const id of deleted) changed.delete(id);
+  return { changed: changed.size, deleted: deleted.size };
+}
+
+// Applies the operations. icons: the emoji the app offers; any other is dropped.
+// Returns {added, changed, deleted, first}: how many topics, and the id of the first one added; null when nothing was done.
+export function aiApply(map, ops, ids, icons = []) {
+  const named = new Map(), added = [], changed = new Set();
+  let deleted = 0, linked = 0;
+  const alive = (n) => (n && findNode(map.root, n.id) ? n : null);
+  const ref = (name) => alive(named.get(name) ?? aiTopic(map, name, ids)?.node);
+  const style = (n, op) => {
+    if (isHex(op.color)) n.color = op.color;
+    if (AI_SHAPES.has(op.shape)) n.shape = op.shape;
+    if (Array.isArray(op.icons)) {
+      const ok = op.icons.filter(i => icons.includes(i)).slice(0, AI_ICONS).map(ch => ({ ch, side: 'left' }));
+      if (ok.length) n.icons = ok; else delete n.icons;
+    }
+  };
+  for (const op of ops) {
+    if (op?.op === 'add') {
+      const parent = ref(op.parent), text = aiText(op.text);
+      if (!parent || !text || findNode(map.root, parent.id).depth >= AI_DEPTH) continue;
+      const n = addChild(map, parent.id);
+      n.text = text;
+      style(n, op);
+      if (typeof op.name === 'string' && !named.has(op.name)) named.set(op.name, n);
+      added.push(n.id);
+    } else if (op?.op === 'update') {
+      const n = aiTopic(map, op.id, ids)?.node, text = aiText(op.text);
+      if (!n) continue;
+      if (text) n.text = text;
+      style(n, op);
+      changed.add(n.id);
+    } else if (op?.op === 'move') {
+      const n = aiTopic(map, op.id, ids)?.node, parent = ref(op.parent);
+      if (n && parent && moveNode(map, n.id, parent.id, Number.isInteger(op.index) ? op.index : parent.children.length)) changed.add(n.id);
+    } else if (op?.op === 'delete') {
+      const hit = aiTopic(map, op.id, ids);
+      if (!hit?.parent) continue;  // never the centre
+      (function count(n) { deleted++; n.children.forEach(count); })(hit.node);
+      removeNode(map, hit.node.id);
+    } else if (op?.op === 'link') {
+      const a = ref(op.from), b = ref(op.to), link = a && b ? addLink(map, a.id, b.id) : null;
+      if (!link) continue;
+      const label = aiText(op.label, AI_LABEL);
+      if (label) link.label = label;
+      linked++;
+    }
+  }
+  const still = (id) => !!findNode(map.root, id);  // a later delete may have taken what an earlier operation made
+  const kept = added.filter(still), touched = [...changed].filter(still);
+  if (!kept.length && !touched.length && !deleted && !linked) return null;
+  return { added: kept.length, changed: touched.length, deleted, first: kept[0] ?? null };
+}

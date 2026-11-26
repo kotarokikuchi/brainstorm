@@ -1,11 +1,13 @@
 import {
   PALETTE, uid, newMap, branchToText, textToBranches, findNode, addChild, addSibling, removeNode, commitText,
   History, fmtSize, layout, edgePath, navigate, moveNode, moveNodes, topLevel, removeNodes, addGroup, removeGroup, cleanGroups, groupBounds, dropTarget, addLink, removeLink, linkPath, linkHandle, pasteBranch, safeUrl, sideToward, indentNode, outdentNode, branchColor, toMarkdown, slides, cloudPath, branchBounds, MARKERS, markerShape, safeColor, wrapLines, isHex, hexColor, sanitizeBranch, FILE_ID,
+  aiSummary, aiChanges, aiApply,
 } from './model.js';
 import { folderOf, childFolders, folderPath, removeFolder, placeDoc, subtree, moveFolder, folderOptions, sortItems, searchItems } from './folders.js';
 import { initBoard, openBoard, closeBoard, currentBoard, newBoard, boardSvg, boardPlace, renameBoard, boardUndo, boardRedo, restoreBoard, startBoardPresentation } from './board.js';
 import { initSkill, openSkill, closeSkill, currentSkill, newSkill, renameSkill, skillPlace } from './skill.js';
 import { openSettings } from './settings.js';
+import { openAssistant, costNotes } from './assistant.js';
 import { LANGS, lang, setLang, t, applyI18n, fmtDateTime } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
@@ -80,7 +82,7 @@ let pendingMapPaste = 0, pendingMapCut = 0;
 // what gets pasted may have been put there by another site: only branches with text and well-formed children
 const okBranch = (b, depth = 0) => !!b && typeof b === 'object' && typeof b.text === 'string'
   && Array.isArray(b.children) && depth < 100 && b.children.every(c => okBranch(c, depth + 1));
-const mapKeys = (e) => map && !editing && !presenting && document.body.dataset.view === 'editor' && !e.target.closest?.('input, textarea, select');
+const mapKeys = (e) => map && !editing && !presenting && document.body.dataset.view === 'editor' && !e.target.closest?.('input, textarea, select, dialog');
 function copyBranchTo(e) {
   actions.copy();
   e.clipboardData.setData(BRANCH, clipboard);
@@ -189,6 +191,7 @@ async function route() {
   closeBoard();
   closeSkill();
   $('#history-panel').hidden = true;  // the history shown was of the document being left
+  $('#map-ai-usage').hidden = true;
   const settings = location.hash.match(/^#\/settings\/(llm|backup)$/)?.[1];
   if (settings) { map = null; $('.brand').href = '#/'; openSettings(settings); return; }
   if (m) { await loadTree(); $('.brand').href = folderHref(folderOf(tree, m[2])); }  // going back lands in the document's folder
@@ -948,7 +951,7 @@ function addAndEdit(create) {
 document.addEventListener('keydown', (ev) => {
   if (!map || editing || document.body.dataset.view !== 'editor') return;
   if (presenting) { presentKey(ev); return; }  // during the presentation only the navigation keys apply
-  if (ev.target.closest?.('input, textarea, select')) return;  // typing in a field (e.g. a comment)
+  if (ev.target.closest?.('input, textarea, select, dialog')) return;  // typing in a field (e.g. a comment) or in the request to the LLM
   const ctrl = ev.ctrlKey || ev.metaKey;
   const key = ev.key;
   if (ctrl && key.toLowerCase() === 'z') {
@@ -2416,6 +2419,52 @@ mapMenu.addEventListener('click', async (e) => {
     location.hash = '#/';
   }
 });
+
+// ---------- Assistant: a request and the texts of the map go to the default LLM, which answers with operations on topics ----------
+// The server rebuilt every operation from a closed list (llm_map.py); model.js applies them, reaching existing topics
+// only through the names they were given in the request.
+let firstNames = null;  // the text a new map starts with, in every language of the interface
+const centreNames = async () => (firstNames ??= ['Central topic', ...(await Promise.all(
+  LANGS.map(({ code }) => import(`./locales/${code}.js`).then(m => m.default['doc.centralTopic'], () => null)))).filter(Boolean)]);
+
+function askAboutMap() {
+  const doc = map;
+  if (!doc) return;
+  let ids = [], did = null;
+  openAssistant({
+    placeholder: t('ai.mapPlaceholder'),
+    hint: t('ai.mapHint'),
+    path: '/api/llm/map',
+    body: (prompt) => { const sum = aiSummary(map); ids = sum.ids; return { prompt, map: sum.tree }; },
+    valid: (data) => Array.isArray(data?.operations),
+    alive: () => map === doc,
+    start: () => { $('#map-ai-usage').hidden = true; },
+    apply: async (data) => {
+      // an answer that touches what already exists is shown in numbers first: a topic of the map may have talked
+      // the model into it. And the map as it is goes to the version history before being changed.
+      const { changed, deleted } = aiChanges(map, data.operations, ids, await centreNames());
+      if (map !== doc) return null;
+      if (changed || deleted) {
+        if (!confirm(t('ai.mapConfirm', { changed, deleted }))) return t('ai.declined');
+        await flushSave();
+        const h = map === doc && await api('POST', `/${doc.id}/history`, {});
+        if (map !== doc) return null;
+        if (!h.ok) return t('skill.versionError');
+      }
+      mutate(() => { did = aiApply(map, data.operations, ids, NODE_ICONS); });  // one undo step
+      if (!did) { history.past.pop(); return t('ai.noDrawing'); }  // nothing was done: no empty step is left in undo
+      if (did.first) { selected = did.first; render(); reveal(did.first); }
+      return null;
+    },
+    done: (data) => {
+      const notes = [t('ai.mapDone', did), ...(data.rejected > 0 ? [t('ai.rejected', { n: data.rejected })] : []), ...costNotes(data)];
+      $('#map-ai-usage').hidden = false;
+      $('#map-ai-usage').textContent = notes.join(' · ');
+    },
+  });
+}
+$('#map-ai-btn').onclick = askAboutMap;
+$('#map-ai-usage').onclick = (e) => { e.currentTarget.hidden = true; };
 
 // ---------- Presentation ----------
 let presenting = null;  // {list, i}

@@ -393,9 +393,13 @@ export default {
   'ai.boardPlaceholder': 'Was möchtest du auf diesem Board zeichnen oder ändern?',  // empty request box, on a board
   'ai.boardHint': 'Eine Zusammenfassung der Formen (Position, Größe und Text) wird mit der Anfrage gesendet; Bilder nicht. Das LLM kann Formen erstellen, ändern und löschen. Strg+Z macht es rückgängig.',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': 'Die Antwort ändert {changed} und löscht {deleted} vorhandene Formen. Anwenden?',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': 'Es wurde nichts angewendet.',  // the person refused that question
+  'ai.declined': 'Es wurde nichts angewendet.',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': 'Formen: {added} erstellt, {changed} geändert, {deleted} gelöscht',  // beside the logo: what the answer did to the board
   'ai.boardNamed': 'Name des Boards: {title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': 'Was möchtest du in dieser Mindmap erstellen oder ändern?',  // empty request box, on a map
+  'ai.mapHint': 'Die Texte der Themen werden mit der Anfrage gesendet; Bilder, Anhänge, Kommentare und Links nicht. Das LLM kann Themen erstellen, ändern, verschieben und löschen. Strg+Z macht es rückgängig.',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': 'Die Antwort ändert {changed} und löscht {deleted} vorhandene Themen. Anwenden?',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': 'Themen: {added} erstellt, {changed} geändert, {deleted} gelöscht',  // beside the logo: what the answer did to the map
   'ai.rejected': '{n} ungültige Operationen verworfen',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'Die Antwort enthielt keine gültige Zeichnung. Es wurde nichts geändert.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Es läuft bereits eine Anfrage an das LLM. Warte, bis sie fertig ist.',  // error: the server handles one request to the LLM at a time
@@ -409,7 +413,7 @@ export default {
   'topbar.settingsLlm': 'LLM einrichten',
   'topbar.settingsBackup': 'Backup einrichten (Object Storage)',
   'settings.llm.title': 'LLM einrichten',
-  'settings.llm.hint': 'API-Schlüssel für die Assistenten der Skills und der Boards, die das als Standard markierte LLM aufrufen. Sie werden nur auf dem Server gespeichert: Nach dem Speichern sind nur noch die letzten Zeichen zu sehen, und ins Backup gelangen sie nie.',
+  'settings.llm.hint': 'API-Schlüssel für die Assistenten der Mindmaps, der Boards und der Skills, die das als Standard markierte LLM aufrufen. Sie werden nur auf dem Server gespeichert: Nach dem Speichern sind nur noch die letzten Zeichen zu sehen, und ins Backup gelangen sie nie.',
   'settings.llm.custom': 'Benutzerdefiniert (OpenAI-kompatibel)',
   'settings.llm.key': 'API-Schlüssel',
   'settings.llm.keyPlaceholder': 'Schlüssel einfügen',

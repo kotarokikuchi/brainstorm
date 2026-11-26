@@ -393,9 +393,13 @@ export default {
   'ai.boardPlaceholder': '¿Qué quieres dibujar o cambiar en esta pizarra?',  // empty request box, on a board
   'ai.boardHint': 'Un resumen de las formas (posición, tamaño y texto) se envía con la petición; las imágenes no. El LLM puede crear, cambiar y borrar formas. Ctrl+Z lo deshace.',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': 'La respuesta cambia {changed} y borra {deleted} formas que ya existen. ¿Aplicarla?',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': 'No se aplicó nada.',  // the person refused that question
+  'ai.declined': 'No se aplicó nada.',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': 'Formas: {added} creadas, {changed} cambiadas, {deleted} borradas',  // beside the logo: what the answer did to the board
   'ai.boardNamed': 'Nombre de la pizarra: {title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': '¿Qué quieres crear o cambiar en este mapa?',  // empty request box, on a map
+  'ai.mapHint': 'Los textos de los temas se envían con la petición; las imágenes, adjuntos, comentarios y enlaces no. El LLM puede crear, cambiar, mover y borrar temas. Ctrl+Z lo deshace.',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': 'La respuesta cambia {changed} y borra {deleted} temas que ya existen. ¿Aplicarla?',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': 'Temas: {added} creados, {changed} cambiados, {deleted} borrados',  // beside the logo: what the answer did to the map
   'ai.rejected': '{n} operaciones no válidas descartadas',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'La respuesta no trajo ningún dibujo válido. No se cambió nada.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Ya hay una petición al LLM en curso. Espera a que termine.',  // error: the server handles one request to the LLM at a time
@@ -409,7 +413,7 @@ export default {
   'topbar.settingsLlm': 'Configurar LLM',
   'topbar.settingsBackup': 'Configurar copia de seguridad (Object Storage)',
   'settings.llm.title': 'Configurar LLM',
-  'settings.llm.hint': 'Claves de API que usan los asistentes de los skills y de las pizarras, que llaman al LLM marcado como predeterminado. Se guardan solo en el servidor: una vez guardadas, solo se muestran los últimos caracteres y nunca entran en la copia de seguridad.',
+  'settings.llm.hint': 'Claves de API que usan los asistentes de los mapas, de las pizarras y de los skills, que llaman al LLM marcado como predeterminado. Se guardan solo en el servidor: una vez guardadas, solo se muestran los últimos caracteres y nunca entran en la copia de seguridad.',
   'settings.llm.custom': 'Personalizado (compatible con OpenAI)',
   'settings.llm.key': 'Clave de API',
   'settings.llm.keyPlaceholder': 'Pega la clave',
