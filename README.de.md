@@ -59,6 +59,10 @@ Der Assistent baut und ordnet die Mindmap auf Anfrage:
 
 ![Anfrage an das LLM zu einer Mindmap: das gewählte LLM und Modell sowie der Prompt](screenshots/de/map-assistant.png)
 
+Aus der Leiste eines ausgewählten Themas gilt die Anfrage nur für dieses Thema:
+
+![Ein ausgewähltes Thema mit seiner Leiste, in der das Logo des Assistenten das LLM nur zu diesem Thema fragt](screenshots/de/map-topic-bar.png)
+
 ### Boards
 
 ![Board mit handgezeichneten Formen, Pfeilen, Haftnotizen und dem Stilbereich](screenshots/de/board.png)

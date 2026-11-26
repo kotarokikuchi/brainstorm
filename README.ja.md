@@ -42,6 +42,10 @@
 
 ![マインドマップに対する LLM への依頼：選択中の LLM とモデル、プロンプト](screenshots/ja/map-assistant.png)
 
+選択したトピックのバーから開くと、依頼はそのトピックだけが対象になります。
+
+![選択したトピックとそのバー。アシスタントのロゴから、そのトピックだけについて LLM に依頼できます](screenshots/ja/map-topic-bar.png)
+
 ### ボード
 
 ![手書き風の図形、矢印、付箋、スタイルパネルのあるボード](screenshots/ja/board.png)

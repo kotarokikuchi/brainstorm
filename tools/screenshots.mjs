@@ -126,6 +126,9 @@ await ev(`document.querySelector('#ai-cancel').click()`); await sleep(300);
 await ev(`document.querySelector('#outline-btn').click()`); await sleep(600);
 await shot('outline');
 await ev(`document.querySelector('#outline-btn').click()`); await sleep(300);
+// a selected topic and its bar, where the logo of the assistant asks the LLM about that topic alone
+await ev(`[...document.querySelectorAll('.node')].find(g => g.textContent.startsWith(${JSON.stringify(tr('Marketing'))})).dispatchEvent(new MouseEvent('click', { bubbles: true }))`); await sleep(600);
+await shot('map-topic-bar');
 await go('#/map/okrs', 1500);
 await shot('map-org');
 

@@ -56,6 +56,10 @@ O assistente monta e reorganiza o mapa a partir de um pedido:
 
 ![Pedido à LLM sobre um mapa mental: a LLM e o modelo selecionados, e o prompt](screenshots/pt-BR/map-assistant.png)
 
+Pela barra de um tópico selecionado, o pedido vale só para aquele tópico:
+
+![Um tópico selecionado e a barra dele, onde o logo do assistente pede à LLM só sobre aquele tópico](screenshots/pt-BR/map-topic-bar.png)
+
 ### Quadros
 
 ![Quadro com formas desenhadas à mão, setas, notas adesivas e o painel de estilo](screenshots/pt-BR/board.png)
