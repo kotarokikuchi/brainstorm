@@ -17,6 +17,7 @@ from urllib.parse import unquote, urlsplit
 
 import llm
 import llm_board
+import llm_map
 from backup import NAME_RE, Backup, BackupError, Busy, NotConfigured, clean_config, hint, text_ok
 from s3 import S3Error
 from store import ID_RE, Store, load_json, migrate_legacy, valid_doc, valid_folders
@@ -221,8 +222,8 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/folders" and method in ("GET", "PUT"):
             self._folders(method)
             return True
-        if path in ("/api/llm", "/api/llm/board") and method in ("GET", "POST"):
-            self._ask_llm(method, board=path.endswith("/board"))
+        if path in ("/api/llm", "/api/llm/board", "/api/llm/map") and method in ("GET", "POST"):
+            self._ask_llm(method, path[len("/api/llm/"):] or "skill")
             return True
         if path == "/api/maps" and method == "GET":
             self._send(200, self.server.store.list_docs())
@@ -515,9 +516,10 @@ class Handler(SimpleHTTPRequestHandler):
             store.set_setting("llm", llm)
         self._send(*((204, None) if body is None else (200, llm_view(pid, llm["providers"][pid], llm.get("default")))))
 
-    def _ask_llm(self, method, board=False):
-        # the assistants: a request goes to the default LLM with the skill, or with a description of the board.
-        # The key never leaves the server, and what comes back is cleaned (skill) or rebuilt field by field (board)
+    def _ask_llm(self, method, kind):
+        # the assistants: a request goes to the default LLM with the skill, or with a description of the board or
+        # of the map. The key never leaves the server, and what comes back is cleaned (skill) or rebuilt field by
+        # field from a closed list (board, map)
         settings = self.server.store.setting("llm") or {}
         pid = settings.get("default")
         cfg = settings.get("providers", {}).get(pid, {})
@@ -531,9 +533,15 @@ class Handler(SimpleHTTPRequestHandler):
             return
         body = body if isinstance(body, dict) else {}
         prompt, content = body.get("prompt"), body.get("content")
-        ctx = llm_board.context(body.get("board")) if board else None
-        if not (isinstance(prompt, str) and prompt.strip() and len(prompt) <= MAX_LLM_PROMPT) or \
-                (ctx is None if board else not (isinstance(content, str) and len(content) <= MAX_LLM_CONTENT)):
+        if kind == "board":
+            ctx = llm_board.context(body.get("board"))
+            ask = ctx and (llm_board.SYSTEM, llm_board.message(ctx, prompt))
+        elif kind == "map":
+            ctx = llm_map.context(body.get("map"))
+            ask = ctx and (llm_map.SYSTEM, llm_map.message(ctx[0], prompt))
+        else:
+            ask = isinstance(content, str) and len(content) <= MAX_LLM_CONTENT and (llm.SKILL_SYSTEM, llm.skill_message(content, prompt))
+        if not (isinstance(prompt, str) and prompt.strip() and len(prompt) <= MAX_LLM_PROMPT) or not ask:
             self._send(400, {"error": "invalid request"})
             return
         if not pid:
@@ -543,12 +551,14 @@ class Handler(SimpleHTTPRequestHandler):
             self._send(429, {"error": "busy", "detail": ""})
             return
         try:
-            if board:
-                text, usage = llm.complete(pid, cfg, llm_board.SYSTEM, llm_board.message(ctx, prompt))
+            text, usage = llm.complete(pid, cfg, *ask)
+            if kind == "board":
                 ops, rejected, removed, title = llm_board.operations(text, len(ctx["elements"]))
                 result = {"operations": ops, "rejected": rejected, "title": title}
+            elif kind == "map":
+                ops, rejected, removed = llm_map.operations(text, ctx[1])
+                result = {"operations": ops, "rejected": rejected}
             else:
-                text, usage = llm.complete(pid, cfg, llm.SKILL_SYSTEM, llm.skill_message(content, prompt))
                 text, removed = llm.clean(llm.unfence(text))
                 result = {"text": text}
         except llm.LLMError as e:
