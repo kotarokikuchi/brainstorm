@@ -381,6 +381,42 @@ export default {
   'skill.copy': 'Copier',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown copié',  // shown on the Copy button for a moment
   'skill.download': 'Télécharger .md',  // link: downloads the skill as a .md file
+  'topbar.notes': 'Notes',  // top menu and title of the wall of notes
+  'topbar.listNotes': 'Lister les notes',
+  'list.newNote': 'Nouvelle note',
+  'list.newNoteList': 'Nouvelle liste',  // button: a new note that starts as a list of items to tick
+  'list.createNoteError': 'Impossible de créer la note.',
+  'doc.trashConfirmNote': 'Déplacer la note « {title} » vers la corbeille ?',
+  'notes.search': 'Rechercher dans les notes',
+  'notes.pinned': 'Épinglées',
+  'notes.others': 'Autres',
+  'notes.empty': 'Aucune note pour l’instant. Créez la première.',
+  'notes.noResults': 'Aucune note trouvée.',
+  'notes.allTags': 'Toutes',
+  'notes.moreItems': '+ {n} éléments',  // on a card: items of the list that do not fit
+  'note.title': 'Titre',
+  'note.text': 'Écrivez une note…',
+  'note.item': 'Élément de la liste',
+  'note.removeItem': 'Retirer l’élément',
+  'note.pin': 'Épingler la note',
+  'note.unpin': 'Désépingler la note',
+  'note.color': 'Couleur',
+  'note.noColor': 'Sans couleur',
+  'note.remind': 'Rappel',
+  'note.remind.today': 'Plus tard aujourd’hui',
+  'note.remind.tomorrow': 'Demain',
+  'note.remind.nextWeek': 'La semaine prochaine',
+  'note.remind.pick': 'Choisir la date et l’heure',
+  'note.remind.set': 'Définir',
+  'note.remind.remove': 'Supprimer le rappel',
+  'note.remind.hint': 'L’avis s’affiche tant que Brainstorm est ouvert dans le navigateur.',  // under the reminder choices
+  'note.remind.toast': 'Rappel : {title}',  // notice shown when a reminder comes due
+  'note.remind.open': 'Ouvrir',
+  'note.image': 'Image',
+  'note.removeImage': 'Retirer l’image',
+  'note.imageError': 'Impossible d’envoyer l’image : {error}',  // the image could not be uploaded
+  'note.toList': 'Afficher les cases à cocher',  // button: turns the text into a list of items to tick
+  'note.toText': 'Masquer les cases à cocher',  // button: turns the list back into text
   'ai.title': 'Demander au LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
   'ai.using': 'Avec {llm}',  // the default LLM and its model, shown in the request
   'ai.skillPlaceholder': 'Que voulez-vous créer ou modifier dans ce skill ?',  // empty request box, on a skill

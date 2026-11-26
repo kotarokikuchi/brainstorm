@@ -381,6 +381,42 @@ export default {
   'skill.copy': 'Kopieren',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown kopiert',  // shown on the Copy button for a moment
   'skill.download': '.md herunterladen',  // link: downloads the skill as a .md file
+  'topbar.notes': 'Notizen',  // top menu and title of the wall of notes
+  'topbar.listNotes': 'Notizen auflisten',
+  'list.newNote': 'Neue Notiz',
+  'list.newNoteList': 'Neue Liste',  // button: a new note that starts as a list of items to tick
+  'list.createNoteError': 'Die Notiz konnte nicht erstellt werden.',
+  'doc.trashConfirmNote': 'Die Notiz „{title}“ in den Papierkorb verschieben?',
+  'notes.search': 'Notizen durchsuchen',
+  'notes.pinned': 'Angepinnt',
+  'notes.others': 'Weitere',
+  'notes.empty': 'Noch keine Notizen. Erstelle die erste.',
+  'notes.noResults': 'Keine Notizen gefunden.',
+  'notes.allTags': 'Alle',
+  'notes.moreItems': '+ {n} Einträge',  // on a card: items of the list that do not fit
+  'note.title': 'Titel',
+  'note.text': 'Notiz schreiben…',
+  'note.item': 'Listeneintrag',
+  'note.removeItem': 'Eintrag entfernen',
+  'note.pin': 'Notiz anpinnen',
+  'note.unpin': 'Notiz lösen',
+  'note.color': 'Farbe',
+  'note.noColor': 'Keine Farbe',
+  'note.remind': 'Erinnerung',
+  'note.remind.today': 'Später heute',
+  'note.remind.tomorrow': 'Morgen',
+  'note.remind.nextWeek': 'Nächste Woche',
+  'note.remind.pick': 'Datum und Uhrzeit wählen',
+  'note.remind.set': 'Festlegen',
+  'note.remind.remove': 'Erinnerung entfernen',
+  'note.remind.hint': 'Der Hinweis erscheint, solange Brainstorm im Browser geöffnet ist.',  // under the reminder choices
+  'note.remind.toast': 'Erinnerung: {title}',  // notice shown when a reminder comes due
+  'note.remind.open': 'Öffnen',
+  'note.image': 'Bild',
+  'note.removeImage': 'Bild entfernen',
+  'note.imageError': 'Das Bild konnte nicht hochgeladen werden: {error}',  // the image could not be uploaded
+  'note.toList': 'Kontrollkästchen anzeigen',  // button: turns the text into a list of items to tick
+  'note.toText': 'Kontrollkästchen ausblenden',  // button: turns the list back into text
   'ai.title': 'Das LLM fragen',  // title of the request to the LLM and tooltip of the floating logo that opens it
   'ai.using': 'Mit {llm}',  // the default LLM and its model, shown in the request
   'ai.skillPlaceholder': 'Was möchtest du in diesem Skill erstellen oder ändern?',  // empty request box, on a skill

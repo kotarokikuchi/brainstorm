@@ -17,6 +17,10 @@
     <symbol id="i-bucket-droplet" viewBox="0 0 24 24"><path d="M5 16l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737z" /> <path d="M13.737 9.737c2.299 -2.3 3.23 -5.095 2.081 -6.245c-1.15 -1.15 -3.945 -.217 -6.244 2.082c-2.3 2.299 -3.231 5.095 -2.082 6.244c1.15 1.15 3.946 .218 6.245 -2.081z" /> <path d="M7.492 11.818c.362 .362 .768 .676 1.208 .934l6.895 4.047c1.078 .557 2.255 -.075 3.692 -1.512c1.437 -1.437 2.07 -2.614 1.512 -3.692c-.372 -.718 -1.72 -3.017 -4.047 -6.895a6.015 6.015 0 0 0 -.934 -1.208" /></symbol>
     <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M6.657 18c-2.572 0 -4.657 -2.007 -4.657 -4.483c0 -2.475 2.085 -4.482 4.657 -4.482c.393 -1.762 1.794 -3.2 3.675 -3.773c1.88 -.572 3.956 -.193 5.444 1c1.488 1.19 2.162 3.007 1.77 4.769h.99c1.913 0 3.464 1.56 3.464 3.486c0 1.927 -1.551 3.487 -3.465 3.487h-11.878" /></symbol>
     <symbol id="i-copy" viewBox="0 0 24 24"><path d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" /> <path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" /></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M15 4.5l-4 4l-4 1.5l-1.5 1.5l7 7l1.5 -1.5l1.5 -4l4 -4" /> <path d="M9 15l-4.5 4.5" /> <path d="M14.5 4l5.5 5.5" /></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /> <path d="M9 17v1a3 3 0 0 0 6 0v-1" /></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 21a9 9 0 0 1 0 -18c4.97 0 9 3.582 9 8c0 1.06 -.474 2.078 -1.318 2.828c-.844 .75 -1.989 1.172 -3.182 1.172h-2.5a2 2 0 0 0 -1 3.75a1.3 1.3 0 0 1 -1 2.25" /> <path d="M8.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12.5 7.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M16.5 10.5m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
+    <symbol id="i-list-check" viewBox="0 0 24 24"><path d="M3.5 5.5l1.5 1.5l2.5 -2.5" /> <path d="M3.5 11.5l1.5 1.5l2.5 -2.5" /> <path d="M3.5 17.5l1.5 1.5l2.5 -2.5" /> <path d="M11 6l9 0" /> <path d="M11 12l9 0" /> <path d="M11 18l9 0" /></symbol>
     <symbol id="i-dots" viewBox="0 0 24 24"><path d="M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /> <path d="M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
     <symbol id="i-eye" viewBox="0 0 24 24"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" /> <path d="M21 12c-2.4 4 -5.4 6 -9 6c-3.6 0 -6.6 -2 -9 -6c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6" /></symbol>
     <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2" /> <path d="M7 11l5 5l5 -5" /> <path d="M12 4l0 12" /></symbol>
@@ -87,6 +91,13 @@
         </div>
       </span>
       <span class="top-menu">
+        <button id="notes-menu-btn" class="topbar-toggle top-menu-btn" data-i18n-title="topbar.notes"><svg viewBox="0 0 24 24"><use href="#i-note"/></svg><span data-i18n="topbar.notes">Notas</span><svg class="chev" viewBox="0 0 24 24"><use href="#i-chevron-down"/></svg></button>
+        <div id="notes-menu" class="card menu top-menu-pop" hidden>
+          <button id="list-notes" data-i18n="topbar.listNotes">Listar notas</button>
+          <button id="new-note"><span data-i18n="list.newNote">Nova nota</span></button>
+        </div>
+      </span>
+      <span class="top-menu">
         <button id="settings-menu-btn" class="topbar-toggle top-menu-btn" data-i18n-title="topbar.settings"><svg viewBox="0 0 24 24"><use href="#i-settings"/></svg><span data-i18n="topbar.settings">Configurações</span><svg class="chev" viewBox="0 0 24 24"><use href="#i-chevron-down"/></svg></button>
         <div id="settings-menu" class="card menu top-menu-pop" hidden>
           <button id="settings-llm-btn" data-i18n="topbar.settingsLlm">Configurar LLM</button>
@@ -151,6 +162,64 @@
     </details>
     <footer class="page-footer" data-i18n="footer.rights">Kikuchi Software - todos os direitos reservados - 2026</footer>
   </main>
+
+  <!-- notes: the wall of stickies, and the page of one note -->
+  <main id="notes-view">
+    <div class="list-head">
+      <h1><a href="#/" data-i18n="list.root">Meus mapas</a><span class="crumb-sep">›</span><span class="crumb-kind" data-i18n="topbar.notes">Notas</span></h1>
+      <span class="notes-new">
+        <button id="notes-new-list"><svg viewBox="0 0 24 24"><use href="#i-list-check"/></svg><span data-i18n="list.newNoteList">Nova lista</span></button>
+        <button id="notes-new"><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg><span data-i18n="list.newNote">Nova nota</span></button>
+      </span>
+    </div>
+    <div class="list-tools">
+      <label class="search"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="notes-search" type="search" data-i18n-placeholder="notes.search" placeholder="Buscar nas notas" autocomplete="off"></label>
+    </div>
+    <div id="notes-tags"></div>
+    <h2 id="notes-pinned-title" data-i18n="notes.pinned" hidden>Fixadas</h2>
+    <div id="notes-pinned" class="notes-wall"></div>
+    <h2 id="notes-others-title" data-i18n="notes.others" hidden>Outras</h2>
+    <div id="notes-others" class="notes-wall"></div>
+    <p id="notes-empty" hidden></p>
+    <footer class="page-footer" data-i18n="footer.rights">Kikuchi Software - todos os direitos reservados - 2026</footer>
+  </main>
+  <main id="note-view">
+    <article id="note-sheet">
+      <figure id="note-image" hidden><img alt=""><button id="note-image-remove" class="icon" data-i18n-title="note.removeImage" title="Remover imagem">×</button></figure>
+      <div class="note-head">
+        <input id="note-title" maxlength="200" autocomplete="off" data-i18n-placeholder="note.title" data-i18n-aria-label="note.title" placeholder="Título" aria-label="Título">
+        <button id="note-pin" class="icon" title="Fixar nota"><svg viewBox="0 0 24 24"><use href="#i-pin"/></svg></button>
+      </div>
+      <textarea id="note-text" maxlength="20000" data-i18n-placeholder="note.text" data-i18n-aria-label="note.text" placeholder="Escreva uma nota…" aria-label="Escreva uma nota…"></textarea>
+      <ul id="note-items" hidden></ul>
+      <button id="note-add-item" hidden><svg viewBox="0 0 24 24"><use href="#i-plus"/></svg><span data-i18n="note.item">Item da lista</span></button>
+      <div id="note-meta">
+        <span id="note-remind-badge" class="note-remind" hidden></span>
+        <span id="note-tag-list"></span>
+        <input id="note-tag-input" maxlength="40" autocomplete="off" data-i18n-placeholder="skill.addTag" data-i18n-aria-label="skill.addTag" placeholder="Adicionar tag" aria-label="Adicionar tag">
+      </div>
+      <div class="note-bar">
+        <button id="note-color-btn" class="icon" data-i18n-title="note.color" title="Cor"><svg viewBox="0 0 24 24"><use href="#i-palette"/></svg></button>
+        <button id="note-remind-btn" class="icon" data-i18n-title="note.remind" title="Lembrete"><svg viewBox="0 0 24 24"><use href="#i-bell"/></svg></button>
+        <button id="note-image-btn" class="icon" data-i18n-title="note.image" title="Imagem"><svg viewBox="0 0 24 24"><use href="#i-photo"/></svg></button>
+        <button id="note-mode-btn" class="icon" title="Mostrar caixas de seleção"><svg viewBox="0 0 24 24"><use href="#i-list-check"/></svg></button>
+        <span id="note-progress" hidden></span>
+        <input id="note-image-input" type="file" accept="image/png,image/jpeg,image/gif,image/webp" hidden>
+        <div id="note-colors" class="card note-pop" hidden></div>
+        <div id="note-remind" class="card menu note-pop" hidden>
+          <strong data-i18n="note.remind">Lembrete</strong>
+          <div id="note-remind-quick"></div>
+          <label><span data-i18n="note.remind.pick">Escolher data e hora</span><input id="note-remind-when" type="datetime-local"></label>
+          <div class="note-remind-actions">
+            <button id="note-remind-remove" data-i18n="note.remind.remove" hidden>Remover lembrete</button>
+            <button id="note-remind-set" class="primary" data-i18n="note.remind.set">Definir</button>
+          </div>
+          <p class="muted" data-i18n="note.remind.hint">O aviso aparece quando o Brainstorm está aberto no navegador.</p>
+        </div>
+      </div>
+    </article>
+  </main>
+  <div id="note-toasts"></div>
 
   <main id="settings-view">
     <section id="settings-llm" hidden>

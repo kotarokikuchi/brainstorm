@@ -4,7 +4,7 @@
 // Ports: E2E_PORT and E2E_CDP_PORT are the first of each range (one per part).
 import { spawn } from 'node:child_process';
 
-const PARTS = ['map-basics', 'map-rich', 'boards', 'folders-list', 'skills-settings'];
+const PARTS = ['map-basics', 'map-rich', 'boards', 'folders-list', 'skills-settings', 'notes'];
 const PORT = Number(process.env.E2E_PORT ?? 8765), CDP = Number(process.env.E2E_CDP_PORT ?? 9333);
 const wanted = process.argv.slice(2);
 const unknown = wanted.filter(p => !PARTS.includes(p));

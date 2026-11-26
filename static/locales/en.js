@@ -381,6 +381,42 @@ export default {
   'skill.copy': 'Copy',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown copied',  // shown on the Copy button for a moment
   'skill.download': 'Download .md',  // link: downloads the skill as a .md file
+  'topbar.notes': 'Notes',  // top menu and title of the wall of notes
+  'topbar.listNotes': 'List notes',
+  'list.newNote': 'New note',
+  'list.newNoteList': 'New list',  // button: a new note that starts as a list of items to tick
+  'list.createNoteError': 'Could not create the note.',
+  'doc.trashConfirmNote': 'Move the note "{title}" to the trash?',
+  'notes.search': 'Search the notes',
+  'notes.pinned': 'Pinned',
+  'notes.others': 'Others',
+  'notes.empty': 'No notes yet. Create the first one.',
+  'notes.noResults': 'No notes found.',
+  'notes.allTags': 'All',
+  'notes.moreItems': '+ {n} items',  // on a card: items of the list that do not fit
+  'note.title': 'Title',
+  'note.text': 'Write a note…',
+  'note.item': 'List item',
+  'note.removeItem': 'Remove item',
+  'note.pin': 'Pin note',
+  'note.unpin': 'Unpin note',
+  'note.color': 'Colour',
+  'note.noColor': 'No colour',
+  'note.remind': 'Reminder',
+  'note.remind.today': 'Later today',
+  'note.remind.tomorrow': 'Tomorrow',
+  'note.remind.nextWeek': 'Next week',
+  'note.remind.pick': 'Pick a date and time',
+  'note.remind.set': 'Set',
+  'note.remind.remove': 'Remove reminder',
+  'note.remind.hint': 'The notice shows while Brainstorm is open in the browser.',  // under the reminder choices
+  'note.remind.toast': 'Reminder: {title}',  // notice shown when a reminder comes due
+  'note.remind.open': 'Open',
+  'note.image': 'Image',
+  'note.removeImage': 'Remove image',
+  'note.imageError': 'Could not upload the image: {error}',  // the image could not be uploaded
+  'note.toList': 'Show checkboxes',  // button: turns the text into a list of items to tick
+  'note.toText': 'Hide checkboxes',  // button: turns the list back into text
   'ai.title': 'Ask the LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
   'ai.using': 'Using {llm}',  // the default LLM and its model, shown in the request
   'ai.skillPlaceholder': 'What do you want to create or change in this skill?',  // empty request box, on a skill

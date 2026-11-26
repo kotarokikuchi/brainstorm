@@ -381,6 +381,42 @@ export default {
   'skill.copy': 'Copiar',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown copiado',  // shown on the Copy button for a moment
   'skill.download': 'Descargar .md',  // link: downloads the skill as a .md file
+  'topbar.notes': 'Notas',  // top menu and title of the wall of notes
+  'topbar.listNotes': 'Listar notas',
+  'list.newNote': 'Nueva nota',
+  'list.newNoteList': 'Nueva lista',  // button: a new note that starts as a list of items to tick
+  'list.createNoteError': 'No se pudo crear la nota.',
+  'doc.trashConfirmNote': '¿Mover la nota "{title}" a la papelera?',
+  'notes.search': 'Buscar en las notas',
+  'notes.pinned': 'Fijadas',
+  'notes.others': 'Otras',
+  'notes.empty': 'Aún no hay notas. Crea la primera.',
+  'notes.noResults': 'No se encontraron notas.',
+  'notes.allTags': 'Todas',
+  'notes.moreItems': '+ {n} elementos',  // on a card: items of the list that do not fit
+  'note.title': 'Título',
+  'note.text': 'Escribe una nota…',
+  'note.item': 'Elemento de la lista',
+  'note.removeItem': 'Quitar elemento',
+  'note.pin': 'Fijar nota',
+  'note.unpin': 'Dejar de fijar la nota',
+  'note.color': 'Color',
+  'note.noColor': 'Sin color',
+  'note.remind': 'Recordatorio',
+  'note.remind.today': 'Hoy, más tarde',
+  'note.remind.tomorrow': 'Mañana',
+  'note.remind.nextWeek': 'La próxima semana',
+  'note.remind.pick': 'Elegir fecha y hora',
+  'note.remind.set': 'Definir',
+  'note.remind.remove': 'Quitar recordatorio',
+  'note.remind.hint': 'El aviso aparece mientras Brainstorm está abierto en el navegador.',  // under the reminder choices
+  'note.remind.toast': 'Recordatorio: {title}',  // notice shown when a reminder comes due
+  'note.remind.open': 'Abrir',
+  'note.image': 'Imagen',
+  'note.removeImage': 'Quitar imagen',
+  'note.imageError': 'No se pudo subir la imagen: {error}',  // the image could not be uploaded
+  'note.toList': 'Mostrar casillas',  // button: turns the text into a list of items to tick
+  'note.toText': 'Ocultar casillas',  // button: turns the list back into text
   'ai.title': 'Pedir al LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
   'ai.using': 'Usando {llm}',  // the default LLM and its model, shown in the request
   'ai.skillPlaceholder': '¿Qué quieres crear o cambiar en este skill?',  // empty request box, on a skill
