@@ -43,7 +43,8 @@ y las flechas te mueven por el mapa.
 - **Pedir al LLM:** el logo flotante abre una petición en el mapa. Con ella se envían los textos de
   los temas (nunca imágenes, adjuntos, comentarios ni enlaces), y la respuesta es una lista de
   operaciones: el LLM puede crear, renombrar, dar estilo, mover y borrar temas, y enlazar dos de
-  ellos. Una respuesta que toca temas existentes pregunta antes, y un Ctrl+Z lo deshace todo.
+  ellos. Una respuesta que toca temas existentes pregunta antes, y un Ctrl+Z lo deshace todo. La
+  misma petición, abierta desde la barra de un tema seleccionado, solo vale para ese tema y su rama.
 
 Tres diseños entre los que puedes cambiar en cualquier momento (mapa, organigrama y lista):
 

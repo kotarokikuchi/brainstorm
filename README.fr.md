@@ -44,7 +44,8 @@ frère, et les touches fléchées permettent de se déplacer.
   envoyés avec elle (jamais les images, pièces jointes, commentaires ni liens), et la réponse est
   une liste d'opérations : le LLM peut créer, renommer, mettre en forme, déplacer et supprimer des
   sujets, et en relier deux. Une réponse qui touche à des sujets existants demande d'abord
-  confirmation, et un seul Ctrl+Z annule le tout.
+  confirmation, et un seul Ctrl+Z annule le tout. La même demande, ouverte depuis la barre d'un
+  sujet sélectionné, ne porte que sur ce sujet et sa branche.
 
 Trois dispositions, interchangeables à tout moment — carte mentale, organigramme et liste :
 

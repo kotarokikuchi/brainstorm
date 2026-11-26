@@ -44,7 +44,8 @@ Ein Mindmap-Editor, der sich ganz über die Tastatur bedienen lässt: `Tab` füg
   werden mitgesendet (niemals Bilder, Anhänge, Kommentare oder Links), und die Antwort ist eine
   Liste von Operationen: Das LLM kann Themen erstellen, umbenennen, gestalten, verschieben und
   löschen sowie zwei davon verbinden. Eine Antwort, die vorhandene Themen berührt, fragt vorher
-  nach, und ein Strg+Z macht alles rückgängig.
+  nach, und ein Strg+Z macht alles rückgängig. Dieselbe Anfrage, aus der Leiste eines ausgewählten
+  Themas geöffnet, gilt nur für dieses Thema und seinen Zweig.
 
 Drei Layouts, zwischen denen du jederzeit wechseln kannst – Mindmap, Organigramm und Liste:
 

@@ -41,7 +41,8 @@ move around.
 - **Ask the LLM:** the floating logo opens a request on a map. The texts of the topics go with it
   (never images, attachments, comments or links), and the answer is a list of operations: the LLM
   can create, rename, restyle, move and delete topics, and link two of them. An answer that touches
-  existing topics asks first, and one Ctrl+Z undoes it all.
+  existing topics asks first, and one Ctrl+Z undoes it all. The same request, opened from the bar of
+  a selected topic, applies to that topic and its branch alone.
 
 Three layouts, switchable at any time — mind map, org chart and list:
 
