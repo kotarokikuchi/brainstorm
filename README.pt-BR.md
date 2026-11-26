@@ -150,8 +150,9 @@ e subpastas.
   os documentos de uma pasta apagada sobem um nível.
 - **Busca e ordenação:** busque por nome (e por tag, no caso dos skills) em todas as pastas,
   incluindo a lixeira; ordene por data de modificação ou por nome.
-- **Mapas ▾ / Quadros ▾ / Skills ▾:** cada menu do topo lista todos os documentos daquele tipo, com
-  a pasta em que estão, e cria um novo na pasta que estiver aberta.
+- **Mapas / Quadros / Skills / Notas:** cada link do topo lista todos os documentos daquele tipo,
+  com a pasta em que estão. Em uma pasta, o botão verde **Novo** cria ali um mapa, um quadro, um
+  skill ou uma nota.
 - **Listas por tipo:** a lista de todos os mapas, quadros ou skills tem um botão verde que cria um
   documento daquele tipo, e um documento aberto tem uma seta de Voltar que retorna à lista do seu
   tipo.

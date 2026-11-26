@@ -159,8 +159,9 @@ Unterordnern.
   und löschen; Dokumente in einem gelöschten Ordner rücken eine Ebene nach oben.
 - **Suchen und sortieren:** Suche nach Namen (bei Skills auch nach Tags) über alle Ordner hinweg,
   den Papierkorb eingeschlossen; Sortierung nach letzter Änderung oder nach Name.
-- **Mindmaps ▾ / Boards ▾ / Skills ▾:** Jedes Menü in der oberen Leiste listet alle Dokumente dieser
-  Art samt ihrem Ordner auf und legt ein neues im gerade geöffneten Ordner an.
+- **Mindmaps / Boards / Skills / Notizen:** Jeder Link in der oberen Leiste listet alle Dokumente
+  dieser Art samt ihrem Ordner auf. In einem Ordner legt die grüne Schaltfläche **Neu** dort eine
+  Mindmap, ein Board, einen Skill oder eine Notiz an.
 - **Listen nach Art:** Die Liste aller Mindmaps, Boards oder Skills hat eine grüne Schaltfläche, die
   ein Dokument dieser Art anlegt, und ein geöffnetes Dokument hat einen Zurück-Pfeil, der zur Liste
   seiner Art führt.

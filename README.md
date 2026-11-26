@@ -149,8 +149,9 @@ subfolders.
   deleted folder move up one level.
 - **Search and sort:** search by name (and by tag, for skills) across all folders, the trash
   included; sort by last modified or by name.
-- **Maps ▾ / Boards ▾ / Skills ▾:** each top menu lists every document of that kind, with the folder
-  it lives in, and creates a new one in the folder you have open.
+- **Maps / Boards / Skills / Notes:** each link at the top lists every document of that kind, with
+  the folder it lives in. In a folder, the green **New** button creates a map, a board, a skill or a
+  note there.
 - **Lists by kind:** the list of all maps, all boards or all skills has a green button that creates
   a document of that kind, and an open document has a Back arrow that returns to its list.
 - **Duplicate, trash and restore:** deleting asks first and sends the document to the trash, from

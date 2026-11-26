@@ -156,8 +156,9 @@ carpetas y subcarpetas.
   eliminar; los documentos de una carpeta eliminada suben un nivel.
 - **Buscar y ordenar:** busca por nombre (y por etiqueta, en el caso de los skills) en todas las
   carpetas, incluida la papelera; ordena por última modificación o por nombre.
-- **Mapas ▾ / Pizarras ▾ / Skills ▾:** cada menú superior muestra todos los documentos de ese tipo,
-  con la carpeta en la que se encuentra cada uno, y crea uno nuevo en la carpeta que tengas abierta.
+- **Mapas / Pizarras / Skills / Notas:** cada enlace superior muestra todos los documentos de ese
+  tipo, con la carpeta en la que se encuentra cada uno. En una carpeta, el botón verde **Nuevo**
+  crea allí un mapa, una pizarra, un skill o una nota.
 - **Listas por tipo:** la lista de todos los mapas, pizarras o skills tiene un botón verde que crea
   un documento de ese tipo, y un documento abierto tiene una flecha Volver que regresa a la lista de
   su tipo.

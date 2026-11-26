@@ -162,9 +162,9 @@ en dossiers et sous-dossiers.
   supprimer ; les documents d'un dossier supprimé remontent d'un niveau.
 - **Recherche et tri :** recherchez par nom (et par étiquette, pour les skills) dans tous les
   dossiers, corbeille comprise ; triez par date de modification ou par nom.
-- **Cartes ▾ / Tableaux ▾ / Skills ▾ :** chaque menu de la barre supérieure répertorie tous les
-  documents de ce type, avec le dossier où chacun se trouve, et en crée un nouveau dans le dossier
-  ouvert.
+- **Cartes / Tableaux / Skills / Notes :** chaque lien de la barre supérieure répertorie tous les
+  documents de ce type, avec le dossier où chacun se trouve. Dans un dossier, le bouton vert
+  **Nouveau** y crée une carte, un tableau, un skill ou une note.
 - **Listes par type :** la liste de toutes les cartes, de tous les tableaux ou de tous les skills
   comporte un bouton vert qui crée un document de ce type, et un document ouvert affiche une flèche
   Retour qui ramène à la liste de son type.
