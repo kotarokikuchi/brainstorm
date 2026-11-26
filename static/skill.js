@@ -212,9 +212,12 @@ async function askAssistant() {
   text.scrollTop = 0;
   deps.setStatus(t('skill.ai.done'));
   // what the request cost, beside the logo until the next request (a click dismisses it)
-  const { input, output } = data.usage ?? {}, n = (v) => v.toLocaleString(document.documentElement.lang);
-  $('#skill-ai-usage').hidden = !(Number.isFinite(input) && Number.isFinite(output));
-  if (!$('#skill-ai-usage').hidden) $('#skill-ai-usage').textContent = t('skill.ai.usage', { input: n(input), output: n(output) });
+  // and whether the server took hidden characters out of the answer
+  const { input, output } = data.usage ?? {}, n = (v) => v.toLocaleString(document.documentElement.lang), notes = [];
+  if (Number.isFinite(input) && Number.isFinite(output)) notes.push(t('skill.ai.usage', { input: n(input), output: n(output) }));
+  if (data.removed > 0) notes.push(t('skill.ai.cleaned', { n: n(data.removed) }));
+  $('#skill-ai-usage').hidden = !notes.length;
+  $('#skill-ai-usage').textContent = notes.join(' · ');
 }
 
 function renderTags() {

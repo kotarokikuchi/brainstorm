@@ -386,6 +386,7 @@ export default {
   'skill.ai.working': '处理中…',  // beside the spinner, while the LLM answers
   'skill.ai.done': 'LLM 已更新文本',  // status after the answer became the text
   'skill.ai.usage': '输入：{input} 个 token · 输出：{output} 个 token',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.cleaned': '已从回答中移除 {n} 个隐藏字符',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
   'skill.ai.notConfigured': '尚未配置默认 LLM。',  // no LLM marked as default in the settings
   'skill.ai.noModel': '请在“{settings}”中填写此 LLM 的模型。',  // {settings}: label of the Configure LLM menu item
   'skill.ai.refused': 'LLM 拒绝了请求。',  // error

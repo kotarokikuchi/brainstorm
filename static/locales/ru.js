@@ -386,6 +386,7 @@ export default {
   'skill.ai.working': 'Обработка…',  // beside the spinner, while the LLM answers
   'skill.ai.done': 'Текст обновлён LLM',  // status after the answer became the text
   'skill.ai.usage': 'Ввод: {input} токенов · Вывод: {output} токенов',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.cleaned': 'Из ответа удалено скрытых символов: {n}',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
   'skill.ai.notConfigured': 'LLM по умолчанию не настроена.',  // no LLM marked as default in the settings
   'skill.ai.noModel': 'Укажите модель этой LLM в разделе «{settings}».',  // {settings}: label of the Configure LLM menu item
   'skill.ai.refused': 'LLM отклонила запрос.',  // error

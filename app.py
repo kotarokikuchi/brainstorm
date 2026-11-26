@@ -540,7 +540,8 @@ class Handler(SimpleHTTPRequestHandler):
         except llm.LLMError as e:
             self._send({"no-model": 409, "network": 504}.get(e.code, 502), {"error": e.code, "detail": e.detail})
             return
-        self._send(200, {"text": llm.unfence(text), "provider": pid, "model": llm.model_of(pid, cfg), "usage": usage})
+        text, removed = llm.clean(llm.unfence(text))
+        self._send(200, {"text": text, "provider": pid, "model": llm.model_of(pid, cfg), "usage": usage, "removed": removed})
 
     def _send(self, status, payload, headers=None):
         data = b"" if payload is None else json.dumps(payload, ensure_ascii=False).encode()
