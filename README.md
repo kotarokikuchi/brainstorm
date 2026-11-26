@@ -149,7 +149,8 @@ subfolders.
 - **Folders:** create, rename in place, move (menu or drag and drop) and delete; documents inside a
   deleted folder move up one level.
 - **Search and sort:** search by name (and by tag, for skills) across all folders, the trash
-  included; sort by last modified or by name.
+  included; sort by last modified or by name. A selector filters the open folder by type of
+  document.
 - **Maps / Boards / Skills / Notes:** each link at the top lists every document of that kind, with
   the folder it lives in. In a folder, the green **New** button creates a map, a board, a skill or a
   note there.

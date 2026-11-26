@@ -159,7 +159,8 @@ Unterordnern.
 - **Ordner:** anlegen, direkt an Ort und Stelle umbenennen, verschieben (per Menü oder Drag & Drop)
   und löschen; Dokumente in einem gelöschten Ordner rücken eine Ebene nach oben.
 - **Suchen und sortieren:** Suche nach Namen (bei Skills auch nach Tags) über alle Ordner hinweg,
-  den Papierkorb eingeschlossen; Sortierung nach letzter Änderung oder nach Name.
+  den Papierkorb eingeschlossen; Sortierung nach letzter Änderung oder nach Name. Eine Auswahl
+  filtert den geöffneten Ordner nach Dokumenttyp.
 - **Mindmaps / Boards / Skills / Notizen:** Jeder Link in der oberen Leiste listet alle Dokumente
   dieser Art samt ihrem Ordner auf. In einem Ordner legt die grüne Schaltfläche **Neu** dort eine
   Mindmap, ein Board, einen Skill oder eine Notiz an.

@@ -163,7 +163,8 @@ en dossiers et sous-dossiers.
 - **Dossiers :** créer, renommer sur place, déplacer (par le menu ou par glisser-déposer) et
   supprimer ; les documents d'un dossier supprimé remontent d'un niveau.
 - **Recherche et tri :** recherchez par nom (et par étiquette, pour les skills) dans tous les
-  dossiers, corbeille comprise ; triez par date de modification ou par nom.
+  dossiers, corbeille comprise ; triez par date de modification ou par nom. Un sélecteur filtre le
+  dossier ouvert par type de document.
 - **Cartes / Tableaux / Skills / Notes :** chaque lien de la barre supérieure répertorie tous les
   documents de ce type, avec le dossier où chacun se trouve. Dans un dossier, le bouton vert
   **Nouveau** y crée une carte, un tableau, un skill ou une note.

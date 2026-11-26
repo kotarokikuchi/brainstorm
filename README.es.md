@@ -157,7 +157,8 @@ carpetas y subcarpetas.
 - **Carpetas:** crear, renombrar directamente, mover (desde el menú o arrastrando y soltando) y
   eliminar; los documentos de una carpeta eliminada suben un nivel.
 - **Buscar y ordenar:** busca por nombre (y por etiqueta, en el caso de los skills) en todas las
-  carpetas, incluida la papelera; ordena por última modificación o por nombre.
+  carpetas, incluida la papelera; ordena por última modificación o por nombre. Un selector filtra la
+  carpeta abierta por tipo de documento.
 - **Mapas / Pizarras / Skills / Notas:** cada enlace superior muestra todos los documentos de ese
   tipo, con la carpeta en la que se encuentra cada uno. En una carpeta, el botón verde **Nuevo**
   crea allí un mapa, una pizarra, un skill o una nota.
