@@ -2473,6 +2473,7 @@ initBoard({
   api,
   setStatus,
   scheduleSave,
+  flushSave,
   resetSave: () => { if (conflict) dirty = false; conflict = false; },
   loadPlace,
 });

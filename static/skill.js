@@ -1,7 +1,7 @@
 // Skill: a Markdown document used as an LLM skill (editor with preview, tags and versions)
 import { t, fmtDateTime } from './i18n.js';
 import { renderMarkdown, diffLines, lineKinds } from './markdown.js';
-import { PROVIDERS } from './settings.js';
+import { openAssistant, closeAssistant, costNotes } from './assistant.js';
 
 let deps = null;   // {api, scheduleSave, flushSave, setStatus, resetSave, loadPlace}
 let skill = null;
@@ -13,7 +13,7 @@ let starts = [];  // first source line of each block of the preview, in the orde
 
 export const initSkill = (d) => { deps = d; };
 export const currentSkill = () => skill;
-export function closeSkill() { skill = null; $('#skill-ai').close(); $('#skill-ai-usage').hidden = true; }
+export function closeSkill() { skill = null; closeAssistant(); $('#skill-ai-usage').hidden = true; }
 
 export const newSkill = (id, title, content) => ({ id, version: 0, type: 'skill', title, tags: [], content });
 
@@ -140,84 +140,40 @@ function showInDiff() {
 }
 
 // ---------- Assistant: a request and the whole Markdown go to the default LLM; the answer becomes the text ----------
-let asking = null;  // AbortController of the request in flight
-
-function setAsking(ctrl) {
-  asking = ctrl;
-  $('#skill-ai-busy').hidden = !ctrl;
-  $('#skill-ai-prompt').disabled = !!ctrl;
-  $('#skill-ai-send').disabled = !!ctrl || !$('#skill-ai').dataset.llm;
-}
-
-function aiError(text) {
-  $('#skill-ai-error').textContent = text ?? '';
-  $('#skill-ai-error').hidden = !text;
-}
-
-async function openAssistant() {
-  if (!skill) return;
-  const box = $('#skill-ai'), line = $('#skill-ai-llm span');
-  box.dataset.llm = line.textContent = '';
-  $('#skill-ai-setup').hidden = true;
-  aiError();
-  setAsking(null);
-  box.showModal();
-  $('#skill-ai-prompt').focus();
-  const llm = await fetch('/api/llm').then((r) => r.json()).catch(() => null);
-  if (!box.open) return;
-  // which LLM answers: the one marked as default in the settings, with its model
-  box.dataset.llm = llm?.provider ?? '';
-  line.textContent = !llm ? t('skill.ai.network') : !llm.provider ? t('skill.ai.notConfigured')
-    : t('skill.ai.using', { llm: [PROVIDERS[llm.provider] ?? t('settings.llm.custom'), llm.model].filter(Boolean).join(' · ') });
-  $('#skill-ai-setup').hidden = !llm || !!llm.provider;
-  setAsking(asking);
-}
-
-async function askAssistant() {
-  const prompt = $('#skill-ai-prompt').value.trim(), doc = skill, text = $('#skill-text');
-  if (!doc || !prompt || asking || !$('#skill-ai').dataset.llm) return;
-  const ctrl = new AbortController();
-  setAsking(ctrl);
-  aiError();
-  $('#skill-ai-usage').hidden = true;
-  let r = null, data = null;
-  try {
-    r = await fetch('/api/llm', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, content: doc.content }), signal: ctrl.signal });
-    data = await r.json();
-  } catch { /* no connection, or cancelled */ }
-  if (asking !== ctrl || skill !== doc) return;  // cancelled meanwhile: the answer is dropped
-  if (!r?.ok || typeof data?.text !== 'string') {
-    setAsking(null);
-    const known = { 'not-configured': t('skill.ai.notConfigured'), 'no-model': t('skill.ai.noModel', { settings: t('topbar.settingsLlm') }),
-      refused: t('skill.ai.refused'), truncated: t('skill.ai.truncated'), network: t('skill.ai.network') };
-    aiError(!r ? t('skill.ai.network') : known[data?.error] ?? t('skill.ai.error', { detail: data?.detail || data?.error || `HTTP ${r.status}` }));
-    return;
-  }
-  // as Restore does: the current text goes to the history before being replaced
-  await deps.flushSave();
-  const h = skill === doc && await deps.api('POST', `/${doc.id}/history`, {});
-  if (asking !== ctrl || skill !== doc) return;
-  setAsking(null);
-  if (!h.ok) { aiError(t('skill.versionError')); return; }
-  $('#skill-ai-prompt').value = '';
-  $('#skill-ai').close();
-  // typed in as one edit, so Ctrl+Z brings the previous text back; a hidden editor (Preview mode) takes the value directly
-  text.focus();
-  text.select();
-  if (document.activeElement !== text || !document.execCommand('insertText', false, data.text)) {
-    text.value = data.text;
-    text.dispatchEvent(new Event('input'));
-  }
-  text.setSelectionRange(0, 0);
-  text.scrollTop = 0;
-  deps.setStatus(t('skill.ai.done'));
-  // what the request cost, beside the logo until the next request (a click dismisses it)
-  // and whether the server took hidden characters out of the answer
-  const { input, output } = data.usage ?? {}, n = (v) => v.toLocaleString(document.documentElement.lang), notes = [];
-  if (Number.isFinite(input) && Number.isFinite(output)) notes.push(t('skill.ai.usage', { input: n(input), output: n(output) }));
-  if (data.removed > 0) notes.push(t('skill.ai.cleaned', { n: n(data.removed) }));
-  $('#skill-ai-usage').hidden = !notes.length;
-  $('#skill-ai-usage').textContent = notes.join(' · ');
+function askAboutSkill() {
+  const doc = skill, text = $('#skill-text');
+  if (!doc) return;
+  openAssistant({
+    placeholder: t('ai.skillPlaceholder'),
+    hint: t('ai.skillHint'),
+    path: '/api/llm',
+    body: (prompt) => ({ prompt, content: doc.content }),
+    valid: (data) => typeof data?.text === 'string',
+    alive: () => skill === doc,
+    start: () => { $('#skill-ai-usage').hidden = true; },
+    // as Restore does: the current text goes to the history before being replaced
+    apply: async () => {
+      await deps.flushSave();
+      const h = skill === doc && await deps.api('POST', `/${doc.id}/history`, {});
+      return h && !h.ok ? t('skill.versionError') : null;
+    },
+    done: (data) => {
+      // typed in as one edit, so Ctrl+Z brings the previous text back; a hidden editor (Preview mode) takes the value directly
+      text.focus();
+      text.select();
+      if (document.activeElement !== text || !document.execCommand('insertText', false, data.text)) {
+        text.value = data.text;
+        text.dispatchEvent(new Event('input'));
+      }
+      text.setSelectionRange(0, 0);
+      text.scrollTop = 0;
+      deps.setStatus(t('ai.done'));
+      // what the request cost and what was taken out of the answer, beside the logo until the next request (a click dismisses it)
+      const notes = costNotes(data);
+      $('#skill-ai-usage').hidden = !notes.length;
+      $('#skill-ai-usage').textContent = notes.join(' · ');
+    },
+  });
 }
 
 function renderTags() {
@@ -336,12 +292,8 @@ function bind() {
     else if (e.key === 'Backspace' && !input.value && skill.tags.length) { skill.tags.pop(); renderTags(); deps.scheduleSave(skill); }
   });
   input.addEventListener('blur', () => { addTag(input.value); input.value = ''; });
-  $('#skill-ai-btn').onclick = openAssistant;
+  $('#skill-ai-btn').onclick = askAboutSkill;
   $('#skill-ai-usage').onclick = (e) => { e.currentTarget.hidden = true; };
-  $('#skill-ai-send').onclick = askAssistant;
-  $('#skill-ai-cancel').onclick = () => $('#skill-ai').close();
-  $('#skill-ai').addEventListener('close', () => { asking?.abort(); setAsking(null); });  // Esc and Cancel give up on the request
-  $('#skill-ai-prompt').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); askAssistant(); } });
   $('#skill-copy').onclick = async () => {
     if (!skill) return;
     try { await navigator.clipboard.writeText(skill.content); } catch {

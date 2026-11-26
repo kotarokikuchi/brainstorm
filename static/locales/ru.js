@@ -377,27 +377,35 @@ export default {
   'skill.copy': 'Копировать',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown скопирован',  // shown on the Copy button for a moment
   'skill.download': 'Скачать .md',  // link: downloads the skill as a .md file
-  'skill.ai.title': 'Спросить LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
-  'skill.ai.using': 'Используется {llm}',  // the default LLM and its model, shown in the request
-  'skill.ai.placeholder': 'Что вы хотите создать или изменить в этом навыке?',  // empty request box
-  'skill.ai.hint': 'Вместе с запросом отправляется весь Markdown. Ответ заменяет текст; прежний остаётся в истории версий.',  // what happens to the text of the skill
-  'skill.ai.send': 'Отправить',  // button
-  'skill.ai.cancel': 'Отмена',  // button
-  'skill.ai.working': 'Обработка…',  // beside the spinner, while the LLM answers
-  'skill.ai.done': 'Текст обновлён LLM',  // status after the answer became the text
-  'skill.ai.usage': 'Ввод: {input} токенов · Вывод: {output} токенов',  // what the last request to the LLM cost, shown beside the floating logo
-  'skill.ai.cleaned': 'Из ответа удалено скрытых символов: {n}',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
-  'skill.ai.notConfigured': 'LLM по умолчанию не настроена.',  // no LLM marked as default in the settings
-  'skill.ai.noModel': 'Укажите модель этой LLM в разделе «{settings}».',  // {settings}: label of the Configure LLM menu item
-  'skill.ai.refused': 'LLM отклонила запрос.',  // error
-  'skill.ai.truncated': 'Ответ пришёл обрезанным. Текст не изменён.',  // error: the answer hit the size limit
-  'skill.ai.network': 'Не удалось связаться с LLM.',  // error: no connection or timeout
-  'skill.ai.error': 'LLM вернула ошибку: {detail}',  // error reported by the provider
+  'ai.title': 'Спросить LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'ai.using': 'Используется {llm}',  // the default LLM and its model, shown in the request
+  'ai.skillPlaceholder': 'Что вы хотите создать или изменить в этом навыке?',  // empty request box, on a skill
+  'ai.skillHint': 'Вместе с запросом отправляется весь Markdown. Ответ заменяет текст; прежний остаётся в истории версий.',  // what is sent and what happens to the text, on a skill
+  'ai.send': 'Отправить',  // button
+  'ai.cancel': 'Отмена',  // button
+  'ai.working': 'Обработка…',  // beside the spinner, while the LLM answers
+  'ai.done': 'Текст обновлён LLM',  // status after the answer became the text
+  'ai.usage': 'Ввод: {input} токенов · Вывод: {output} токенов',  // what the last request to the LLM cost, shown beside the floating logo
+  'ai.cleaned': 'Из ответа удалено скрытых символов: {n}',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
+  'ai.boardPlaceholder': 'Что вы хотите нарисовать или изменить на этой доске?',  // empty request box, on a board
+  'ai.boardHint': 'Вместе с запросом отправляется сводка фигур (положение, размер и текст); изображения не отправляются. LLM может создавать, изменять и удалять фигуры. Ctrl+Z отменяет.',  // what is sent and what the LLM may do, on a board
+  'ai.boardConfirm': 'Ответ изменяет существующих фигур: {changed}, удаляет: {deleted}. Применить?',  // asked before applying an answer that touches existing shapes
+  'ai.boardDeclined': 'Ничего не применено.',  // the person refused that question
+  'ai.boardDone': 'Фигуры: создано {added}, изменено {changed}, удалено {deleted}',  // beside the logo: what the answer did to the board
+  'ai.rejected': 'Отброшено недопустимых операций: {n}',  // beside the logo: operations of the answer the server refused
+  'ai.noDrawing': 'В ответе нет допустимого рисунка. Ничего не изменено.',  // error: the answer had no usable drawing operation
+  'ai.busy': 'Запрос к LLM уже выполняется. Дождитесь его завершения.',  // error: the server handles one request to the LLM at a time
+  'ai.notConfigured': 'LLM по умолчанию не настроена.',  // no LLM marked as default in the settings
+  'ai.noModel': 'Укажите модель этой LLM в разделе «{settings}».',  // {settings}: label of the Configure LLM menu item
+  'ai.refused': 'LLM отклонила запрос.',  // error
+  'ai.truncated': 'Ответ пришёл обрезанным. Текст не изменён.',  // error: the answer hit the size limit
+  'ai.network': 'Не удалось связаться с LLM.',  // error: no connection or timeout
+  'ai.error': 'LLM вернула ошибку: {detail}',  // error reported by the provider
   'topbar.settings': 'Настройки',
   'topbar.settingsLlm': 'Настроить LLM',
   'topbar.settingsBackup': 'Настроить резервное копирование (Object Storage)',
   'settings.llm.title': 'Настроить LLM',
-  'settings.llm.hint': 'API-ключи для помощника в навыках, который обращается к LLM, выбранной по умолчанию. Они хранятся только на сервере: после сохранения видны лишь последние символы, а в резервную копию ключи не попадают.',
+  'settings.llm.hint': 'API-ключи для помощников в навыках и на досках, которые обращаются к LLM, выбранной по умолчанию. Они хранятся только на сервере: после сохранения видны лишь последние символы, а в резервную копию ключи не попадают.',
   'settings.llm.custom': 'Свой сервер (совместимый с OpenAI)',
   'settings.llm.key': 'API-ключ',
   'settings.llm.keyPlaceholder': 'Вставьте ключ',

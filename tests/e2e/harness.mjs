@@ -2,6 +2,7 @@
 // WebSocket, no dependencies), the helpers that drive the page, and a demo map already on the server.
 // Each part is a process: ports come from E2E_PORT / E2E_CDP_PORT, so the parts run side by side.
 import { spawn } from 'node:child_process';
+import { createServer } from 'node:http';
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -25,12 +26,12 @@ for (let i = 0; i < 50; i++) { try { targets = await (await fetch(`http://127.0.
 const page = targets.find(t => t.type === 'page');
 const ws = new WebSocket(page.webSocketDebuggerUrl);
 await new Promise(r => ws.onopen = r);
-// dlg: how the page's prompt() and confirm() are answered
+// dlg: how the page's prompt() and confirm() are answered, and the text of the last one
 let seq = 0; const dlg = { answer: '', accept: true }; const waiting = new Map(); const logs = [];
 ws.onmessage = (m) => { const d = JSON.parse(m.data);
   if (d.id && waiting.has(d.id)) { waiting.get(d.id)(d); waiting.delete(d.id); }
   if (d.method === 'Runtime.exceptionThrown') logs.push(d.params.exceptionDetails.exception?.description);
-  if (d.method === 'Page.javascriptDialogOpening') cmd('Page.handleJavaScriptDialog', { accept: dlg.accept, promptText: dlg.answer });
+  if (d.method === 'Page.javascriptDialogOpening') { dlg.last = d.params.message; cmd('Page.handleJavaScriptDialog', { accept: dlg.accept, promptText: dlg.answer }); };
   if (d.method === 'Runtime.consoleAPICalled' && d.params.type === 'error') logs.push(JSON.stringify(d.params.args)); };
 const cmd = (method, params = {}) => new Promise(r => { const id = ++seq; waiting.set(id, r); ws.send(JSON.stringify({ id, method, params })); });
 const ev = async (expr) => (await cmd('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true })).result.result.value;
@@ -88,6 +89,26 @@ async function login(hash = '#/') {
   await cmd('Page.navigate', { url: BASE + '/' + hash }); await sleep(1500);
 }
 
+// A fake OpenAI-compatible provider for the LLM assistants: it records what it receives and, a moment later, answers
+// what the test set. use() makes it the default LLM of the app, drop() removes it.
+async function fakeProvider() {
+  const fake = { seen: [], answer: [200, {}] };
+  const server = createServer((req, res) => { let raw = ''; req.on('data', c => raw += c); req.on('end', () => {
+    fake.seen.push({ url: req.url, auth: req.headers.authorization, body: JSON.parse(raw) });
+    setTimeout(() => { res.writeHead(fake.answer[0], { 'Content-Type': 'application/json' }); res.end(JSON.stringify(fake.answer[1])); }, 1200); }); });
+  await new Promise(r => server.listen(0, '127.0.0.1', r));
+  server.unref();
+  const put = (body) => ev(`fetch('/api/settings/llm/custom', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: ${JSON.stringify(JSON.stringify(body))} }).then(r => r.status)`);
+  fake.use = async () => {
+    assert.equal(await put({ key: 'sk-fake-e2e-0000', model: 'fake-1', baseUrl: `http://127.0.0.1:${server.address().port}/v1` }), 200);
+    assert.equal(await put({ default: true }), 200);
+  };
+  fake.drop = async () => assert.equal(await ev(`fetch('/api/settings/llm/custom', { method: 'DELETE' }).then(r => r.status)`), 204);
+  // the text a model would have answered, in the format of the provider
+  fake.says = (content, usage) => { fake.answer = [200, { choices: [{ finish_reason: 'stop', message: { content } }], ...(usage ? { usage } : {}) }]; };
+  return fake;
+}
+
 // End of a part: the page must not have logged any error
 function finish() {
   assert.deepEqual(logs, [], 'no console errors');
@@ -95,4 +116,4 @@ function finish() {
   process.exit(0);
 }
 
-export { BASE, assert, sleep, cmd, ev, key, typeText, getMap, texts, status, n, logs, dlg, login, finish, clickNode, menu, mouse, rect, recursos, shown, tab, unloadBlocked, visible, shownSel, clipEvent, elBase };
+export { fakeProvider, BASE, assert, sleep, cmd, ev, key, typeText, getMap, texts, status, n, logs, dlg, login, finish, clickNode, menu, mouse, rect, recursos, shown, tab, unloadBlocked, visible, shownSel, clipEvent, elBase };
