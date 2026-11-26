@@ -162,8 +162,9 @@ Kuatiarogue ñepyrũha ohechauka opa mba'e erekóva: mapa mental, pizarra ha ski
   emboguete; kuatia oĩva ñongatuha oñemboguévape ohóta ñongatuha yvateguápe.
 - **Jeheka ha ñemohenda:** eheka téra rupi (ha teramoĩ rupi, skill-pe g̃uarã) opaite ñongatuhápe,
   yty ryrúpe avei; emohenda ñemoambue ipyahuvéva térã téra rupi.
-- **Mapa ▾ / Pizarra ▾ / Skills ▾:** peteĩteĩ poravorã yvategua ohechauka opaite kuatia
-  upeichagua, iñongatuha reheve, ha omoheñói peteĩ pyahu ñongatuha erekóva ijurujávape.
+- **Mapa / Pizarra / Skills / Nota:** peteĩteĩ joaju yvategua ohechauka opaite kuatia upeichagua,
+  iñongatuha reheve. Peteĩ ñongatuhápe, votõ hovyũ **Pyahu** omoheñói upépe peteĩ mapa, peteĩ
+  pizarra, peteĩ skill térã peteĩ nota.
 - **Tysýi peteĩteĩ hendápe:** opaite mapa, pizarra térã skill tysýipe oĩ peteĩ votõ hovyũ omoheñóiva
   kuatia upeichagua, ha kuatia ijurujávape oĩ peteĩ hu'y Tapykue ojevýva itysýipe.
 - **Mbojoyvy, yty ryru ha mbojevy:** emboguete mboyve oporandu, ha upéi omondo kuatia yty ryrúpe;

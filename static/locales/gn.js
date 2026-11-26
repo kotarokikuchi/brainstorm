@@ -30,8 +30,6 @@ export default {
   'topbar.logout': 'Ñesẽ',  // tooltip: end the session
   'topbar.maps': 'Mapa',
   'topbar.boards': 'Pizarra',
-  'topbar.listMaps': 'Opaite mapa',
-  'topbar.listBoards': 'Opaite pizarra',
 
   // ---- Autosave status (text at the top) ----
   'status.saved': 'Ñongatupyre',
@@ -52,7 +50,8 @@ export default {
   'doc.duplicateError': 'Ndaikatúi oñembojoyvy mapa.',  // also used for boards
 
   // ---- Document list (home page) ----
-  'list.root': 'Che mapakuéra',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.root': 'Che kuatiakuéra',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.new': 'Pyahu',  // green button of a folder: opens the choice of what to create
   'list.newFolder': 'Ñongatuha pyahu',  // button
   'list.newBoard': 'Pizarra pyahu',  // button
   'list.newMap': 'Mapa pyahu',  // button
@@ -356,7 +355,6 @@ export default {
   'login.failed': 'Ndaikatúi ojeike (HTTP {status}).',
   'login.noConnection': 'Ndaikatúi ojeike mohendahavusúpe.',
   'topbar.skills': 'Skills',
-  'topbar.listSkills': 'Opaite skill',
   'list.newSkill': 'Skill pyahu',
   'list.noSkills': 'Ndaipóri gueteri skill.',
   'doc.untitledSkill': 'Skill hera\'ỹva',
@@ -383,7 +381,6 @@ export default {
   'skill.copied': 'Markdown oñembohasáma',  // shown on the Copy button for a moment
   'skill.download': 'Mboguejy .md',  // link: downloads the skill as a .md file
   'topbar.notes': 'Nota',  // top menu and title of the wall of notes
-  'topbar.listNotes': 'Nota tysýi',
   'list.newNote': 'Nota pyahu',
   'list.createNoteError': 'Ndaikatúi oñemoheñói nota.',
   'doc.trashConfirmNote': 'Emongu\'e nota "{title}" yty rendápe?',

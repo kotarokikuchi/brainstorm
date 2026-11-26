@@ -29,8 +29,6 @@ export default {
   'topbar.logout': '退出登录',  // tooltip: end the session
   'topbar.maps': '导图',
   'topbar.boards': '白板',
-  'topbar.listMaps': '全部导图',
-  'topbar.listBoards': '全部白板',
 
   // ---- Autosave status (text at the top) ----
   'status.saved': '已保存',
@@ -51,7 +49,8 @@ export default {
   'doc.duplicateError': '无法创建导图的副本。',  // also used for boards
 
   // ---- Document list (home page) ----
-  'list.root': '我的导图',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.root': '我的文档',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.new': '新建',  // green button of a folder: opens the choice of what to create
   'list.newFolder': '新建文件夹',  // button
   'list.newBoard': '新建白板',  // button
   'list.newMap': '新建导图',  // button
@@ -355,7 +354,6 @@ export default {
   'login.failed': '登录失败（HTTP {status}）。',
   'login.noConnection': '无法连接到服务器。',
   'topbar.skills': '技能',
-  'topbar.listSkills': '全部技能',
   'list.newSkill': '新建技能',
   'list.noSkills': '还没有技能。',
   'doc.untitledSkill': '未命名技能',
@@ -382,7 +380,6 @@ export default {
   'skill.copied': '已复制 Markdown',  // shown on the Copy button for a moment
   'skill.download': '下载 .md',  // link: downloads the skill as a .md file
   'topbar.notes': '便签',  // top menu and title of the wall of notes
-  'topbar.listNotes': '列出便签',
   'list.newNote': '新建便签',
   'list.createNoteError': '无法创建便签。',
   'doc.trashConfirmNote': '将便签“{title}”移到回收站？',

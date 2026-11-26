@@ -23,7 +23,7 @@ await ev(`window.prompt = () => 'Clientes'; document.querySelector('#new-folder'
 const cli = (await tree()).folders.find(f => f.name === 'Clientes');
 assert.equal(cli.parent, work.id, 'subfolder inside Trabalho');
 await ev(`location.hash = '#/folder/${cli.id}'`); await sleep(800);
-assert.equal(await ev(`document.querySelector('#list-title').textContent`), 'Meus mapas›Trabalho›Clientes', 'breadcrumb');
+assert.equal(await ev(`document.querySelector('#list-title').textContent`), 'Meus documentos›Trabalho›Clientes', 'breadcrumb');
 await ev(`document.querySelector('#new-map').click()`); await sleep(1200);
 assert.deepEqual(await ev(`(() => { const b = document.querySelector('#back-btn'); return [b.offsetParent !== null, b.title, b.getAttribute('href')]; })()`), [true, 'Voltar', '#/maps'], 'an open map has a Back arrow to the list of maps');
 const newMapId = await ev(`location.hash.match(/^#\\/map\\/(.+)$/)?.[1]`);
@@ -115,7 +115,7 @@ await ev(`document.querySelector('#search').focus()`);
 await typeText('clientes vip');
 await sleep(300);
 assert.deepEqual(await ev(`[...document.querySelectorAll('#maps li')].map(li => [li.classList.contains('folder'), li.querySelector('a').firstChild.nextSibling.textContent, li.querySelector('.where')?.textContent])`),
-  [[true, 'Clientes VIP', 'Meus mapas › Projetos']], 'search finds the subfolder and shows where it is');
+  [[true, 'Clientes VIP', 'Meus documentos › Projetos']], 'search finds the subfolder and shows where it is');
 await key('Escape');
 assert.equal(await ev(`document.querySelector('#search').value`), '', 'Esc clears the search');
 assert.equal(await ev(`document.querySelectorAll('#maps .where').length`), 0, 'without a search, goes back to the folder list');
@@ -213,29 +213,32 @@ for (const code of ['en', 'es', 'ja', 'fr', 'zh-CN', 'ru', 'de', 'gn']) {
 }
 assert.deepEqual(await pickLang('pt-BR'), ['reloaded', 'pt-BR', 'pt-BR', 'pt-BR'], 'back to Portuguese');
 
-// Maps / Boards menus at the top: open and close, list only that kind (from all folders) and create a new one
+// Maps, Boards, Skills and Notes at the top are plain links: each goes to the list of its kind, with no submenu
 await ev(`location.hash = '#/'`); await sleep(800);
-await ev(`document.querySelector('#boards-menu-btn').click()`);
-assert.equal(await shownSel('#boards-menu'), true, 'Quadros menu opens');
-await ev(`document.querySelector('#maps-menu-btn').click()`);
-assert.deepEqual([await shownSel('#boards-menu'), await shownSel('#maps-menu')], [false, true], 'opening one menu closes the other');
-await ev(`document.querySelector('#maps-menu-btn').click()`);
-assert.equal(await shownSel('#maps-menu'), false, 'clicking again closes it');
+assert.deepEqual(await ev(`['maps', 'boards', 'skills', 'notes'].map(k => { const a = document.querySelector('#' + k + '-menu-btn'); return [a.tagName, a.getAttribute('href'), a.querySelector('.chev'), document.querySelector('#' + k + '-menu')]; })`),
+  [['A', '#/maps', null, null], ['A', '#/boards', null, null], ['A', '#/skills', null, null], ['A', '#/notes', null, null]], 'four links, no arrow and no submenu');
+// the green button of a folder asks what to create; in the list of one kind it creates that kind
+assert.deepEqual([await ev(`document.querySelector('#list-new').textContent.trim()`), await shownSel('#new-menu')], ['Novo', false]);
+await ev(`document.querySelector('#list-new').click()`);
+assert.deepEqual([await shownSel('#new-menu'), await ev(`[...document.querySelectorAll('#new-menu button')].map(b => b.textContent.trim())`)], [true, ['Novo mapa', 'Novo quadro', 'Novo skill', 'Nova nota']], 'New opens the four kinds');
+await ev(`document.querySelector('#list-new').click()`);
+assert.equal(await shownSel('#new-menu'), false, 'clicking again closes it');
 const docsOf = async (board) => (await (await fetch(BASE + '/api/maps')).json()).filter(m => (m.type === 'board') === board).length;
-await ev(`document.querySelector('#boards-menu-btn').click(); document.querySelector('#list-boards').click()`); await sleep(1000);
+await ev(`document.querySelector('#boards-menu-btn').click()`); await sleep(1000);
 assert.equal(await ev(`location.hash`), '#/boards');
-assert.equal(await shownSel('#boards-menu'), false, 'choosing an item closes the menu');
+assert.equal(await ev(`document.querySelector('#list-new').textContent.trim()`), 'Novo quadro', 'the list of boards creates boards');
 const nBoards = await docsOf(true);
 assert.deepEqual(await ev(`[document.querySelectorAll('#maps li').length, document.querySelectorAll('#maps li.board').length, document.querySelectorAll('#maps li .where').length]`),
   [nBoards, nBoards, nBoards], 'List boards: only boards, from all folders, with the location of each');
-assert.equal(await ev(`document.querySelector('#list-title').textContent`), 'Meus mapas›Quadros', 'breadcrumb shows the listed type');
-await ev(`document.querySelector('#maps-menu-btn').click(); document.querySelector('#list-maps').click()`); await sleep(1000);
+assert.equal(await ev(`document.querySelector('#list-title').textContent`), 'Meus documentos›Quadros', 'breadcrumb shows the listed type');
+await ev(`document.querySelector('#maps-menu-btn').click()`); await sleep(1000);
 const nMaps = await docsOf(false);
 assert.deepEqual(await ev(`[document.querySelectorAll('#maps li').length, document.querySelectorAll('#maps li.board').length]`), [nMaps, 0], 'List maps: only maps');
 await ev(`location.hash = '#/map/demo'`); await sleep(1000);
 assert.equal(await ev(`getComputedStyle(document.querySelector('#boards-menu-btn')).display !== 'none'`), true, 'menus in the editor too');
-await ev(`document.querySelector('#maps-menu-btn').click(); document.querySelector('#new-map').click()`); await sleep(1500);
-assert.match(await ev(`location.hash`), /^#\/map\/[a-z0-9-]+$/, 'New map via the menu opens the new map');
+await ev(`document.querySelector('#maps-menu-btn').click()`); await sleep(1000);
+await ev(`document.querySelector('#list-new').click()`); await sleep(1500);
+assert.match(await ev(`location.hash`), /^#\/map\/[a-z0-9-]+$/, 'New map in the list of maps opens the new map');
 assert.equal(await docsOf(false), nMaps + 1, 'map created');
 
 finish();

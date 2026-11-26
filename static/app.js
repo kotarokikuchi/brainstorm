@@ -259,10 +259,9 @@ async function showList(folderId = null, kind = null) {
 
 function renderList() {
   const { items, trash } = listData, query = searchInput.value.trim();
-  // breadcrumb: My maps › Work › Clients
+  // breadcrumb: My documents › Work › Clients
   const crumbs = [{ id: null, name: t('list.root') }, ...folderPath(tree, listFolder)];
-  $('#list-new').hidden = !listKind;
-  $('#list-new span').textContent = { board: t('list.newBoard'), skill: t('list.newSkill') }[listKind] ?? t('list.newMap');
+  $('#list-new span').textContent = listKind === 'board' ? t('list.newBoard') : listKind === 'skill' ? t('list.newSkill') : listKind ? t('list.newMap') : t('list.new');
   if (listKind) crumbs.push({ kind: true, name: { board: t('topbar.boards'), skill: t('topbar.skills') }[listKind] ?? t('topbar.maps') });
   $('#list-title').replaceChildren(...crumbs.flatMap((c, i) => {
     const sep = Object.assign(document.createElement('span'), { className: 'crumb-sep', textContent: '›' });
@@ -484,7 +483,8 @@ $('#trash-list').addEventListener('click', async (e) => {
   showList(listFolder);
 });
 
-$('#list-new').onclick = () => $(`#new-${listKind}`).click();  // same action as the item of the top menu
+// the green button: in the list of one type it creates a document of that type; in a folder it asks which type
+$('#list-new').onclick = () => (listKind ? $(`#new-${listKind}`).click() : toggleTop($('#new-menu')));
 
 $('#new-board').onclick = async () => {
   const b = newBoard(uid(), t('doc.untitledBoard'));
@@ -1655,26 +1655,18 @@ document.addEventListener('pointerdown', (e) => {
 }, true);
 
 // top menus: one open at a time; clicking the button again closes it
-const topPops = () => [$('#export-menu'), $('#history-panel'), $('#map-menu'), $('#maps-menu'), $('#boards-menu'), $('#skills-menu'), $('#notes-menu'), $('#settings-menu')];
+const topPops = () => [$('#export-menu'), $('#history-panel'), $('#map-menu'), $('#new-menu'), $('#settings-menu')];
 function toggleTop(pop) {
   const show = pop.hidden;
   for (const p of topPops()) p.hidden = true;
   pop.hidden = !show;
 }
 
-// Maps / Boards menus: list all of that kind or create a new one (choosing an item closes the menu)
-$('#maps-menu-btn').onclick = () => toggleTop($('#maps-menu'));
-$('#boards-menu-btn').onclick = () => toggleTop($('#boards-menu'));
-$('#list-maps').onclick = () => { location.hash = '#/maps'; };
-$('#list-boards').onclick = () => { location.hash = '#/boards'; };
-$('#skills-menu-btn').onclick = () => toggleTop($('#skills-menu'));
-$('#list-skills').onclick = () => { location.hash = '#/skills'; };
-$('#notes-menu-btn').onclick = () => toggleTop($('#notes-menu'));
-$('#list-notes').onclick = () => { location.hash = '#/notes'; };
+// Maps, Boards, Skills and Notes are plain links to their lists; choosing an item of a menu closes it
 $('#settings-menu-btn').onclick = () => toggleTop($('#settings-menu'));
 $('#settings-llm-btn').onclick = () => { location.hash = '#/settings/llm'; };
 $('#settings-backup-btn').onclick = () => { location.hash = '#/settings/backup'; };
-for (const m of [$('#maps-menu'), $('#boards-menu'), $('#skills-menu'), $('#notes-menu'), $('#settings-menu')]) m.addEventListener('click', (e) => { if (e.target.closest('button')) m.hidden = true; });
+for (const m of [$('#new-menu'), $('#settings-menu')]) m.addEventListener('click', (e) => { if (e.target.closest('button')) m.hidden = true; });
 
 // ---------- Bending links ----------
 let bending = null;  // {link, a, b, pushed} while dragging the control point

@@ -29,8 +29,6 @@ export default {
   'topbar.logout': 'ログアウト',  // tooltip: end the session
   'topbar.maps': 'マップ',
   'topbar.boards': 'ボード',
-  'topbar.listMaps': 'マップ一覧',
-  'topbar.listBoards': 'ボード一覧',
 
   // ---- Autosave status (text in the top bar) ----
   'status.saved': '保存済み',
@@ -51,7 +49,8 @@ export default {
   'doc.duplicateError': 'マップを複製できませんでした。',  // also used for boards
 
   // ---- Document list (home page) ----
-  'list.root': 'マイマップ',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.root': 'マイドキュメント',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.new': '新規',  // green button of a folder: opens the choice of what to create
   'list.newFolder': '新規フォルダ',  // button
   'list.newBoard': '新規ボード',  // button
   'list.newMap': '新規マップ',  // button
@@ -355,7 +354,6 @@ export default {
   'login.failed': 'ログインできませんでした（HTTP {status}）。',
   'login.noConnection': 'サーバーに接続できません。',
   'topbar.skills': 'スキル',
-  'topbar.listSkills': 'スキル一覧',
   'list.newSkill': '新しいスキル',
   'list.noSkills': 'スキルはまだありません。',
   'doc.untitledSkill': '無題のスキル',
@@ -382,7 +380,6 @@ export default {
   'skill.copied': 'Markdownをコピーしました',  // shown on the Copy button for a moment
   'skill.download': '.mdをダウンロード',  // link: downloads the skill as a .md file
   'topbar.notes': 'ノート',  // top menu and title of the wall of notes
-  'topbar.listNotes': 'ノートを一覧表示',
   'list.newNote': '新しいノート',
   'list.createNoteError': 'ノートを作成できませんでした。',
   'doc.trashConfirmNote': 'ノート「{title}」をゴミ箱に移動しますか？',

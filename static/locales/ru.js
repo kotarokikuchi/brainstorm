@@ -29,8 +29,6 @@ export default {
   'topbar.logout': 'Выйти',  // tooltip: end the session
   'topbar.maps': 'Карты',
   'topbar.boards': 'Доски',
-  'topbar.listMaps': 'Все карты',
-  'topbar.listBoards': 'Все доски',
 
   // ---- Autosave status (text at the top) ----
   'status.saved': 'Сохранено',
@@ -51,7 +49,8 @@ export default {
   'doc.duplicateError': 'Не удалось создать копию документа.',  // also used for boards
 
   // ---- Document list (home page) ----
-  'list.root': 'Мои карты',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.root': 'Мои документы',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.new': 'Создать',  // green button of a folder: opens the choice of what to create
   'list.newFolder': 'Новая папка',  // button
   'list.newBoard': 'Новая доска',  // button
   'list.newMap': 'Новая карта',  // button
@@ -355,7 +354,6 @@ export default {
   'login.failed': 'Не удалось войти (HTTP {status}).',
   'login.noConnection': 'Нет связи с сервером.',
   'topbar.skills': 'Навыки',
-  'topbar.listSkills': 'Все навыки',
   'list.newSkill': 'Новый навык',
   'list.noSkills': 'Навыков пока нет.',
   'doc.untitledSkill': 'Навык без названия',
@@ -382,7 +380,6 @@ export default {
   'skill.copied': 'Markdown скопирован',  // shown on the Copy button for a moment
   'skill.download': 'Скачать .md',  // link: downloads the skill as a .md file
   'topbar.notes': 'Заметки',  // top menu and title of the wall of notes
-  'topbar.listNotes': 'Список заметок',
   'list.newNote': 'Новая заметка',
   'list.createNoteError': 'Не удалось создать заметку.',
   'doc.trashConfirmNote': 'Переместить заметку «{title}» в корзину?',

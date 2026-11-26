@@ -29,8 +29,6 @@ export default {
   'topbar.logout': 'Log out',  // tooltip: end the session
   'topbar.maps': 'Maps',
   'topbar.boards': 'Boards',
-  'topbar.listMaps': 'All maps',
-  'topbar.listBoards': 'All boards',
 
   // ---- Autosave status (text at the top) ----
   'status.saved': 'Saved',
@@ -51,7 +49,8 @@ export default {
   'doc.duplicateError': 'Couldn’t duplicate the map.',  // also used for boards
 
   // ---- Document list (home page) ----
-  'list.root': 'My maps',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.root': 'My documents',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.new': 'New',  // green button of a folder: opens the choice of what to create
   'list.newFolder': 'New folder',  // button
   'list.newBoard': 'New board',  // button
   'list.newMap': 'New map',  // button
@@ -355,7 +354,6 @@ export default {
   'login.failed': 'Couldn’t log in (HTTP {status}).',
   'login.noConnection': 'Can’t reach the server.',
   'topbar.skills': 'Skills',
-  'topbar.listSkills': 'All skills',
   'list.newSkill': 'New skill',
   'list.noSkills': 'No skills yet.',
   'doc.untitledSkill': 'Untitled skill',
@@ -382,7 +380,6 @@ export default {
   'skill.copied': 'Markdown copied',  // shown on the Copy button for a moment
   'skill.download': 'Download .md',  // link: downloads the skill as a .md file
   'topbar.notes': 'Notes',  // top menu and title of the wall of notes
-  'topbar.listNotes': 'List notes',
   'list.newNote': 'New note',
   'list.createNoteError': 'Could not create the note.',
   'doc.trashConfirmNote': 'Move the note "{title}" to the trash?',

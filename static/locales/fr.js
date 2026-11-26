@@ -29,8 +29,6 @@ export default {
   'topbar.logout': 'Se déconnecter',  // tooltip: end the session
   'topbar.maps': 'Cartes',
   'topbar.boards': 'Tableaux',
-  'topbar.listMaps': 'Toutes les cartes',
-  'topbar.listBoards': 'Tous les tableaux',
 
   // ---- Autosave status (text at the top) ----
   'status.saved': 'Enregistré',
@@ -51,7 +49,8 @@ export default {
   'doc.duplicateError': 'Impossible de dupliquer la carte.',  // also used for boards
 
   // ---- Document list (home page) ----
-  'list.root': 'Mes cartes',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.root': 'Mes documents',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.new': 'Nouveau',  // green button of a folder: opens the choice of what to create
   'list.newFolder': 'Nouveau dossier',  // button
   'list.newBoard': 'Nouveau tableau',  // button
   'list.newMap': 'Nouvelle carte',  // button
@@ -355,7 +354,6 @@ export default {
   'login.failed': 'Échec de la connexion (HTTP {status}).',
   'login.noConnection': 'Impossible de joindre le serveur.',
   'topbar.skills': 'Skills',
-  'topbar.listSkills': 'Tous les skills',
   'list.newSkill': 'Nouveau skill',
   'list.noSkills': 'Aucun skill pour l’instant.',
   'doc.untitledSkill': 'Skill sans titre',
@@ -382,7 +380,6 @@ export default {
   'skill.copied': 'Markdown copié',  // shown on the Copy button for a moment
   'skill.download': 'Télécharger .md',  // link: downloads the skill as a .md file
   'topbar.notes': 'Notes',  // top menu and title of the wall of notes
-  'topbar.listNotes': 'Lister les notes',
   'list.newNote': 'Nouvelle note',
   'list.createNoteError': 'Impossible de créer la note.',
   'doc.trashConfirmNote': 'Déplacer la note « {title} » vers la corbeille ?',

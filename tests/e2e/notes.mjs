@@ -12,11 +12,8 @@ const type = (sel, value) => ev(`(() => { const e = document.querySelector(${JSO
 const click = (sel) => ev(`document.querySelector(${JSON.stringify(sel)}).click()`);
 const shown = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); return !!e && e.getClientRects().length > 0; })()`);  // drawn: neither it nor an ancestor is hidden
 
-// the menu at the top opens the wall, which starts empty
-await click('#notes-menu-btn');
-assert.equal(await shown('#notes-menu'), true, 'the Notes menu opens');
-assert.deepEqual(await ev(`[...document.querySelectorAll('#notes-menu button')].map(b => b.textContent.trim())`), ['Listar notas', 'Nova nota']);
-await click('#list-notes'); await sleep(900);
+// the link at the top opens the wall, which starts empty
+await click('#notes-menu-btn'); await sleep(900);
 assert.deepEqual([await ev(`location.hash`), await view(), await ev(`document.querySelector('#notes-empty').textContent`)], ['#/notes', 'notes', 'Nenhuma nota ainda. Crie a primeira.']);
 assert.deepEqual(await Promise.all(['#title', '#status', '#undo', '#back-btn'].map(shown)), [false, false, false, false], 'the wall has no document in the top bar');
 
