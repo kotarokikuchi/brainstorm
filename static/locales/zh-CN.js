@@ -384,7 +384,6 @@ export default {
   'topbar.notes': '便签',  // top menu and title of the wall of notes
   'topbar.listNotes': '列出便签',
   'list.newNote': '新建便签',
-  'list.newNoteList': '新建清单',  // button: a new note that starts as a list of items to tick
   'list.createNoteError': '无法创建便签。',
   'doc.trashConfirmNote': '将便签“{title}”移到回收站？',
   'notes.search': '搜索便签',

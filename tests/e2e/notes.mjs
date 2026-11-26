@@ -119,10 +119,12 @@ assert.deepEqual([await shown('#notes-pinned-title'), await shown('#notes-others
 // ticking an item on the card saves it, without opening the note
 await ev(`document.querySelector('#notes-pinned .note-card li:nth-child(2) input').click()`); await sleep(1500);
 assert.deepEqual([await view(), (await noteDoc(id)).items.map(i => i.done)], ['notes', [true, true, false]], 'an item is ticked right on the card');
-// a second note, as a list; search and the tag filter
-await click('#notes-new-list'); await sleep(1500);
+// a second note, turned into a list; search and the tag filter
+assert.equal(await ev(`document.querySelector('#notes-new-list')`), null, 'the wall has one button to create: New note');
+await click('#notes-new'); await sleep(1500);
 const id2 = (await ev(`location.hash`)).split('/').pop();
-assert.deepEqual([(await noteDoc(id2)).mode, await ev(`document.activeElement.closest('#note-items') !== null`)], ['list', true], 'New list starts with one item to type in');
+await click('#note-mode-btn'); await sleep(1500);
+assert.deepEqual([(await noteDoc(id2)).mode, await ev(`document.querySelectorAll('#note-items input[type="text"]').length`)], ['list', 1], 'an empty note turned into a list has one item to type in');
 await type('#note-title', 'Ideias para o blog');
 await ev(`(() => { const e = document.querySelector('#note-items input[type="text"]'); e.value = 'Entrevista com usuários'; e.dispatchEvent(new Event('input', { bubbles: true })); })()`);
 await sleep(1500);

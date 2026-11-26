@@ -384,7 +384,6 @@ export default {
   'topbar.notes': 'Заметки',  // top menu and title of the wall of notes
   'topbar.listNotes': 'Список заметок',
   'list.newNote': 'Новая заметка',
-  'list.newNoteList': 'Новый список',  // button: a new note that starts as a list of items to tick
   'list.createNoteError': 'Не удалось создать заметку.',
   'doc.trashConfirmNote': 'Переместить заметку «{title}» в корзину?',
   'notes.search': 'Поиск по заметкам',

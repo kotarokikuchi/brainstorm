@@ -502,15 +502,15 @@ $('#new-skill').onclick = async () => {
   else alert(t('list.createSkillError'));
 };
 
-// a note: created empty (text or list) and opened right away, in the folder that is open in the list
-async function createNote(list = false) {
-  const n = newNote(uid(), '', list);
+// a note: created empty and opened right away, in the folder that is open in the list
+async function createNote() {
+  const n = newNote(uid());
   const r = await api('PUT', `/${n.id}`, n);
   if (r.ok && listFolder && document.body.dataset.view === 'list') await saveTree(t => placeDoc(t, n.id, listFolder));
   if (r.ok) location.hash = `#/note/${n.id}`;
   else alert(t('list.createNoteError'));
 }
-$('#new-note').onclick = () => createNote();
+$('#new-note').onclick = createNote;
 
 $('#new-map').onclick = async () => {
   const m = newMap(uid(), t('doc.centralTopic'));
