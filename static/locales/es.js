@@ -54,7 +54,9 @@ export default {
   'list.newFolder': 'Nueva carpeta',  // button
   'list.newBoard': 'Nueva pizarra',  // button
   'list.newMap': 'Nuevo mapa',  // button
-  'list.searchPlaceholder': 'Buscar mapas, pizarras, skills y carpetas',  // placeholder of the search field
+  'list.searchPlaceholder': 'Buscar por nombre',  // placeholder of the search field
+  'list.filterType': 'Tipo de documento',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': 'Todos los tipos',  // first option of that selector: no filter
   'list.sortBy': 'Ordenar',  // tooltip of the sort selector
   'list.sortRecent': 'Modificados recientemente',
   'list.sortOldest': 'Modificados hace más tiempo',

@@ -213,6 +213,18 @@ for (const code of ['en', 'es', 'ja', 'fr', 'zh-CN', 'ru', 'de', 'gn']) {
 }
 assert.deepEqual(await pickLang('pt-BR'), ['reloaded', 'pt-BR', 'pt-BR', 'pt-BR'], 'back to Portuguese');
 
+// the filter by type of document: only that type among the documents of the open folder; the folders stay
+await ev(`location.hash = '#/'`); await sleep(800);
+const pickKind = async (v) => { await ev(`(() => { const s = document.querySelector('#kind'); s.value = ${JSON.stringify(v)}; s.dispatchEvent(new Event('change')); })()`); await sleep(300); };
+const rows = () => ev(`[document.querySelectorAll('#maps li.folder').length, document.querySelectorAll('#maps li:not(.folder)').length, document.querySelectorAll('#maps li.board').length]`);
+assert.deepEqual(await ev(`[...document.querySelectorAll('#kind option')].map(o => o.textContent)`), ['Todos os tipos', 'Mapas', 'Quadros', 'Skills', 'Notas']);
+const [nFolders, nDocs, nBoardsHere] = await rows();
+await pickKind('board');
+assert.deepEqual(await rows(), [nFolders, nBoardsHere, nBoardsHere], 'Boards: only the boards of the folder, and its subfolders');
+await pickKind('');
+assert.deepEqual(await rows(), [nFolders, nDocs, nBoardsHere], 'All types: everything again');
+await ev(`location.hash = '#/boards'`); await sleep(800);
+assert.equal(await shownSel('.list-tools .kind'), false, 'the list of one kind has no filter by type');
 // Maps, Boards, Skills and Notes at the top are plain links: each goes to the list of its kind, with no submenu
 await ev(`location.hash = '#/'`); await sleep(800);
 assert.deepEqual(await ev(`['maps', 'boards', 'skills', 'notes'].map(k => { const a = document.querySelector('#' + k + '-menu-btn'); return [a.tagName, a.getAttribute('href'), a.querySelector('.chev'), document.querySelector('#' + k + '-menu')]; })`),

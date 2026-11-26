@@ -54,7 +54,9 @@ export default {
   'list.newFolder': 'New folder',  // button
   'list.newBoard': 'New board',  // button
   'list.newMap': 'New map',  // button
-  'list.searchPlaceholder': 'Search maps, boards, skills and folders',  // placeholder of the search field
+  'list.searchPlaceholder': 'Search by name',  // placeholder of the search field
+  'list.filterType': 'Document type',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': 'All types',  // first option of that selector: no filter
   'list.sortBy': 'Sort',  // tooltip of the sort selector
   'list.sortRecent': 'Recently modified',
   'list.sortOldest': 'Least recently modified',

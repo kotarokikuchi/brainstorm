@@ -54,7 +54,9 @@ export default {
   'list.newFolder': '新規フォルダ',  // button
   'list.newBoard': '新規ボード',  // button
   'list.newMap': '新規マップ',  // button
-  'list.searchPlaceholder': 'マップ、ボード、スキル、フォルダを検索',  // placeholder of the search field
+  'list.searchPlaceholder': '名前で検索',  // placeholder of the search field
+  'list.filterType': 'ドキュメントの種類',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': 'すべての種類',  // first option of that selector: no filter
   'list.sortBy': '並べ替え',  // tooltip of the sort selector
   'list.sortRecent': '更新日時（新しい順）',  // "modified recently first"
   'list.sortOldest': '更新日時（古い順）',  // "modified longest ago first"

@@ -150,7 +150,8 @@ e subpastas.
 - **Pastas:** crie, renomeie no próprio lugar, mova (pelo menu ou arrastando e soltando) e apague;
   os documentos de uma pasta apagada sobem um nível.
 - **Busca e ordenação:** busque por nome (e por tag, no caso dos skills) em todas as pastas,
-  incluindo a lixeira; ordene por data de modificação ou por nome.
+  incluindo a lixeira; ordene por data de modificação ou por nome. Um seletor filtra a pasta aberta
+  por tipo de documento.
 - **Mapas / Quadros / Skills / Notas:** cada link do topo lista todos os documentos daquele tipo,
   com a pasta em que estão. Em uma pasta, o botão verde **Novo** cria ali um mapa, um quadro, um
   skill ou uma nota.

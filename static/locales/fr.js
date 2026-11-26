@@ -54,7 +54,9 @@ export default {
   'list.newFolder': 'Nouveau dossier',  // button
   'list.newBoard': 'Nouveau tableau',  // button
   'list.newMap': 'Nouvelle carte',  // button
-  'list.searchPlaceholder': 'Rechercher des cartes, tableaux, skills et dossiers',  // placeholder of the search field
+  'list.searchPlaceholder': 'Rechercher par nom',  // placeholder of the search field
+  'list.filterType': 'Type de document',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': 'Tous les types',  // first option of that selector: no filter
   'list.sortBy': 'Trier',  // tooltip of the sort selector
   'list.sortRecent': 'Modification la plus récente',
   'list.sortOldest': 'Modification la plus ancienne',

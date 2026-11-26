@@ -61,6 +61,7 @@
     <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M12 19h-7a2 2 0 0 1 -2 -2v-11a2 2 0 0 1 2 -2h4l3 3h7a2 2 0 0 1 2 2v3.5" /><path d="M16 19h6" /><path d="M19 16v6" /></symbol>
     <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /> <path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></symbol>
     <symbol id="i-search" viewBox="0 0 24 24"><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></symbol>
+    <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 4h16v2.172a2 2 0 0 1 -.586 1.414l-4.414 4.414v7l-6 2v-8.5l-4.48 -4.928a2 2 0 0 1 -.52 -1.345v-2.227z" /></symbol>
     <symbol id="i-arrows-sort" viewBox="0 0 24 24"><path d="M3 9l4 -4l4 4m-4 -4v14" /><path d="M21 15l-4 4l-4 -4m4 4v-14" /></symbol>
     <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 8v-2a2 2 0 0 0 -2 -2h-7a2 2 0 0 0 -2 2v12a2 2 0 0 0 2 2h7a2 2 0 0 0 2 -2v-2" /><path d="M9 12h12l-3 -3" /><path d="M18 15l3 -3" /></symbol>
     <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6l6 -6" /></symbol>
@@ -129,7 +130,14 @@
       </span>
     </div>
     <div class="list-tools">
-      <label class="search"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="search" type="search" data-i18n-placeholder="list.searchPlaceholder" placeholder="Buscar mapas, quadros, skills e pastas" autocomplete="off"></label>
+      <label class="search"><svg viewBox="0 0 24 24"><use href="#i-search"/></svg><input id="search" type="search" data-i18n-placeholder="list.searchPlaceholder" placeholder="Buscar por nome" autocomplete="off"></label>
+      <label class="kind" data-i18n-title="list.filterType" title="Tipo de documento"><svg viewBox="0 0 24 24"><use href="#i-filter"/></svg><select id="kind">
+        <option value="" data-i18n="list.allTypes">Todos os tipos</option>
+        <option value="map" data-i18n="topbar.maps">Mapas</option>
+        <option value="board" data-i18n="topbar.boards">Quadros</option>
+        <option value="skill" data-i18n="topbar.skills">Skills</option>
+        <option value="note" data-i18n="topbar.notes">Notas</option>
+      </select></label>
       <label class="sort" data-i18n-title="list.sortBy" title="Ordenar"><svg viewBox="0 0 24 24"><use href="#i-arrows-sort"/></svg><select id="sort">
         <option value="recent" data-i18n="list.sortRecent">Modificados recentemente</option>
         <option value="oldest" data-i18n="list.sortOldest">Modificados há mais tempo</option>
