@@ -7,7 +7,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · **Español** · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
-Mapas mentales, pizarras de dibujo y skills (textos en Markdown para LLM, con vista previa,
+Mapas mentales, pizarras de dibujo, notas y skills (textos en Markdown para LLM, con vista previa,
 etiquetas y versiones con nombre) para uso personal, que se ejecutan en tu propia máquina.
 
 Sin dependencias: el servidor es la biblioteca estándar de Python más SQLite, y el frontend es
@@ -124,6 +124,26 @@ actual pasa antes al historial):
 
 Durante la comparación, el editor y la comparación también se desplazan juntos, y la línea bajo el
 cursor queda marcada en la comparación.
+
+### Notas
+
+![Muro de notas: tarjetas de colores con listas para marcar, etiquetas y un recordatorio](screenshots/es/notes.png)
+
+Las notas son adhesivos para lo que no necesita un mapa: una idea, una lista de la compra, algo que
+recordar.
+
+- **Muro:** cada nota es una tarjeta de color; las fijadas van primero. La búsqueda mira títulos,
+  textos, elementos y etiquetas, y una etiqueta filtra el muro.
+- **Texto o lista:** una nota es texto libre o una lista de elementos para marcar, y cambia entre
+  ambos; un elemento se puede marcar en la propia tarjeta.
+- **Color, fijar, etiquetas e imagen:** once colores, una chincheta para mantener la nota arriba,
+  etiquetas y una imagen por nota.
+- **Recordatorio:** hoy más tarde, mañana, la próxima semana o una fecha y hora; el aviso aparece
+  mientras Brainstorm está abierto en el navegador.
+- **Como cualquier documento:** las notas viven en carpetas, aparecen en la lista y en la búsqueda,
+  van a la papelera, tienen historial de versiones, deshacer y rehacer, y se exportan en Markdown.
+
+![Una nota abierta: una lista con elementos marcados, un recordatorio y una etiqueta](screenshots/es/note.png)
 
 ### Documentos y carpetas
 
@@ -303,7 +323,7 @@ python3 -m unittest test_llm        # peticiones al LLM, contra un proveedor fal
 python3 -m unittest test_llm_board  # lo que el asistente de las pizarras acepta del LLM
 python3 -m unittest test_llm_map    # lo que el asistente de los mapas acepta del LLM
 node --test tests/*.test.mjs        # lógica de mapas, pizarras, skills y carpetas
-node tests/e2e.mjs                  # de extremo a extremo en Chrome headless (~1,5 min, cinco partes en paralelo)
+node tests/e2e.mjs                  # de extremo a extremo en Chrome headless (~1,5 min, seis partes en paralelo)
 ```
 
 Las pruebas de Node necesitan Node 22 o posterior; la `e2e` también necesita `google-chrome` en el

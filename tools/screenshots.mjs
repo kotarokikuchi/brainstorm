@@ -107,8 +107,20 @@ await put('/maps/review', { version: 1, type: 'skill', title: tr('Code review'),
 await put('/maps/commit', { version: 0, type: 'skill', title: tr('Commit messages'), tags: ['git', 'writing'].map(tr), content: `# ${tr('Commit messages')}\n` });
 await put('/maps/meeting', { version: 0, type: 'skill', title: tr('Meeting notes'), tags: ['writing'].map(tr), content: `# ${tr('Meeting notes')}\n` });
 
+// notes: a wall of stickies (kept in a folder, so the home list stays as it was)
+const tomorrow = new Date(Date.now() + 864e5), day = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+const item = (text, done = false) => ({ id: 'i' + Math.random().toString(36).slice(2), text, done });
+const note = (id, title, more) => put(`/maps/${id}`, { version: 0, type: 'note', title, tags: [], mode: 'text', text: '', items: [], color: null, pinned: false, remind: null, image: null, ...more });
+await note('note-post', tr('Launch post'), { mode: 'list', items: [item(tr('Draft by Friday'), true), item(tr('Demo video')), item(tr('Survey results'))], color: '#fff3a3', pinned: true, tags: [tr('writing')], remind: `${day}T08:00` });
+await note('note-scope', tr('MVP scope'), { mode: 'list', items: [item(tr('Must have'), true), item(tr('Nice to have'))], color: '#e9d8f7', pinned: true, tags: [tr('engineering')] });
+await note('note-goals', tr('Q1 goals'), { text: `${tr('Growth')}: ${tr('Sign-ups')}, ${tr('Activation')}\n${tr('Quality')}: ${tr('Bug backlog')}, ${tr('Test coverage')}`, color: '#e2f5c6', tags: [tr('engineering')] });
+await note('note-reading', tr('Reading list'), { mode: 'list', items: [item(tr('Books'), true), item(tr('Articles')), item(tr('Talks'))], color: '#cfe9f7' });
+await note('note-beta', tr('Beta testers'), { text: tr('Send a reminder e-mail after 3 days'), color: '#f8dae8', tags: [tr('review')] });
+await note('note-dates', tr('Milestones'), { text: `${tr('Private beta — March')}\n${tr('Public launch — May')}` });
+
 await put('/folders', { version: 0, folders: [{ id: 'work', name: tr('Work'), parent: null }, { id: 'clients', name: tr('Clients'), parent: 'work' }, { id: 'personal', name: tr('Personal'), parent: null }, { id: 'prompts', name: tr('Prompt library'), parent: null }],
-  place: { okrs: 'work', wire: 'work', reading: 'personal', commit: 'prompts', meeting: 'prompts' } });
+  place: { okrs: 'work', wire: 'work', reading: 'personal', commit: 'prompts', meeting: 'prompts',
+    'note-post': 'work', 'note-scope': 'work', 'note-goals': 'work', 'note-reading': 'personal', 'note-beta': 'work', 'note-dates': 'work' } });
 for (const [pid, body] of [['anthropic', { key: 'sk-ant-demo-000000000000a9F2', model: 'claude-opus-5-5' }], ['deepseek', { key: 'sk-demo-00000000000077Q1', model: 'deepseek-chat' }], ['anthropic', { default: true }]]) await put('/settings/llm/' + pid, body);
 await put('/settings/backup', { endpoint: 'https://s3.eu-central-2.wasabisys.com', region: 'eu-central-2', bucket: 'my-brainstorm-backups', prefix: 'brainstorm/', accessKey: 'DEMOACCESSKEY0000', secretKey: 'demo-secret-key-0000000000000000QRST', interval: 24, keep: 14, enabled: false });
 
@@ -153,6 +165,11 @@ await ev(`document.querySelector('#ai-cancel').click()`); await sleep(300);
 await ev(`document.querySelector('#skill-versions-btn').click()`); await sleep(800);
 await ev(`document.querySelector('#skill-version-list [data-compare]').click()`); await sleep(800);
 await shot('skill-versions');
+
+await go('#/notes', 1500);
+await shot('notes');
+await go('#/note/note-post', 1500);
+await shot('note');
 
 await go('#/settings/llm', 1200);
 await shot('settings-llm');

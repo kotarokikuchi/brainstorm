@@ -7,7 +7,7 @@
 
 **English** · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
-Mind maps, drawing boards and skills (Markdown texts for LLMs, with preview, tags and named
+Mind maps, drawing boards, notes and skills (Markdown texts for LLMs, with preview, tags and named
 versions) for personal use, running on your own machine.
 
 No dependencies: the server is Python's standard library plus SQLite, and the frontend is plain
@@ -118,6 +118,25 @@ goes to the history first):
 
 While a version is being compared, the editor and the comparison also scroll together, and the line
 under the cursor is marked in the comparison.
+
+### Notes
+
+![Wall of notes: coloured stickies with lists to tick, tags and a reminder](screenshots/notes.png)
+
+Notes are stickies for what does not need a map: a thought, a shopping list, something to remember.
+
+- **Wall:** every note is a coloured card; pinned ones come first. Search looks into titles, texts,
+  items and tags, and a tag filters the wall.
+- **Text or list:** a note is free text or a list of items to tick, and switches between the two; an
+  item can be ticked right on the card.
+- **Colour, pin, tags and image:** eleven colours, a pin to keep a note on top, tags, and one image
+  per note.
+- **Reminder:** later today, tomorrow, next week or a date and time; the notice shows while
+  Brainstorm is open in the browser.
+- **Like any document:** notes live in folders, appear in the list and in the search, go to the
+  trash, keep a version history, undo and redo, and export as Markdown.
+
+![A note open: a list with ticked items, a reminder and a tag](screenshots/note.png)
 
 ### Documents and folders
 
@@ -284,7 +303,7 @@ python3 -m unittest test_llm        # LLM requests, against a fake provider
 python3 -m unittest test_llm_board  # what the board assistant accepts from the LLM
 python3 -m unittest test_llm_map    # what the map assistant accepts from the LLM
 node --test tests/*.test.mjs        # logic for maps, boards, skills and folders
-node tests/e2e.mjs                  # end to end in headless Chrome (~1.5 min, five parts side by side)
+node tests/e2e.mjs                  # end to end in headless Chrome (~1.5 min, six parts side by side)
 ```
 
 The Node tests need Node 22 or newer; the `e2e` also needs `google-chrome` on the PATH.
