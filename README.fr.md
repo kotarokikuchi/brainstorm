@@ -300,5 +300,6 @@ possède son propre jeu de captures, généré par la même commande avec son co
 
 ## Licence
 
-[MIT](LICENSE). Les icônes ([Tabler Icons](static/LICENSE-tabler-icons.txt), MIT) et la police
-[Kalam](static/fonts/LICENSE-kalam.txt) (SIL Open Font License) conservent leurs propres licences.
+Logiciel propriétaire : tous droits réservés, voir [LICENSE](LICENSE). Les icônes ([Tabler
+Icons](static/LICENSE-tabler-icons.txt), MIT) et la police [Kalam](static/fonts/LICENSE-kalam.txt)
+(SIL Open Font License) conservent leurs propres licences.

@@ -288,5 +288,6 @@ oguereko ita'ãnga aty tee, oñemoheñóiva upe comando voi rupive, iñe'ẽ có
 
 ## Licencia
 
-[MIT](LICENSE). Ta'ãngachu'i ([Tabler Icons](static/LICENSE-tabler-icons.txt), MIT) ha taity
+Software ijára mba'e añoite: opaite derécho oñeñongatu, ehecha [LICENSE](LICENSE). Ta'ãngachu'i
+([Tabler Icons](static/LICENSE-tabler-icons.txt), MIT) ha taity
 [Kalam](static/fonts/LICENSE-kalam.txt) (SIL Open Font License) oguereko ilicencia tee.

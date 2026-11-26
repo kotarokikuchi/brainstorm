@@ -288,6 +288,6 @@ node tests/e2e.mjs                  # сквозные тесты в headless Ch
 
 ## Лицензия
 
-[MIT](LICENSE). Значки ([Tabler Icons](static/LICENSE-tabler-icons.txt), MIT) и шрифт
-[Kalam](static/fonts/LICENSE-kalam.txt) (SIL Open Font License) распространяются под собственными
-лицензиями.
+Проприетарное программное обеспечение: все права защищены, см. [LICENSE](LICENSE). Значки ([Tabler
+Icons](static/LICENSE-tabler-icons.txt), MIT) и шрифт [Kalam](static/fonts/LICENSE-kalam.txt) (SIL
+Open Font License) распространяются под собственными лицензиями.

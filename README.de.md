@@ -293,5 +293,6 @@ Satz, erzeugt vom selben Befehl mit dem jeweiligen Sprachcode.
 
 ## Lizenz
 
-[MIT](LICENSE). Die Icons ([Tabler Icons](static/LICENSE-tabler-icons.txt), MIT) und die Schrift
+Proprietäre Software: alle Rechte vorbehalten, siehe [LICENSE](LICENSE). Die Icons ([Tabler
+Icons](static/LICENSE-tabler-icons.txt), MIT) und die Schrift
 [Kalam](static/fonts/LICENSE-kalam.txt) (SIL Open Font License) behalten ihre eigenen Lizenzen.
