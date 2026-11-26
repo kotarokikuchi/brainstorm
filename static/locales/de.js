@@ -377,11 +377,26 @@ export default {
   'skill.copy': 'Kopieren',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown kopiert',  // shown on the Copy button for a moment
   'skill.download': '.md herunterladen',  // link: downloads the skill as a .md file
+  'skill.ai.title': 'Das LLM fragen',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'skill.ai.using': 'Mit {llm}',  // the default LLM and its model, shown in the request
+  'skill.ai.placeholder': 'Was möchtest du in diesem Skill erstellen oder ändern?',  // empty request box
+  'skill.ai.hint': 'Das gesamte Markdown wird mit der Anfrage gesendet. Die Antwort ersetzt den Text; der bisherige bleibt im Versionsverlauf.',  // what happens to the text of the skill
+  'skill.ai.send': 'Senden',  // button
+  'skill.ai.cancel': 'Abbrechen',  // button
+  'skill.ai.working': 'Wird verarbeitet…',  // beside the spinner, while the LLM answers
+  'skill.ai.done': 'Text vom LLM aktualisiert',  // status after the answer became the text
+  'skill.ai.usage': 'Eingabe: {input} Tokens · Ausgabe: {output} Tokens',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.notConfigured': 'Es ist kein Standard-LLM eingerichtet.',  // no LLM marked as default in the settings
+  'skill.ai.noModel': 'Trage das Modell dieses LLM unter „{settings}“ ein.',  // {settings}: label of the Configure LLM menu item
+  'skill.ai.refused': 'Das LLM hat die Anfrage abgelehnt.',  // error
+  'skill.ai.truncated': 'Die Antwort kam abgeschnitten an. Der Text wurde nicht geändert.',  // error: the answer hit the size limit
+  'skill.ai.network': 'Das LLM ist nicht erreichbar.',  // error: no connection or timeout
+  'skill.ai.error': 'Das LLM hat einen Fehler gemeldet: {detail}',  // error reported by the provider
   'topbar.settings': 'Einstellungen',
   'topbar.settingsLlm': 'LLM einrichten',
   'topbar.settingsBackup': 'Backup einrichten (Object Storage)',
   'settings.llm.title': 'LLM einrichten',
-  'settings.llm.hint': 'API-Schlüssel für künftige Funktionen. Sie werden nur auf dem Server gespeichert: Nach dem Speichern sind nur noch die letzten Zeichen zu sehen, und ins Backup gelangen sie nie.',
+  'settings.llm.hint': 'API-Schlüssel für den Skill-Assistenten, der das als Standard markierte LLM aufruft. Sie werden nur auf dem Server gespeichert: Nach dem Speichern sind nur noch die letzten Zeichen zu sehen, und ins Backup gelangen sie nie.',
   'settings.llm.custom': 'Benutzerdefiniert (OpenAI-kompatibel)',
   'settings.llm.key': 'API-Schlüssel',
   'settings.llm.keyPlaceholder': 'Schlüssel einfügen',

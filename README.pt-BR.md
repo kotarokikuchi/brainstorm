@@ -75,6 +75,10 @@ de prompts e procedimentos.
   e um clique no preview leva o cursor à linha de origem.
 - **Copiar e baixar:** "Copiar" põe o Markdown na área de transferência e "Baixar .md" salva um
   arquivo com o nome do skill.
+- **Pedir à LLM:** o logo flutuante no canto inferior direito abre um pedido à LLM padrão das
+  configurações. O Markdown inteiro vai junto e a resposta substitui o texto; o texto anterior fica
+  no histórico de versões. O pedido mostra qual LLM e modelo vão responder e, depois, quantos tokens
+  entraram e saíram.
 - **Tags:** adicione tags em forma de chips; elas aparecem na lista e são encontradas pela busca.
 - **Versões:** além do histórico automático, "Salvar versão" guarda uma versão nomeada que nunca é
   descartada.
@@ -121,8 +125,9 @@ estado atual e é tudo ou nada. Detalhes em
 
 Guarda chaves de API da Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter ou de um servidor
 compatível com OpenAI, com um modelo padrão por provedor e um provedor padrão. As chaves ficam no
-servidor — a tela mostra só os últimos caracteres — e estão reservadas para funcionalidades
-futuras: por enquanto, nada no app chama um LLM.
+servidor — a tela mostra só os últimos caracteres — e são usadas pelo assistente dos skills, que
+envia os pedidos ao provedor padrão. A Anthropic tem um modelo padrão embutido; nos outros
+provedores é preciso informar o modelo.
 
 ### Login e idiomas
 
@@ -220,8 +225,9 @@ roda, as escritas esperam (respondem 503), e as abas abertas recarregam no final
 por uma versão mais nova do app é recusado.
 
 **Configurar LLM** guarda as chaves de API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter ou um
-servidor compatível com OpenAI) para funcionalidades futuras: elas ficam guardadas só no servidor,
-e a tela mostra apenas o final mascarado.
+servidor compatível com OpenAI) usadas pelo assistente dos skills: elas ficam guardadas só no
+servidor, e a tela mostra apenas o final mascarado. Um pedido ao assistente envia o texto inteiro do
+skill ao provedor padrão.
 
 Para manter os anexos diretamente em um disco externo, use `BRAINSTORM_FILES=/path/to/disk` (com
 Docker, veja o comentário no `docker-compose.yml`).
@@ -252,6 +258,7 @@ escutar em outro endereço sem login (como dentro do contêiner, que só publica
 ```bash
 python3 -m unittest test_app        # servidor
 python3 -m unittest test_backup     # cliente S3 (SigV4), backup e restauração contra um S3 falso
+python3 -m unittest test_llm        # pedidos à LLM, contra um provedor falso
 node --test tests/*.test.mjs        # lógica de mapas, quadros, skills e pastas
 node tests/e2e.mjs                  # ponta a ponta no Chrome headless (~4 min)
 ```

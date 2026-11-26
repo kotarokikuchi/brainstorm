@@ -87,6 +87,10 @@ procedimiento aty nde mba'éva.
   ypýpe, ha peteĩ clic jehecha ypýpe ogueraha cursor línea ypykuépe.
 - **Mbohasarã ha mboguejy:** "Mbohasarã" omoĩ Markdown portapapeles-pe ha "Mboguejy .md" oñongatu
   peteĩ marandurenda skill réra reheve.
+- **Ejerure LLM-pe:** logo ovevéva akatúa gotyo iguýpe oipe'a peteĩ jerure LLM ypyguápe. Markdown
+  tuichakue oho hendive ha ñembohovái omyengovia moñe'ẽrã; moñe'ẽrã mboyvegua opyta versión
+  rembiasakuépe. Jerure ohechauka mávapa LLM ha modelo ombohováita ha, upe rire, mboy token oike ha
+  osẽ.
 - **Teramoĩ:** embojuaju teramoĩ chip ramo; ojehechauka tysýipe ha ojejuhu jeheka rupive.
 - **Versionkuéra:** tembiasakue ijeheguíva ári, "Ñongatu versión" oñongatu peteĩ versión hérava
   araka'eve noñemboguéiva.
@@ -132,8 +136,9 @@ añoite: ñepyrũrã oñeñongatujey opa mba'e ag̃agua, ha ojejapopaite térã 
 
 Oñongatu API clave Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter térã mohendahavusu
 ojokupytýva OpenAI ndive peg̃uarã, peteĩ modelo ypygua proveedor ñavo ha peteĩ proveedor ypygua
-reheve. Umi clave opyta mohendahavusúpe — mba'erechaha ohechauka tai pahagua añoite — ha oĩ
-tembiapoite oútavape g̃uarã: ko tembiporu'i ndoiporúi gueteri mba'eveichagua LLM.
+reheve. Umi clave opyta mohendahavusúpe — mba'erechaha ohechauka tai pahagua añoite — ha oiporu
+skill pytyvõhára, omondóva ijerure proveedor ypyguápe. Anthropic oguereko peteĩ modelo ypygua; ambue
+proveedor-pe tekotevẽ ojehai modelo.
 
 ### Jeike ha ñe'ẽ
 
@@ -229,8 +234,9 @@ oñemboguevi); ñemyengovia ojejapopaite térã ndojejapói mba'eve, nomosẽi a
 Ñongatujey tembiporu'i versión ipyahuvévagui noñemoneĩri.
 
 **LLM ñemboheko** oñongatu API clave (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter térã
-mohendahavusu ojokupytýva OpenAI ndive) tembiapoite oútavape g̃uarã: oñeñongatu mohendahavusúpe
-añoite, ha mba'erechaha ohechauka ipaha añoite, ambue oñemokañy.
+mohendahavusu ojokupytýva OpenAI ndive) oiporúva skill pytyvõhára: oñeñongatu mohendahavusúpe
+añoite, ha mba'erechaha ohechauka ipaha añoite, ambue oñemokañy. Peteĩ jerure pytyvõhárape omondo
+skill moñe'ẽrã tuichakue proveedor ypyguápe.
 
 Eñongatu hag̃ua moirũha disco okapeguápe voi, eiporu `BRAINSTORM_FILES=/path/to/disk` (Docker
 ndive, ehecha je'erei oĩva `docker-compose.yml`-pe).
@@ -260,6 +266,7 @@ puerto `127.0.0.1`-pe añoite), emoĩ `BRAINSTORM_ALLOW_NO_LOGIN=1`.
 ```bash
 python3 -m unittest test_app        # mohendahavusu
 python3 -m unittest test_backup     # cliente S3 (SigV4), ñongatujey ha ñembojevy peteĩ S3 gua'u ndive
+python3 -m unittest test_llm        # jerure LLM-pe, peteĩ proveedor gua'u ndive
 node --test tests/*.test.mjs        # mapa, pizarra, skill ha ñongatuha lógica
 node tests/e2e.mjs                  # ñepyrũ guive paha peve Chrome headless-pe (~4 min)
 ```

@@ -15,6 +15,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
+import llm
 from backup import NAME_RE, Backup, BackupError, Busy, NotConfigured, clean_config, hint, text_ok
 from s3 import S3Error
 from store import ID_RE, Store, load_json, migrate_legacy, valid_doc, valid_folders
@@ -22,6 +23,7 @@ from store import ID_RE, Store, load_json, migrate_legacy, valid_doc, valid_fold
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 5_000_000
 MAX_LOGIN_BODY = 10_000
+MAX_LLM_PROMPT, MAX_LLM_CONTENT = 20_000, 1_000_000  # characters of the request and of the document sent to the LLM
 START = f"{os.getpid()}-{time.time()}"  # changes on every server start/restart
 MAX_FILE = 20_000_000
 HISTORY_INTERVAL = 120  # seconds between history snapshots (autosave writes on every edit)
@@ -217,6 +219,9 @@ class Handler(SimpleHTTPRequestHandler):
             return True
         if path == "/api/folders" and method in ("GET", "PUT"):
             self._folders(method)
+            return True
+        if path == "/api/llm" and method in ("GET", "POST"):
+            self._ask_llm(method)
             return True
         if path == "/api/maps" and method == "GET":
             self._send(200, self.server.store.list_docs())
@@ -508,6 +513,34 @@ class Handler(SimpleHTTPRequestHandler):
                     llm["default"] = pid
             store.set_setting("llm", llm)
         self._send(*((204, None) if body is None else (200, llm_view(pid, llm["providers"][pid], llm.get("default")))))
+
+    def _ask_llm(self, method):
+        # the skill assistant: the document and a request go to the default LLM; its key never leaves the server
+        settings = self.server.store.setting("llm") or {}
+        pid = settings.get("default")
+        cfg = settings.get("providers", {}).get(pid, {})
+        if not cfg.get("key"):
+            pid = None
+        if method == "GET":  # what the assistant will use, to show before asking
+            self._send(200, {"provider": pid, "model": llm.model_of(pid, cfg) if pid else ""})
+            return
+        responded, body = self._json(MAX_BODY)
+        if responded:
+            return
+        prompt, content = (body.get(k) for k in ("prompt", "content")) if isinstance(body, dict) else (None, None)
+        if not (isinstance(prompt, str) and isinstance(content, str) and prompt.strip()
+                and len(prompt) <= MAX_LLM_PROMPT and len(content) <= MAX_LLM_CONTENT):
+            self._send(400, {"error": "invalid request"})
+            return
+        if not pid:
+            self._send(409, {"error": "not-configured", "detail": ""})
+            return
+        try:
+            text, usage = llm.complete(pid, cfg, llm.SKILL_SYSTEM, llm.skill_message(content, prompt))
+        except llm.LLMError as e:
+            self._send({"no-model": 409, "network": 504}.get(e.code, 502), {"error": e.code, "detail": e.detail})
+            return
+        self._send(200, {"text": llm.unfence(text), "provider": pid, "model": llm.model_of(pid, cfg), "usage": usage})
 
     def _send(self, status, payload, headers=None):
         data = b"" if payload is None else json.dumps(payload, ensure_ascii=False).encode()

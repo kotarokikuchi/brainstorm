@@ -377,11 +377,26 @@ export default {
   'skill.copy': 'Copy',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown copied',  // shown on the Copy button for a moment
   'skill.download': 'Download .md',  // link: downloads the skill as a .md file
+  'skill.ai.title': 'Ask the LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'skill.ai.using': 'Using {llm}',  // the default LLM and its model, shown in the request
+  'skill.ai.placeholder': 'What do you want to create or change in this skill?',  // empty request box
+  'skill.ai.hint': 'The whole Markdown goes with the request. The answer replaces the text; the previous one stays in the version history.',  // what happens to the text of the skill
+  'skill.ai.send': 'Send',  // button
+  'skill.ai.cancel': 'Cancel',  // button
+  'skill.ai.working': 'Processing…',  // beside the spinner, while the LLM answers
+  'skill.ai.done': 'Text updated by the LLM',  // status after the answer became the text
+  'skill.ai.usage': 'Input: {input} tokens · Output: {output} tokens',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.notConfigured': 'No default LLM is configured.',  // no LLM marked as default in the settings
+  'skill.ai.noModel': 'Set the model of this LLM in "{settings}".',  // {settings}: label of the Configure LLM menu item
+  'skill.ai.refused': 'The LLM declined the request.',  // error
+  'skill.ai.truncated': 'The answer came back cut short. The text was not changed.',  // error: the answer hit the size limit
+  'skill.ai.network': 'Could not reach the LLM.',  // error: no connection or timeout
+  'skill.ai.error': 'The LLM returned an error: {detail}',  // error reported by the provider
   'topbar.settings': 'Settings',
   'topbar.settingsLlm': 'Configure LLM',
   'topbar.settingsBackup': 'Configure backup (Object Storage)',
   'settings.llm.title': 'Configure LLM',
-  'settings.llm.hint': 'API keys for future features. They are stored only on the server: once saved, only the last characters are shown, and they never go into the backup.',
+  'settings.llm.hint': 'API keys used by the skill assistant, which calls the LLM marked as default. They are stored only on the server: once saved, only the last characters are shown, and they never go into the backup.',
   'settings.llm.custom': 'Custom (OpenAI-compatible)',
   'settings.llm.key': 'API key',
   'settings.llm.keyPlaceholder': 'Paste the key',

@@ -378,11 +378,26 @@ export default {
   'skill.copy': 'Mbohasarã',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown oñembohasáma',  // shown on the Copy button for a moment
   'skill.download': 'Mboguejy .md',  // link: downloads the skill as a .md file
+  'skill.ai.title': 'Ejerure LLM-pe',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'skill.ai.using': 'Ojeporu {llm}',  // the default LLM and its model, shown in the request
+  'skill.ai.placeholder': 'Mba\'épa remoheñóise térã remoambuese ko skill-pe?',  // empty request box
+  'skill.ai.hint': 'Markdown tuichakue oho jerure ndive. Ñembohovái omyengovia moñe\'ẽrã; upe mboyvegua opyta versión rembiasakuépe.',  // what happens to the text of the skill
+  'skill.ai.send': 'Mondo',  // button
+  'skill.ai.cancel': 'Heja',  // button
+  'skill.ai.working': 'Oñemba\'apo hína…',  // beside the spinner, while the LLM answers
+  'skill.ai.done': 'LLM ombopyahu moñe\'ẽrã',  // status after the answer became the text
+  'skill.ai.usage': 'Jeike: {input} token · Ñesẽ: {output} token',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.notConfigured': 'Ndaipóri LLM ypygua oñemboheko\'akue.',  // no LLM marked as default in the settings
+  'skill.ai.noModel': 'Emoĩ ko LLM modelo "{settings}"-pe.',  // {settings}: label of the Configure LLM menu item
+  'skill.ai.refused': 'LLM ombotove jerure.',  // error
+  'skill.ai.truncated': 'Ñembohovái oguahẽ oñekytĩ. Moñe\'ẽrã noñemoambuéi.',  // error: the answer hit the size limit
+  'skill.ai.network': 'Ndaikatúi oñeñe\'ẽ LLM ndive.',  // error: no connection or timeout
+  'skill.ai.error': 'LLM ome\'ẽ peteĩ jejavy: {detail}',  // error reported by the provider
   'topbar.settings': 'Ñemboheko',
   'topbar.settingsLlm': 'LLM ñemboheko',
   'topbar.settingsBackup': 'Ñongatujey ñemboheko (Object Storage)',
   'settings.llm.title': 'LLM ñemboheko',
-  'settings.llm.hint': 'API clave tembiapoite oútavape g̃uarã. Oñeñongatu mohendahavusúpe añoite: oñeñongatu rire, ojehechauka tai pahagua añoite, ha araka\'eve ndoikéi ñongatujeýpe.',
+  'settings.llm.hint': 'API clave oiporúva skill pytyvõhára, ohenóiva LLM ypygua. Oñeñongatu mohendahavusúpe añoite: oñeñongatu rire, ojehechauka tai pahagua añoite, ha araka\'eve ndoikéi ñongatujeýpe.',
   'settings.llm.custom': 'Mboavapyre (ojokupytýva OpenAI ndive)',
   'settings.llm.key': 'API clave',
   'settings.llm.keyPlaceholder': 'Emboja clave',

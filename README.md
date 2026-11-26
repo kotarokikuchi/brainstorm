@@ -75,6 +75,10 @@ prompts and procedures.
   in the preview, and a click on the preview takes the cursor to its source line.
 - **Copy and download:** "Copy" puts the Markdown on the clipboard and "Download .md" saves it as a
   file named after the skill.
+- **Ask the LLM:** the logo floating in the bottom right corner opens a request to the default LLM
+  of the settings. The whole Markdown goes with it and the answer replaces the text; the previous
+  text stays in the version history. The request shows which LLM and model will answer, and
+  afterwards how many tokens went in and out.
 - **Tags:** add tags as chips; they show in the list and are found by the search.
 - **Versions:** on top of the automatic history, "Save version" stores a named version that is
   never pruned.
@@ -118,9 +122,10 @@ first and is all or nothing. Details in [Automatic backup to Wasabi](#automatic-
 ![LLM settings: one card per provider, with the default one highlighted](screenshots/settings-llm.png)
 
 Stores API keys for Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter or an OpenAI-compatible
-server, with a default model per provider and one default provider. The keys stay on the server
-— the screen only shows their last characters — and are reserved for future features: nothing in
-the app calls an LLM yet.
+server, with a default model per provider and one default provider. The keys stay on the server —
+the screen only shows their last characters — and are used by the skill assistant, which sends its
+requests to the default provider. Anthropic has a built-in default model; the other providers need
+the model typed in.
 
 ### Login and languages
 
@@ -214,8 +219,9 @@ all or nothing, signs nobody out and keeps the settings; while it runs, writes w
 503), and open tabs reload at the end. A backup from a newer version of the app is refused.
 
 **Configure LLM** holds the API keys (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter or an
-OpenAI-compatible server) for future features: they are stored only on the server, and the screen
-shows just the masked ending.
+OpenAI-compatible server) used by the skill assistant: they are stored only on the server, and the
+screen shows just the masked ending. A request to the assistant sends the skill's whole text to the
+default provider.
 
 To keep attachments directly on an external disk, use `BRAINSTORM_FILES=/path/to/disk` (with
 Docker, see the comment in `docker-compose.yml`).
@@ -245,6 +251,7 @@ port on `127.0.0.1`), set `BRAINSTORM_ALLOW_NO_LOGIN=1`.
 ```bash
 python3 -m unittest test_app        # server
 python3 -m unittest test_backup     # S3 client (SigV4), backup and restore against a fake S3
+python3 -m unittest test_llm        # LLM requests, against a fake provider
 node --test tests/*.test.mjs        # logic for maps, boards, skills and folders
 node tests/e2e.mjs                  # end to end in headless Chrome (~4 min)
 ```
