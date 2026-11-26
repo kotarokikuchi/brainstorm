@@ -133,11 +133,13 @@ Las notas son adhesivos para lo que no necesita un mapa: una idea, una lista de 
 recordar.
 
 - **Muro:** cada nota es una tarjeta de color; las fijadas van primero. La búsqueda mira títulos,
-  textos, elementos y etiquetas, y una etiqueta filtra el muro.
+  textos, elementos y etiquetas, y una etiqueta filtra el muro. Arrastra una nota sobre otra para
+  reorganizar el muro, que ocupa todo el ancho de la ventana.
 - **Texto o lista:** una nota es texto libre o una lista de elementos para marcar, y cambia entre
   ambos; un elemento se puede marcar en la propia tarjeta.
 - **Color, fijar, etiquetas e imagen:** once colores, una chincheta para mantener la nota arriba,
-  etiquetas y una imagen por nota.
+  etiquetas y una imagen por nota. Una imagen del portapapeles se puede pegar directamente en la
+  nota.
 - **Recordatorio:** hoy más tarde, mañana, la próxima semana o una fecha y hora; el aviso aparece
   mientras Brainstorm está abierto en el navegador.
 - **Como cualquier documento:** las notas viven en carpetas, aparecen en la lista y en la búsqueda,

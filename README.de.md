@@ -135,11 +135,12 @@ Notizen sind Klebezettel für alles, was keine Mindmap braucht: ein Gedanke, ein
 etwas zum Merken.
 
 - **Wand:** Jede Notiz ist ein farbiger Zettel; angepinnte stehen vorn. Die Suche durchsucht Titel,
-  Texte, Einträge und Tags, und ein Tag filtert die Wand.
+  Texte, Einträge und Tags, und ein Tag filtert die Wand. Ziehe eine Notiz auf eine andere, um die
+  Wand neu zu ordnen; sie nutzt die ganze Fensterbreite.
 - **Text oder Liste:** Eine Notiz ist freier Text oder eine Liste zum Abhaken und wechselt zwischen
   beidem; ein Eintrag lässt sich direkt auf dem Zettel abhaken.
 - **Farbe, Pin, Tags und Bild:** elf Farben, ein Pin, der die Notiz oben hält, Tags und ein Bild pro
-  Notiz.
+  Notiz. Ein Bild aus der Zwischenablage lässt sich direkt in die Notiz einfügen.
 - **Erinnerung:** später heute, morgen, nächste Woche oder zu Datum und Uhrzeit; der Hinweis
   erscheint, solange Brainstorm im Browser geöffnet ist.
 - **Wie jedes Dokument:** Notizen liegen in Ordnern, erscheinen in Liste und Suche, wandern in den
