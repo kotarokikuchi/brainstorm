@@ -384,7 +384,6 @@ export default {
   'topbar.notes': 'ノート',  // top menu and title of the wall of notes
   'topbar.listNotes': 'ノートを一覧表示',
   'list.newNote': '新しいノート',
-  'list.newNoteList': '新しいリスト',  // button: a new note that starts as a list of items to tick
   'list.createNoteError': 'ノートを作成できませんでした。',
   'doc.trashConfirmNote': 'ノート「{title}」をゴミ箱に移動しますか？',
   'notes.search': 'ノートを検索',

@@ -384,7 +384,6 @@ export default {
   'topbar.notes': 'Notizen',  // top menu and title of the wall of notes
   'topbar.listNotes': 'Notizen auflisten',
   'list.newNote': 'Neue Notiz',
-  'list.newNoteList': 'Neue Liste',  // button: a new note that starts as a list of items to tick
   'list.createNoteError': 'Die Notiz konnte nicht erstellt werden.',
   'doc.trashConfirmNote': 'Die Notiz „{title}“ in den Papierkorb verschieben?',
   'notes.search': 'Notizen durchsuchen',

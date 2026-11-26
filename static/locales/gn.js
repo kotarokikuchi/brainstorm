@@ -385,7 +385,6 @@ export default {
   'topbar.notes': 'Nota',  // top menu and title of the wall of notes
   'topbar.listNotes': 'Nota tysýi',
   'list.newNote': 'Nota pyahu',
-  'list.newNoteList': 'Tysýi pyahu',  // button: a new note that starts as a list of items to tick
   'list.createNoteError': 'Ndaikatúi oñemoheñói nota.',
   'doc.trashConfirmNote': 'Emongu\'e nota "{title}" yty rendápe?',
   'notes.search': 'Eheka notakuérape',

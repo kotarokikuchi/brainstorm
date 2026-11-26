@@ -384,7 +384,6 @@ export default {
   'topbar.notes': 'Notes',  // top menu and title of the wall of notes
   'topbar.listNotes': 'List notes',
   'list.newNote': 'New note',
-  'list.newNoteList': 'New list',  // button: a new note that starts as a list of items to tick
   'list.createNoteError': 'Could not create the note.',
   'doc.trashConfirmNote': 'Move the note "{title}" to the trash?',
   'notes.search': 'Search the notes',

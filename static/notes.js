@@ -335,8 +335,7 @@ function bindWall() {
       if (e.key === 'Enter' && e.target.classList.contains('note-card')) location.hash = `#/note/${e.target.dataset.id}`;
     });
   }
-  $('#notes-new').onclick = () => deps.create(false);
-  $('#notes-new-list').onclick = () => deps.create(true);
+  $('#notes-new').onclick = () => deps.create();
 }
 let wallBound = false;
 export function initWall() { if (!wallBound) { wallBound = true; bindWall(); } }
