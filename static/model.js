@@ -765,8 +765,8 @@ const aiTopic = (map, name, ids) => {
 const aiText = (v, limit = AI_TEXT) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, limit) : '');
 
 // How many existing topics an answer would change (rename, restyle, move) and delete, branches included: asked
-// about before anything is applied. Giving a name to the centre of a map that still has one of the placeholder
-// names does not count: nothing a person wrote is replaced.
+// about before anything is applied. Naming or styling the centre of a map that still has one of the placeholder
+// names does not count: it is what a request to build a new map does first, and nothing a person wrote is replaced.
 export function aiChanges(map, ops, ids, placeholders = []) {
   const changed = new Set(), deleted = new Set();
   const all = (n) => { deleted.add(n.id); n.children.forEach(all); };
@@ -774,7 +774,7 @@ export function aiChanges(map, ops, ids, placeholders = []) {
     const hit = ['update', 'move', 'delete'].includes(op?.op) ? aiTopic(map, op.id, ids) : null;
     if (!hit) continue;
     if (op.op === 'delete') { if (hit.parent) all(hit.node); continue; }
-    const naming = op.op === 'update' && !hit.parent && placeholders.includes(hit.node.text) && Object.keys(op).every(k => ['op', 'id', 'text'].includes(k));
+    const naming = op.op === 'update' && !hit.parent && placeholders.includes(hit.node.text);
     if (!naming) changed.add(hit.node.id);
   }
   for (const id of deleted) changed.delete(id);
