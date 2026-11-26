@@ -87,6 +87,8 @@ export default {
   'history.empty': 'Предыдущих версий пока нет.',
   'history.entryOne': '{title} · тем: 1',  // version with a single topic
   'history.entryMany': '{title} · тем: {n}',  // {n}: number of topics (0 or more than 1)
+  'history.elementOne': '{title} · элементов: 1',  // version of a board with a single element
+  'history.elementMany': '{title} · элементов: {n}',  // {n}: number of elements of the board (0 or more than 1)
   'history.restoreConfirm': 'Восстановить эту версию? (Ctrl+Z — отменить)',
   'history.loadError': 'Не удалось загрузить эту версию.',
 

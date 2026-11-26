@@ -87,6 +87,8 @@ export default {
   'history.empty': 'Noch keine früheren Versionen.',
   'history.entryOne': '{title} · 1 Thema',  // version with a single topic
   'history.entryMany': '{title} · {n} Themen',  // {n}: number of topics (0 or more than 1)
+  'history.elementOne': '{title} · 1 Element',  // version of a board with a single element
+  'history.elementMany': '{title} · {n} Elemente',  // {n}: number of elements of the board (0 or more than 1)
   'history.restoreConfirm': 'Diese Version wiederherstellen? (Rückgängig mit Ctrl+Z)',
   'history.loadError': 'Diese Version konnte nicht geladen werden.',
 

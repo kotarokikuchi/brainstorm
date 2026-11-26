@@ -35,9 +35,7 @@ button.primary { background: var(--accent); border-color: var(--accent); color: 
 
 body:not([data-view="editor"]) #editor-view, body:not([data-view="list"]) #list-view, body:not([data-view="board"]) #board-view, body:not([data-view="skill"]) #skill-view, body:not([data-view="settings"]) #settings-view { display: none; }
 /* on a board, the mind-map controls do not apply */
-body[data-view="board"] #present-btn, body[data-view="board"] #history-btn,
-body[data-view="board"] #export-menu [data-export="md"], body[data-view="board"] #export-menu [data-export="pdf"],
-body[data-view="board"] #undo, body[data-view="board"] #redo { display: none; }
+body[data-view="board"] #export-menu [data-export="md"], body[data-view="board"] #export-menu [data-export="pdf"] { display: none; }
 /* in a skill, text only: no present, history, export or map undo */
 body[data-view="skill"] #present-btn, body[data-view="skill"] #history-btn, body[data-view="skill"] #export-btn,
 body[data-view="skill"] #undo, body[data-view="skill"] #redo { display: none; }
@@ -304,6 +302,12 @@ body.outline-mode #canvas { display: none; }
 body.presenting .topbar, body.presenting #dock, body.presenting #focus-bar, body.presenting #toolbar,
 body.presenting .adder, body.presenting #hints, body.presenting .resize-handle { display: none !important; }
 body.presenting #editor-view { height: 100vh; }
+/* a board being presented: the drawing alone, and a way out */
+body.presenting #board-view { height: 100vh; }
+body.presenting :is(#board-tools, #board-props, #board-bottom, #board-help, #board-more, .ai-btn, .ai-usage, #board-view .sel-item, #board-view .handle) { display: none !important; }
+#board-present-exit { position: absolute; right: 16px; top: 16px; padding: 6px; opacity: .55; }
+#board-present-exit:hover { opacity: 1; }
+#board-present-exit[hidden] { display: none; }
 body.presenting #canvas { cursor: default; }
 #present-bar { left: 50%; bottom: 18px; transform: translateX(-50%); }
 #present-count { min-width: 64px; text-align: center; font-weight: 600; font-variant-numeric: tabular-nums; }
