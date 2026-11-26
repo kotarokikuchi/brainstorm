@@ -267,7 +267,7 @@ python3 -m unittest test_app        # сервер
 python3 -m unittest test_backup     # клиент S3 (SigV4), резервные копии и восстановление на поддельном S3
 python3 -m unittest test_llm        # запросы к LLM на поддельном провайдере
 node --test tests/*.test.mjs        # логика карт, досок, навыков и папок
-node tests/e2e.mjs                  # сквозные тесты в headless Chrome (~4 мин)
+node tests/e2e.mjs                  # сквозные тесты в headless Chrome (~1,5 мин, пять частей параллельно)
 ```
 
 Для тестов на Node нужен Node 22 или новее; для `e2e` также нужен `google-chrome` в PATH.

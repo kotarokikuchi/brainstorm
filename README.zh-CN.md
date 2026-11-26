@@ -181,7 +181,7 @@ python3 -m unittest test_app        # 服务器
 python3 -m unittest test_backup     # S3 客户端（SigV4），以及针对模拟 S3 的备份和恢复
 python3 -m unittest test_llm        # 向 LLM 发出的请求（针对模拟提供商）
 node --test tests/*.test.mjs        # 导图、白板、技能和文件夹的逻辑
-node tests/e2e.mjs                  # 在无头 Chrome 中进行端到端测试（约 4 分钟）
+node tests/e2e.mjs                  # 在无头 Chrome 中进行端到端测试（约 1.5 分钟，五个部分并行）
 ```
 
 Node 测试需要 Node 22 或更高版本；`e2e` 还要求 `google-chrome` 在 PATH 中。

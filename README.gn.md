@@ -268,7 +268,7 @@ python3 -m unittest test_app        # mohendahavusu
 python3 -m unittest test_backup     # cliente S3 (SigV4), ñongatujey ha ñembojevy peteĩ S3 gua'u ndive
 python3 -m unittest test_llm        # jerure LLM-pe, peteĩ proveedor gua'u ndive
 node --test tests/*.test.mjs        # mapa, pizarra, skill ha ñongatuha lógica
-node tests/e2e.mjs                  # ñepyrũ guive paha peve Chrome headless-pe (~4 min)
+node tests/e2e.mjs                  # ñepyrũ guive paha peve Chrome headless-pe (~1,5 min, po pehẽngue oñondive)
 ```
 
 Node test oikotevẽ Node 22 térã ipyahuvéva; `e2e` oikotevẽ avei `google-chrome` PATH-pe.

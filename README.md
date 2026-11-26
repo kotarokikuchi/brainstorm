@@ -253,7 +253,7 @@ python3 -m unittest test_app        # server
 python3 -m unittest test_backup     # S3 client (SigV4), backup and restore against a fake S3
 python3 -m unittest test_llm        # LLM requests, against a fake provider
 node --test tests/*.test.mjs        # logic for maps, boards, skills and folders
-node tests/e2e.mjs                  # end to end in headless Chrome (~4 min)
+node tests/e2e.mjs                  # end to end in headless Chrome (~1.5 min, five parts side by side)
 ```
 
 The Node tests need Node 22 or newer; the `e2e` also needs `google-chrome` on the PATH.
