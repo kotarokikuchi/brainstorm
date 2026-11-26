@@ -386,6 +386,7 @@ export default {
   'skill.ai.working': 'Wird verarbeitet…',  // beside the spinner, while the LLM answers
   'skill.ai.done': 'Text vom LLM aktualisiert',  // status after the answer became the text
   'skill.ai.usage': 'Eingabe: {input} Tokens · Ausgabe: {output} Tokens',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.cleaned': '{n} versteckte Zeichen aus der Antwort entfernt',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
   'skill.ai.notConfigured': 'Es ist kein Standard-LLM eingerichtet.',  // no LLM marked as default in the settings
   'skill.ai.noModel': 'Trage das Modell dieses LLM unter „{settings}“ ein.',  // {settings}: label of the Configure LLM menu item
   'skill.ai.refused': 'Das LLM hat die Anfrage abgelehnt.',  // error

@@ -387,6 +387,7 @@ export default {
   'skill.ai.working': 'Oñemba\'apo hína…',  // beside the spinner, while the LLM answers
   'skill.ai.done': 'LLM ombopyahu moñe\'ẽrã',  // status after the answer became the text
   'skill.ai.usage': 'Jeike: {input} token · Ñesẽ: {output} token',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.cleaned': '{n} tai kañymby oñeguenohẽ ñembohováigui',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
   'skill.ai.notConfigured': 'Ndaipóri LLM ypygua oñemboheko\'akue.',  // no LLM marked as default in the settings
   'skill.ai.noModel': 'Emoĩ ko LLM modelo "{settings}"-pe.',  // {settings}: label of the Configure LLM menu item
   'skill.ai.refused': 'LLM ombotove jerure.',  // error

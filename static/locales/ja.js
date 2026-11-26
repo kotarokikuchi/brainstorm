@@ -386,6 +386,7 @@ export default {
   'skill.ai.working': '処理中…',  // beside the spinner, while the LLM answers
   'skill.ai.done': 'LLMがテキストを更新しました',  // status after the answer became the text
   'skill.ai.usage': '入力: {input} トークン · 出力: {output} トークン',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.cleaned': '回答から非表示の文字を {n} 個削除しました',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
   'skill.ai.notConfigured': '既定のLLMが設定されていません。',  // no LLM marked as default in the settings
   'skill.ai.noModel': '「{settings}」でこのLLMのモデルを指定してください。',  // {settings}: label of the Configure LLM menu item
   'skill.ai.refused': 'LLMが依頼を拒否しました。',  // error

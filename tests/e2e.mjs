@@ -1754,7 +1754,7 @@ assert.deepEqual(await ev(`(async () => { const a = document.querySelector('#ski
 await sleep(1600);
 assert.equal(await ev(`document.querySelector('#skill-copy').textContent`), 'Copiar', 'the Copy button goes back to its label');
 // assistant: the floating logo opens a request to the default LLM (here, a fake OpenAI-compatible provider)
-const llmSeen = []; let llmAnswer = [200, { choices: [{ finish_reason: 'stop', message: { content: '# FEITO\n\n**OI**\n' } }], usage: { prompt_tokens: 1234, completion_tokens: 56 } }];
+const llmSeen = []; let llmAnswer = [200, { choices: [{ finish_reason: 'stop', message: { content: '# FEITO\u202e\n\n**OI**\u{E0041}\n' } }], usage: { prompt_tokens: 1234, completion_tokens: 56 } }];
 const fakeLlm = createServer((req, res) => { let raw = ''; req.on('data', c => raw += c); req.on('end', () => {
   llmSeen.push({ url: req.url, auth: req.headers.authorization, body: JSON.parse(raw) });
   setTimeout(() => { res.writeHead(llmAnswer[0], { 'Content-Type': 'application/json' }); res.end(JSON.stringify(llmAnswer[1])); }, 1200); }); });
@@ -1776,9 +1776,9 @@ assert.deepEqual(await aiState(), { open: true, llm: 'Usando Personalizado (comp
 assert.equal(await ev(`getComputedStyle(document.querySelector('#skill-ai-busy .spinner')).animationName`), 'spin');
 await sleep(2500);
 assert.deepEqual(await ev(`[document.querySelector('#skill-ai').open, document.querySelector('#skill-text').value, document.querySelector('#skill-preview h1')?.textContent]`), [false, '# FEITO\n\n**OI**\n', 'FEITO'], 'the answer becomes the Markdown');
-assert.deepEqual(await ev(`[document.querySelector('#skill-ai-usage').offsetParent !== null, document.querySelector('#skill-ai-usage').textContent]`), [true, 'Entrada: 1.234 tokens · Saída: 56 tokens'], 'the cost of the request shows beside the logo');
+assert.deepEqual(await ev(`[document.querySelector('#skill-ai-usage').offsetParent !== null, document.querySelector('#skill-ai-usage').textContent]`), [true, 'Entrada: 1.234 tokens · Saída: 56 tokens · 2 caracteres ocultos removidos da resposta'], 'the cost of the request shows beside the logo, and so do the hidden characters taken out of the answer');
 assert.deepEqual([llmSeen[0].url, llmSeen[0].auth, llmSeen[0].body.model], ['/v1/chat/completions', 'Bearer sk-fake-e2e-0000', 'fake-1']);
-assert.ok(llmSeen[0].body.messages[1].content.includes('<document>\n**oi**\n</document>') && llmSeen[0].body.messages[1].content.includes('deixe em maiúsculas'), 'the whole Markdown goes with the request');
+assert.match(llmSeen[0].body.messages[1].content, /<document-([0-9a-f]{16})>\n\*\*oi\*\*\n<\/document-\1>\n\n<request-\1>\ndeixe em maiúsculas\n<\/request-\1>$/, 'the whole Markdown goes with the request, between tags with a random id');
 await sleep(1200);
 const aiHist = await ev(`fetch('/api/maps/${skId}/history').then(r => r.json()).then(l => Promise.all(l.map(h => fetch('/api/maps/${skId}/history/' + h.version).then(r => r.json())))).then(l => l.map(b => b.content))`);
 assert.ok(aiHist.includes('**oi**'), 'the text from before the answer went to the history');
