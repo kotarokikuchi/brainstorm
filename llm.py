@@ -37,11 +37,27 @@ def skill_message(content, prompt, tag=None):
             f"<request-{tag}>\n{prompt}\n</request-{tag}>")
 
 
-# What an answer must not bring into a skill, which another LLM will read: control characters (tab and line break
-# stay), lone surrogates, the bidirectional overrides and isolates that reorder what is shown, and the Unicode tag
-# characters, invisible on screen but read by a model. The three flags written with tag characters are kept.
-_HIDDEN = re.compile("(\U0001F3F4[\U000E0061-\U000E007A]{2,7}\U000E007F)"
-                     "|[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\ud800-\udfff\u202a-\u202e\u2066-\u2069\U000E0000-\U000E007F]")
+# What an answer must not bring into a skill, which another LLM will read: text that does not show on screen.
+_TAGS = "".maketrans({c: chr(0xE0000 + ord(c)) for c in "abcdefghijklmnopqrstuvwxyz"})
+# the only legitimate use of Unicode tag characters: the flags of England, Scotland and Wales, letter by letter
+_FLAGS = "|".join("\U0001F3F4" + region.translate(_TAGS) + "\U000E007F" for region in ("gbeng", "gbsct", "gbwls"))
+_HIDDEN = re.compile(
+    f"({_FLAGS})|["
+    "\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f"      # control characters (tab and line break stay)
+    "\ud800-\udfff"                            # lone surrogates: they do not encode to UTF-8
+    "­͏؜ᅟᅠ឴឵᠋-᠏ㅤﾠ"  # soft hyphen, fillers and joiners with no width
+    "​‎‏‪-‮⁠-⁯﻿"  # zero width space, direction marks, overrides and isolates
+    "︀-︎￰-￻"               # variation selectors (U+FE0F is judged below) and annotation marks
+    "-\U000F0000-\U0010FFFF"       # private use: no agreed meaning, nothing to show
+    "\U0001D173-\U0001D17A\U000E0000-\U000E0FFF"  # musical format marks, tag characters, more variation selectors
+    "]")
+# Three invisible characters have real uses, so they stay only where that use is plausible:
+# U+FE0F (emoji style) right after a visible character, once; the zero width joiner and non-joiner only between
+# two characters outside ASCII (emoji sequences, Persian, Indic scripts). Anywhere else they could only carry bits.
+_MISPLACED = re.compile(
+    "(?<![^\\s️‌‍])️"
+    "|[‌‍](?![^\x00-\x7f\\s‌‍️])"
+    "|(?<![^\x00-\x7f\\s‌‍])[‌‍]")
 
 
 def clean(text):
@@ -54,7 +70,10 @@ def clean(text):
             return m.group(1)
         removed += 1
         return ""
-    return _HIDDEN.sub(drop, text.replace("\r\n", "\n").replace("\r", "\n")), removed
+    for odd in ("\r\n", "\r", " ", " "):
+        text = text.replace(odd, "\n")
+    text, misplaced = _MISPLACED.subn("", _HIDDEN.sub(drop, text))
+    return text, removed + misplaced
 
 
 class LLMError(Exception):
