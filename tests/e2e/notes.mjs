@@ -140,6 +140,30 @@ assert.deepEqual(await ev(`[...document.querySelectorAll('.note-card strong')].m
 await ev(`document.querySelector('.note-card-pin').click()`); await sleep(1500);
 assert.equal((await noteDoc(id)).pinned, false, 'the pin of the card unpins the note');
 
+// arranging the wall: a note dragged onto another takes its place, and the order is kept (saved beside the folders)
+await ev(`document.querySelector('#notes-tags button').click()`); await sleep(300);  // back to every tag
+const wallIds = () => ev(`[...document.querySelectorAll('#notes-others .note-card')].map(c => c.dataset.id)`);
+const before = await wallIds();
+assert.deepEqual([...before].sort(), [id, id2].sort(), 'two notes in the same group');
+await ev(`(() => {
+  const [a, b] = document.querySelectorAll('#notes-others .note-card'), dt = new DataTransfer();
+  const fire = (el, type) => el.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
+  fire(a, 'dragstart'); fire(b, 'dragover'); fire(b, 'drop'); fire(a, 'dragend');
+})()`); await sleep(1200);
+assert.deepEqual(await wallIds(), [before[1], before[0]], 'the dragged note took the place of the other');
+assert.deepEqual((await (await fetch(BASE + '/api/folders')).json()).order, [before[1], before[0]], 'the order is saved on the server');
+await ev(`location.reload()`); await sleep(2500);
+assert.deepEqual(await wallIds(), [before[1], before[0]], 'and it is still there after a reload');
+assert.equal(await ev(`document.querySelector('#notes-view').getBoundingClientRect().width >= innerWidth - 40`), true, 'the wall takes the whole width of the window');
+
+// a click on the empty space around an open note goes back to the wall; a click on the note does not
+await ev(`location.hash = '#/note/${id}'`); await sleep(1500);
+const press = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); e.click(); })()`);
+await press('#note-sheet'); await sleep(400);
+assert.equal(await view(), 'note', 'a click on the note keeps it open');
+await press('#note-view'); await sleep(1200);
+assert.deepEqual([await ev(`location.hash`), await view()], ['#/notes', 'notes'], 'a click outside the note goes back to the wall');
+
 // notes are documents: they show in the list, the search finds them, and the trash takes them
 await ev(`location.hash = '#/'`); await sleep(1200);
 assert.deepEqual(await ev(`[...document.querySelectorAll('#maps li.note a')].map(a => [a.getAttribute('href'), a.childNodes[1].textContent])`).then(l => l.sort()),

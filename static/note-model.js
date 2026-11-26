@@ -48,8 +48,22 @@ export function noteMarkdown(note) {
 // ---- the wall: cards as the document list brings them ({id, title, updated, tags, text, items, pinned, ...}) ----
 const fold = (s) => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();  // accent-insensitive, case-insensitive
 
-// pinned first; inside each group, the most recently changed first
-export const sortNotes = (cards) => [...cards].sort((a, b) => (b.pinned === true) - (a.pinned === true) || String(b.updated).localeCompare(String(a.updated)));
+// pinned first; inside each group, the order the notes were arranged in (order: ids, as saved beside the folders).
+// A note that was never arranged comes before the arranged ones, the most recently changed first.
+export function sortNotes(cards, order = []) {
+  const rank = new Map(order.map((id, i) => [id, i]));
+  const at = (c) => rank.get(c.id) ?? -1;
+  return [...cards].sort((a, b) => (b.pinned === true) - (a.pinned === true) || at(a) - at(b) || String(b.updated).localeCompare(String(a.updated)));
+}
+
+// ids with one note dropped on another: it takes the place of the target, which moves away from where the note came
+export function moveNote(ids, id, target) {
+  const from = ids.indexOf(id), to = ids.indexOf(target);
+  if (from < 0 || to < 0 || from === to) return ids;
+  const out = ids.filter(i => i !== id);
+  out.splice(to, 0, id);
+  return out;
+}
 
 // cards that have the tag (when one is chosen) and every word of the search, in the title, the text, an item or a tag
 export function filterNotes(cards, query = '', tag = null) {

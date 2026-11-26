@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  newNote, newItem, normalizeNote, noteColor, toList, toText, progress, noteMarkdown, sortNotes, filterNotes, allTags,
+  newNote, newItem, normalizeNote, noteColor, toList, toText, progress, noteMarkdown, sortNotes, moveNote, filterNotes, allTags,
   stamp, isStamp, isDue, remindPresets, dueReminders, NOTE_COLORS,
 } from '../static/note-model.js';
 
@@ -77,4 +77,14 @@ test('reminders: stamps, presets and what is due', () => {
     { id: 'd', type: 'skill', remind: '2026-11-20T08:00' }, { id: 'e', type: 'note' }];
   assert.deepEqual(dueReminders(cards, thu, { c: '2026-11-20T08:00' }).map(c => c.id), ['a'], 'due, of a note, and not shown yet');
   assert.deepEqual(dueReminders(cards, thu, { c: '2026-11-19T08:00' }).map(c => c.id), ['a', 'c'], 'a reminder that was changed is shown again');
+});
+
+test('the wall keeps the order the notes were arranged in', () => {
+  const cards = [{ id: 'a', updated: '1' }, { id: 'b', updated: '3', pinned: true }, { id: 'c', updated: '2' }, { id: 'd', updated: '4' }];
+  assert.deepEqual(sortNotes(cards, ['c', 'a', 'b']).map(c => c.id), ['b', 'd', 'c', 'a'], 'pinned first, then the never arranged, then the saved order');
+  assert.deepEqual(moveNote(['a', 'b', 'c', 'd'], 'a', 'c'), ['b', 'c', 'a', 'd'], 'forward: lands where the target was');
+  assert.deepEqual(moveNote(['a', 'b', 'c', 'd'], 'd', 'b'), ['a', 'd', 'b', 'c'], 'backward: lands where the target was');
+  const same = ['a', 'b'];
+  assert.equal(moveNote(same, 'a', 'a'), same);
+  assert.equal(moveNote(same, 'a', 'x'), same, 'an unknown target changes nothing');
 });
