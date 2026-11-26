@@ -651,6 +651,8 @@ body[data-view="note"] #present-btn, body[data-view="note"] #export-menu [data-e
 #note-remind label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
 #note-remind input { padding: 6px 8px; border: 1px solid var(--line); border-radius: 8px; font: inherit; color: var(--ink); }
 .note-remind-actions { display: flex; justify-content: flex-end; gap: 8px; }
+#note-remind .note-remind-actions button { border: 1px solid var(--line); background: #fff; padding: 6px 14px; }
+#note-remind #note-remind-set, #note-remind #note-remind-set:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
 #note-remind .muted { line-height: 1.4; }
 #note-toasts { position: fixed; left: 16px; bottom: 16px; z-index: 30; display: flex; flex-direction: column; gap: 8px; }
 .note-toast { position: static; padding: 8px 8px 8px 14px; gap: 10px; font-size: 14px; }
