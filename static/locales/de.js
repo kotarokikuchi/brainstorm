@@ -392,6 +392,7 @@ export default {
   'ai.boardConfirm': 'Die Antwort ändert {changed} und löscht {deleted} vorhandene Formen. Anwenden?',  // asked before applying an answer that touches existing shapes
   'ai.boardDeclined': 'Es wurde nichts angewendet.',  // the person refused that question
   'ai.boardDone': 'Formen: {added} erstellt, {changed} geändert, {deleted} gelöscht',  // beside the logo: what the answer did to the board
+  'ai.boardNamed': 'Name des Boards: {title}',  // beside the logo: an untitled board took the title of the drawing
   'ai.rejected': '{n} ungültige Operationen verworfen',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'Die Antwort enthielt keine gültige Zeichnung. Es wurde nichts geändert.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Es läuft bereits eine Anfrage an das LLM. Warte, bis sie fertig ist.',  // error: the server handles one request to the LLM at a time

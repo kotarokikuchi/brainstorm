@@ -392,6 +392,7 @@ export default {
   'ai.boardConfirm': '回答将修改 {changed} 个、删除 {deleted} 个已有的形状。要应用吗？',  // asked before applying an answer that touches existing shapes
   'ai.boardDeclined': '未应用任何更改。',  // the person refused that question
   'ai.boardDone': '形状：新建 {added} 个，修改 {changed} 个，删除 {deleted} 个',  // beside the logo: what the answer did to the board
+  'ai.boardNamed': '白板名称：{title}',  // beside the logo: an untitled board took the title of the drawing
   'ai.rejected': '已丢弃 {n} 个无效操作',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': '回答中没有有效的绘图，未做任何更改。',  // error: the answer had no usable drawing operation
   'ai.busy': '已有一个发给 LLM 的请求正在进行，请等待它完成。',  // error: the server handles one request to the LLM at a time

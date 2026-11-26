@@ -392,6 +392,7 @@ export default {
   'ai.boardConfirm': '回答は既存の図形を {changed} 個変更し、{deleted} 個削除します。適用しますか？',  // asked before applying an answer that touches existing shapes
   'ai.boardDeclined': '何も適用されませんでした。',  // the person refused that question
   'ai.boardDone': '図形: 作成 {added}、変更 {changed}、削除 {deleted}',  // beside the logo: what the answer did to the board
+  'ai.boardNamed': 'ボード名: {title}',  // beside the logo: an untitled board took the title of the drawing
   'ai.rejected': '無効な操作を {n} 件破棄しました',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': '回答に有効な描画が含まれていません。何も変更されていません。',  // error: the answer had no usable drawing operation
   'ai.busy': 'LLM への依頼がすでに進行中です。完了するまでお待ちください。',  // error: the server handles one request to the LLM at a time

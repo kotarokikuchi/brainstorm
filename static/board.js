@@ -6,7 +6,7 @@ import {
   moveElements, alignElements, resizeElement, selectionBounds, bringToFront, sendToBack, duplicateElements, elementsHitBy, paint, elementsInPolygon, forwardOne, backwardOne, okElement, sanitizeElement,
 } from './board-model.js';
 import { History, safeUrl, wrapLines, isHex, FILE_ID } from './model.js';
-import { t } from './i18n.js';
+import { t, LANGS } from './i18n.js';
 import { openAssistant, closeAssistant, costNotes } from './assistant.js';
 
 const $ = (s) => document.querySelector(s);
@@ -787,6 +787,11 @@ function drawOperations(ops, ids) {
   return { added: added.length, changed: touched.size, deleted: gone.size };
 }
 
+// every name a new board is created with, one per language of the interface
+let untitled = null;
+const firstNames = async () => (untitled ??= new Set(['Untitled board', ...(await Promise.all(
+  LANGS.map(({ code }) => import(`./locales/${code}.js`).then(m => m.default['doc.untitledBoard'], () => null)))).filter(Boolean)]));
+
 function askAboutBoard() {
   const doc = board;
   if (!doc) return;
@@ -813,14 +818,15 @@ function askAboutBoard() {
       }
       did = drawOperations(data.operations, ids);
       if (!did) return t('ai.noDrawing');
-      // a board that still has the name it was created with takes the title the model gave to the drawing;
-      // a name somebody typed is never replaced
+      // a board that still has the name it was created with, in any language, takes the title the model gave to the
+      // drawing, and the note beside the logo says so; a name somebody typed is never replaced
       const title = typeof data.title === 'string' ? data.title.trim().slice(0, 80) : '';
-      if (title && [t('doc.untitledBoard'), 'Quadro sem título', 'Untitled board'].includes(board.title)) renameBoard(title);
+      if (title && (await firstNames()).has(board.title) && board === doc) { renameBoard(title); did.named = title; }
       return null;
     },
     done: (data) => {
-      const notes = [t('ai.boardDone', did), ...(data.rejected > 0 ? [t('ai.rejected', { n: data.rejected })] : []), ...costNotes(data)];
+      const notes = [t('ai.boardDone', did), ...(did.named ? [t('ai.boardNamed', { title: did.named })] : []),
+        ...(data.rejected > 0 ? [t('ai.rejected', { n: data.rejected })] : []), ...costNotes(data)];
       $('#board-ai-usage').hidden = false;
       $('#board-ai-usage').textContent = notes.join(' · ');
     },

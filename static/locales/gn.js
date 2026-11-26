@@ -393,6 +393,7 @@ export default {
   'ai.boardConfirm': 'Ñembohovái omoambue {changed} ha ombogue {deleted} ysaja oĩmava. Ejapóta?',  // asked before applying an answer that touches existing shapes
   'ai.boardDeclined': 'Ndojejapói mba\'eve.',  // the person refused that question
   'ai.boardDone': 'Ysaja: {added} oñemoheñói, {changed} oñemoambue, {deleted} oñembogue',  // beside the logo: what the answer did to the board
+  'ai.boardNamed': 'Pizarra réra: {title}',  // beside the logo: an untitled board took the title of the drawing
   'ai.rejected': '{n} tembiapo ndoikóiva oñemombo',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'Ñembohovái ndoguerúi ta\'ãnga oikóva. Noñemoambuéi mba\'eve.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Oĩma peteĩ jerure LLM-pe oikóva. Eha\'arõ opa peve.',  // error: the server handles one request to the LLM at a time
