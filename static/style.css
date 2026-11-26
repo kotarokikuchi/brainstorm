@@ -41,8 +41,7 @@ body[data-view="skill"] #present-btn, body[data-view="skill"] #history-btn, body
 body[data-view="skill"] #undo, body[data-view="skill"] #redo { display: none; }
 /* Back: an arrow in the top bar of every open document; the skill also has a labelled button in its bar */
 body:is([data-view="list"], [data-view="settings"]) #back-btn { display: none; }
-#back-btn { text-decoration: none; border-radius: 8px; }
-#back-btn:hover { background: #f0f0f6; }
+a.top-menu-btn { text-decoration: none; border-radius: 8px; }
 body[data-view="list"] #title, body[data-view="list"] #status, body[data-view="list"] .history-btns, body[data-view="list"] #map-menu-btn { display: none; }
 body[data-view="settings"] #title, body[data-view="settings"] #status, body[data-view="settings"] .history-btns, body[data-view="settings"] #map-menu-btn { display: none; }
 
@@ -63,7 +62,8 @@ body[data-view="settings"] #title, body[data-view="settings"] #status, body[data
 /* typed lists (Maps, Boards, Skills): green button that creates a document of that type */
 #list-new { flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 600; color: #fff; background: #1a7f37; border-color: #1a7f37; }
 #list-new:hover { background: #156a2d; border-color: #156a2d; }
-#list-new[hidden] { display: none; }
+.list-new-wrap { position: relative; flex: none; }
+#new-menu { top: calc(100% + 6px); right: 0; min-width: 200px; z-index: 30; }
 #list-new svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
 #list-title a { color: inherit; text-decoration: none; white-space: nowrap; }
 #list-title a:not(:last-child) { color: var(--muted); font-size: .6em; font-weight: 600; }

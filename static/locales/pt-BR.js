@@ -29,8 +29,6 @@ export default {
   'topbar.logout': 'Sair',  // tooltip: end the session
   'topbar.maps': 'Mapas',
   'topbar.boards': 'Quadros',
-  'topbar.listMaps': 'Listar mapas',
-  'topbar.listBoards': 'Listar quadros',
 
   // ---- Autosave status (text at the top) ----
   'status.saved': 'Salvo',
@@ -51,7 +49,8 @@ export default {
   'doc.duplicateError': 'Não foi possível duplicar o mapa.',  // also used for boards
 
   // ---- Document list (home page) ----
-  'list.root': 'Meus mapas',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.root': 'Meus documentos',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.new': 'Novo',  // green button of a folder: opens the choice of what to create
   'list.newFolder': 'Nova pasta',  // button
   'list.newBoard': 'Novo quadro',  // button
   'list.newMap': 'Novo mapa',  // button
@@ -355,7 +354,6 @@ export default {
   'login.failed': 'Não foi possível entrar (HTTP {status}).',
   'login.noConnection': 'Sem conexão com o servidor.',
   'topbar.skills': 'Skills',
-  'topbar.listSkills': 'Listar skills',
   'list.newSkill': 'Novo skill',
   'list.noSkills': 'Nenhum skill ainda.',
   'doc.untitledSkill': 'Skill sem título',
@@ -382,7 +380,6 @@ export default {
   'skill.copied': 'Markdown copiado',  // shown on the Copy button for a moment
   'skill.download': 'Baixar .md',  // link: downloads the skill as a .md file
   'topbar.notes': 'Notas',  // top menu and title of the wall of notes
-  'topbar.listNotes': 'Listar notas',
   'list.newNote': 'Nova nota',
   'list.createNoteError': 'Não foi possível criar a nota.',
   'doc.trashConfirmNote': 'Mover a nota "{title}" para a lixeira?',

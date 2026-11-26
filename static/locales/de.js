@@ -29,8 +29,6 @@ export default {
   'topbar.logout': 'Abmelden',  // tooltip: end the session
   'topbar.maps': 'Mindmaps',
   'topbar.boards': 'Boards',
-  'topbar.listMaps': 'Alle Mindmaps',
-  'topbar.listBoards': 'Alle Boards',
 
   // ---- Autosave status (text at the top) ----
   'status.saved': 'Gespeichert',
@@ -51,7 +49,8 @@ export default {
   'doc.duplicateError': 'Die Mindmap konnte nicht dupliziert werden.',  // also used for boards
 
   // ---- Document list (home page) ----
-  'list.root': 'Meine Mindmaps',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.root': 'Meine Dokumente',  // page title and name of the root folder (breadcrumb and "Move to" menu)
+  'list.new': 'Neu',  // green button of a folder: opens the choice of what to create
   'list.newFolder': 'Neuer Ordner',  // button
   'list.newBoard': 'Neues Board',  // button
   'list.newMap': 'Neue Mindmap',  // button
@@ -355,7 +354,6 @@ export default {
   'login.failed': 'Anmeldung fehlgeschlagen (HTTP {status}).',
   'login.noConnection': 'Der Server ist nicht erreichbar.',
   'topbar.skills': 'Skills',
-  'topbar.listSkills': 'Alle Skills',
   'list.newSkill': 'Neuer Skill',
   'list.noSkills': 'Noch keine Skills.',
   'doc.untitledSkill': 'Unbenannter Skill',
@@ -382,7 +380,6 @@ export default {
   'skill.copied': 'Markdown kopiert',  // shown on the Copy button for a moment
   'skill.download': '.md herunterladen',  // link: downloads the skill as a .md file
   'topbar.notes': 'Notizen',  // top menu and title of the wall of notes
-  'topbar.listNotes': 'Notizen auflisten',
   'list.newNote': 'Neue Notiz',
   'list.createNoteError': 'Die Notiz konnte nicht erstellt werden.',
   'doc.trashConfirmNote': 'Die Notiz „{title}“ in den Papierkorb verschieben?',

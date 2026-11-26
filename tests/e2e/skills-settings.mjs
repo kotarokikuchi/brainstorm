@@ -8,7 +8,7 @@ await login();
 await ev(`location.hash = '#/'`); await sleep(800);
 const skillDocs = async () => (await (await fetch(BASE + '/api/maps')).json()).filter(m => m.type === 'skill');
 const nSkills0 = (await skillDocs()).length;
-await ev(`document.querySelector('#skills-menu-btn').click(); document.querySelector('#new-skill').click()`); await sleep(1500);
+await ev(`document.querySelector('#new-skill').click()`); await sleep(1500);
 assert.match(await ev(`location.hash`), /^#\/skill\/[a-z0-9-]+$/, 'New skill opens the skill');
 assert.deepEqual(await ev(`(() => { const b = document.querySelector('#skill-back'); const a = document.querySelector('#back-btn'); return [b.offsetParent !== null, b.textContent, b.getAttribute('href'), a.offsetParent !== null, a.getAttribute('href')]; })()`), [true, 'Voltar', '#/skills', true, '#/skills'], 'an open skill has a Back button and the Back arrow of the top bar, both to the list of skills');
 const skId = (await ev(`location.hash`)).split('/').pop();
@@ -122,7 +122,7 @@ assert.deepEqual(await ev(`(() => { const b = document.querySelector('#list-new'
 await ev(`location.hash = '#/boards'`); await sleep(800);
 assert.equal(await ev(`document.querySelector('#list-new').textContent`), 'Novo quadro', 'List boards: the button creates a board');
 await ev(`location.hash = '#/'`); await sleep(800);
-assert.equal(await ev(`document.querySelector('#list-new').offsetParent`), null, 'the mixed list has no typed New button');
+assert.equal(await ev(`document.querySelector('#list-new').textContent.trim()`), 'Novo', 'the mixed list has an untyped New button');
 assert.equal(await ev(`document.querySelector('#back-btn').offsetParent`), null, 'the lists have no Back link');
 await ev(`location.hash = '#/skills'`); await sleep(1000);
 const nSk = (await skillDocs()).length;
