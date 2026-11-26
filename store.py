@@ -22,7 +22,7 @@ MAX_FOLDERS = 2000
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS docs (
     id      TEXT PRIMARY KEY,
-    type    TEXT NOT NULL,             -- map | board | skill
+    type    TEXT NOT NULL,             -- map | board | skill | note
     title   TEXT NOT NULL,
     version INTEGER NOT NULL,
     updated REAL NOT NULL,             -- epoch of the last write
@@ -63,18 +63,23 @@ def iso(t):
     return datetime.fromtimestamp(t, timezone.utc).isoformat()
 
 
+TITLED = ("board", "skill", "note")  # documents with a "title" field; a map is named by its central topic
+
+
 def doc_type(body):
-    return body["type"] if body.get("type") in ("board", "skill") else "map"
+    return body["type"] if body.get("type") in TITLED else "map"
 
 
 def doc_title(body):
-    return body.get("title", "") if body.get("type") in ("board", "skill") else body["root"].get("text", "")
+    return body.get("title", "") if body.get("type") in TITLED else body["root"].get("text", "")
 
 
 def doc_size(body):
-    # map topics or board elements (shown in the history)
+    # map topics or board elements (shown in the history); characters of a skill; items or characters of a note
     if body.get("type") == "skill":
         return len(body["content"])
+    if body.get("type") == "note":
+        return len(body.get("items", [])) if body.get("mode") == "list" else len(body.get("text", ""))
     count = lambda n: 1 + sum(count(c) for c in n.get("children", []))
     return len(body["elements"]) if body.get("type") == "board" else count(body["root"])
 
@@ -96,11 +101,42 @@ def valid_tags(tags):
             and all(isinstance(t, str) and 0 < len(t) <= 40 and t == t.strip() for t in tags))
 
 
-# documents: mind map ({root}), drawing board ({type: "board", title, elements})
-# or skill ({type: "skill", title, tags, content})
+NOTE_TEXT, NOTE_ITEMS, NOTE_ITEM = 20_000, 500, 1000  # characters of a note, items of its list, characters of one item
+_HEX = re.compile(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\Z")
+_WHEN = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d\Z")    # reminder: local date and time, to the minute
+_FILE = re.compile(r"[a-f0-9]{32}(\.[a-z0-9]{1,10})?\Z")  # id of an uploaded file, as the server generates it
+
+
+# a note: a sticky with a title, free text or a list of items to tick, a colour, tags, one image and a reminder
+def valid_note(body):
+    items, image = body.get("items", []), body.get("image")
+    return (isinstance(body.get("title"), str) and len(body["title"]) <= 200 and valid_tags(body.get("tags", []))
+            and body.get("mode", "text") in ("text", "list")
+            and isinstance(body.get("text", ""), str) and len(body.get("text", "")) <= NOTE_TEXT
+            and isinstance(items, list) and len(items) <= NOTE_ITEMS
+            and all(isinstance(i, dict) and isinstance(i.get("id"), str) and 0 < len(i["id"]) <= 40
+                    and isinstance(i.get("text"), str) and len(i["text"]) <= NOTE_ITEM and isinstance(i.get("done", False), bool) for i in items)
+            and (body.get("color") is None or (isinstance(body["color"], str) and bool(_HEX.match(body["color"]))))
+            and isinstance(body.get("pinned", False), bool)
+            and (body.get("remind") is None or (isinstance(body["remind"], str) and bool(_WHEN.match(body["remind"]))))
+            and (image is None or (isinstance(image, dict) and isinstance(image.get("id"), str) and bool(_FILE.match(image["id"])))))
+
+
+# what the wall of notes needs to draw a card without opening the note
+def note_card(body):
+    items = body.get("items", [])
+    return {"tags": body.get("tags", []), "color": body.get("color"), "pinned": body.get("pinned", False), "mode": body.get("mode", "text"),
+            "text": body.get("text", "")[:2000], "items": [{"id": i["id"], "text": i["text"], "done": i.get("done", False)} for i in items[:100]],
+            "count": len(items), "image": body.get("image"), "remind": body.get("remind")}
+
+
+# documents: mind map ({root}), drawing board ({type: "board", title, elements}),
+# skill ({type: "skill", title, tags, content}) or note ({type: "note", title, text | items, ...})
 def valid_doc(body):
     if not (isinstance(body, dict) and isinstance(body.get("version"), int)):
         return False
+    if body.get("type") == "note":
+        return valid_note(body)
     if body.get("type") == "skill":
         return (isinstance(body.get("title"), str) and len(body["title"]) <= 200
                 and valid_tags(body.get("tags")) and isinstance(body.get("content"), str))
@@ -212,11 +248,13 @@ class Store:
 
     def list_docs(self):
         with self._db() as db:
-            rows = db.execute("SELECT id, title, type, updated, CASE WHEN type = 'skill' THEN body END AS body "
+            rows = db.execute("SELECT id, title, type, updated, CASE WHEN type IN ('skill', 'note') THEN body END AS body "
                               "FROM docs WHERE deleted IS NULL ORDER BY updated DESC").fetchall()
         out = [{"id": r["id"], "title": r["title"], "type": r["type"], "updated": iso(r["updated"])} for r in rows]
         for item, r in zip(out, rows):
-            if r["body"]:
+            if r["body"] and r["type"] == "note":
+                item.update(note_card(json.loads(r["body"])))
+            elif r["body"]:
                 item["tags"] = json.loads(r["body"]).get("tags", [])
         return out
 
@@ -225,7 +263,7 @@ class Store:
         if body is None:
             return None
         new_id = f"{doc_id[:48]}-copy-{uuid.uuid4().hex[:6]}"
-        if body.get("type") in ("board", "skill"):
+        if body.get("type") in TITLED:
             body["title"] = f"{body.get('title', '')}{suffix}"
         else:
             body["root"]["text"] = f"{body['root'].get('text', '')}{suffix}"

@@ -330,6 +330,51 @@ class ApiTest(unittest.TestCase):
     def skill(self, version=0, **kw):
         return {"version": version, "type": "skill", "title": "Revisão", "tags": ["code", "review"], "content": "# Oi", **kw}
 
+    # ---- notes: stickies with text or a list, a colour, tags, an image and a reminder ----
+    NOTE = {"version": 0, "type": "note", "title": "Groceries", "tags": ["home"], "mode": "list", "text": "",
+            "items": [{"id": "a", "text": "milk", "done": True}, {"id": "b", "text": "eggs", "done": False}],
+            "color": "#fff3a3", "pinned": True, "remind": "2026-12-01T08:00", "image": None}
+
+    def test_note_roundtrip_and_card(self):
+        self.assertEqual(self.req("PUT", "/api/maps/n1", self.NOTE), (200, {"version": 1}))
+        status, doc = self.req("GET", "/api/maps/n1")
+        self.assertEqual((status, {k: doc[k] for k in self.NOTE if k != "version"}), (200, {k: v for k, v in self.NOTE.items() if k != "version"}))
+        item = next(m for m in self.req("GET", "/api/maps")[1] if m["id"] == "n1")
+        self.assertEqual({k: v for k, v in item.items() if k != "updated"}, {
+            "id": "n1", "title": "Groceries", "type": "note", "tags": ["home"], "color": "#fff3a3", "pinned": True, "mode": "list", "text": "",
+            "items": self.NOTE["items"], "count": 2, "image": None, "remind": "2026-12-01T08:00"}, "the list brings what a card of the wall shows")
+        # a long note: the card gets the beginning; the note keeps everything
+        long = {**self.NOTE, "version": 1, "mode": "text", "text": "x" * 5000, "items": [{"id": str(i), "text": "t"} for i in range(150)]}
+        self.assertEqual(self.req("PUT", "/api/maps/n1", long)[0], 200)
+        item = next(m for m in self.req("GET", "/api/maps")[1] if m["id"] == "n1")
+        self.assertEqual((len(item["text"]), len(item["items"]), item["count"]), (2000, 100, 150))
+        self.assertEqual(len(self.req("GET", "/api/maps/n1")[1]["text"]), 5000)
+        # duplicate, trash and history work as for any document
+        status, copy = self.req("POST", "/api/maps/n1/duplicate", {"suffix": " (copy)"})
+        self.assertEqual((status, self.req("GET", f"/api/maps/{copy['id']}")[1]["title"]), (201, "Groceries (copy)"))
+        self.assertEqual(self.req("DELETE", "/api/maps/n1")[0], 204)
+        self.assertEqual([t["title"] for t in self.req("GET", "/api/trash")[1]], ["Groceries"])
+
+    def test_note_invalid(self):
+        ok = {"version": 0, "type": "note", "title": "t"}
+        self.assertEqual(self.req("PUT", "/api/maps/ok", ok)[0], 200, "the least a note needs")
+        for bad in ({"title": 5}, {"title": "x" * 201}, {"tags": ["a", "a"]}, {"tags": "a"}, {"mode": "grid"}, {"text": 5}, {"text": "x" * 20_001},
+                    {"items": "a"}, {"items": [{"text": "no id"}]}, {"items": [{"id": "", "text": "x"}]}, {"items": [{"id": "a", "text": 5}]},
+                    {"items": [{"id": "a", "text": "x", "done": "yes"}]}, {"items": [{"id": "a", "text": "x" * 1001}]},
+                    {"items": [{"id": str(i), "text": ""} for i in range(501)]}, {"items": ["x"]},
+                    {"color": "red"}, {"color": "javascript:alert(1)"}, {"color": 5}, {"pinned": "yes"},
+                    {"remind": "tomorrow"}, {"remind": "2026-12-01"}, {"remind": 5}, {"remind": "2026-12-01T08:00:00Z"},
+                    {"image": "abc"}, {"image": {"id": "../../etc/passwd"}}, {"image": {"id": 5}}, {"image": {}}):
+            self.assertEqual(self.req("PUT", "/api/maps/bad", {**ok, **bad})[0], 400, str(bad)[:60])
+        self.assertEqual(self.req("PUT", "/api/maps/img", {**ok, "image": {"id": "a" * 32 + ".png"}, "color": "#abc"})[0], 200)
+
+    def test_note_history_counts_items_or_characters(self):
+        self.req("PUT", "/api/maps/n2", self.NOTE)
+        self.req("POST", "/api/maps/n2/history", {})
+        self.req("PUT", "/api/maps/n2", {**self.NOTE, "version": 1, "mode": "text", "text": "hello"})
+        self.req("POST", "/api/maps/n2/history", {})
+        self.assertEqual(sorted(h["nodes"] for h in self.req("GET", "/api/maps/n2/history")[1]), [2, 5])
+
     def test_skill_roundtrip(self):
         self.assertEqual(self.req("PUT", "/api/maps/sk", self.skill()), (200, {"version": 1}))
         status, doc = self.req("GET", "/api/maps/sk")
