@@ -151,6 +151,18 @@ class FormatTest(unittest.TestCase):
         self.assertEqual(llm.clean("日\u200d本 é\u200cñ 한\u200d국 a\ufe0f\u200d😀"), ("日本 éñ 한국 a😀", 5))
         self.assertEqual(llm.clean("\u2800x\ufffey" + chr(0x1D173) + chr(0xE0001)), ("xy", 4), "Braille blank, non-characters, musical and tag format marks")
         self.assertEqual(llm.clean("\u0600\u06dd"), ("\u0600\u06dd", 0), "format characters that do show are kept")
+        # the blocks reserved for ignorable characters go whole, assigned or not in this Python's Unicode tables
+        ignorable = "".join(chr(c) for c in (0x2065, 0xE0002, 0xE0080, 0xE01F0, 0xE0FFF, 0x1BCA0, 0xFFF0))
+        self.assertEqual(llm.clean("a" + ignorable + "b"), ("ab", 7))
+        recent = chr(0x1FAE9) + chr(0x1CCD6)
+        self.assertEqual(llm.clean("x" + recent), ("x" + recent, 0), "a recent emoji or symbol is not mistaken for one")
+
+    def test_the_source_spells_invisible_characters_as_escapes(self):
+        # a literal invisible character in this module would be unreadable, and an editor could drop it unnoticed
+        import unicodedata
+        source = open(llm.__file__, encoding="utf-8").read()
+        hidden = sorted({f"U+{ord(c):04X}" for c in source if c not in "\n\t" and (unicodedata.category(c) in ("Cc", "Cf", "Co", "Cs", "Zl", "Zp") or ord(c) > 0x2FFF)})
+        self.assertEqual(hidden, [])
         for kept in ("👨\u200d👩\u200d👧", "🏳\ufe0f\u200d🌈", "👩🏽\u200d🚀", "❤\ufe0f", "©\ufe0f ‼\ufe0f ℹ\ufe0f ↔\ufe0f", "1\ufe0f\u20e3 #\ufe0f\u20e3",
                      "می\u200cخواهم", "क्\u200dष", "e\u0301 ñ 한국어 עברית", "tab\there"):
             self.assertEqual(llm.clean(kept), (kept, 0), kept)

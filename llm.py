@@ -43,32 +43,36 @@ _TAGS = "".maketrans({c: chr(0xE0000 + ord(c)) for c in "abcdefghijklmnopqrstuvw
 # the only legitimate use of Unicode tag characters: the flags of England, Scotland and Wales, letter by letter
 _FLAGS = re.compile("(" + "|".join("\U0001F3F4" + region.translate(_TAGS) + "\U000E007F" for region in ("gbeng", "gbsct", "gbwls")) + ")")
 # format characters (category Cf) that do show: Arabic and Syriac number and verse marks, Kaithi number signs
-_VISIBLE_FORMAT = frozenset("؀؁؂؃؄؅۝܏࢐࢑࣢\U000110bd\U000110cd")
+_VISIBLE_FORMAT = frozenset("\u0600\u0601\u0602\u0603\u0604\u0605\u06dd\u070f\u0890\u0891\u08e2\U000110bd\U000110cd")
 # invisible characters outside the control, format, surrogate and private use categories: blank fillers, the Braille
-# blank, joiners with no width, variation selectors (U+FE0F is judged apart) and code points that are not characters
-_BLANK = re.compile("[͏ᅟᅠ឴឵᠋-᠍᠏⠀ㅤﾠ︀-︎￰-￸￾￿\U000E0100-\U000E01EF]")
+# blank, joiners with no width, variation selectors (U+FE0F is judged apart) and code points that are not characters.
+# The blocks Unicode reserves for characters that are ignored when shown are listed whole, assigned or not, so the
+# result does not depend on how new the Unicode tables of this Python are. Other unassigned code points stay:
+# an emoji newer than those tables is one of them.
+_BLANK = re.compile("[\u034f\u115f\u1160\u17b4\u17b5\u180b-\u180f\u2060-\u206f\u2800\u3164\uffa0\ufe00-\ufe0e\ufff0-\ufff8\ufffe\uffff"
+                    "\U0001BCA0-\U0001BCA3\U0001D173-\U0001D17A\U000E0000-\U000E0FFF]")
 _KEYCAP = "0123456789#*"
 
 
 def _symbol(c):
     # what an emoji style selector may follow: a symbol, or one of the punctuation marks that have an emoji form
-    return unicodedata.category(c) in ("So", "Sm", "Sk") or c in "‼⁉ℹ〰〽"
+    return unicodedata.category(c) in ("So", "Sm", "Sk") or c in "\u203c\u2049\u2139\u3030\u303d"
 
 
 def _joining(c):
     # letters and marks of the scripts that use the zero width joiners: Arabic, Syriac and the Indic scripts
-    return (("؀" <= c <= "ࣿ" or "ऀ" <= c <= "෿" or "ﭐ" <= c <= "﷿" or "ﹰ" <= c <= "ﻼ")
+    return (("\u0600" <= c <= "\u08ff" or "\u0900" <= c <= "\u0dff" or "\ufb50" <= c <= "\ufdff" or "\ufe70" <= c <= "\ufefc")
             and unicodedata.category(c)[0] in "LM")
 
 
 def _keep(c, prev, nxt):
     if c < "\x7f":
         return c >= " " or c in "\t\n"
-    if c == "️":  # emoji style: once, after a symbol, or inside a keycap (digit, selector, U+20E3)
-        return bool(prev) and (_symbol(prev) or (prev in _KEYCAP and nxt == "⃣"))
-    if c == "‍" and prev and nxt and (prev == "️" or unicodedata.category(prev) in ("So", "Sk")) and unicodedata.category(nxt) == "So":
+    if c == "\ufe0f":  # emoji style: once, after a symbol, or inside a keycap (digit, selector, U+20E3)
+        return bool(prev) and (_symbol(prev) or (prev in _KEYCAP and nxt == "\u20e3"))
+    if c == "\u200d" and prev and nxt and (prev == "\ufe0f" or unicodedata.category(prev) in ("So", "Sk")) and unicodedata.category(nxt) == "So":
         return True  # emoji sequence
-    if c in "‌‍":  # shaping control, only inside the scripts that have it
+    if c in "\u200c\u200d":  # shaping control, only inside the scripts that have it
         return bool(prev) and bool(nxt) and _joining(prev) and _joining(nxt)
     if unicodedata.category(c) in ("Cc", "Cf", "Cs", "Co"):  # control, format, lone surrogate, private use
         return c in _VISIBLE_FORMAT
@@ -77,7 +81,7 @@ def _keep(c, prev, nxt):
 
 def clean(text):
     """(the answer without hidden characters and with plain line breaks, how many characters were removed)"""
-    for odd in ("\r\n", "\r", " ", " "):
+    for odd in ("\r\n", "\r", "\u2028", "\u2029"):
         text = text.replace(odd, "\n")
     out, removed = [], 0
     for k, part in enumerate(_FLAGS.split(text)):
@@ -191,7 +195,7 @@ def _error_message(raw):
 
 def _redact(text, key):
     # a key too short to be a secret would only blank out ordinary letters
-    return text.replace(key, "…") if len(key) >= 8 else text
+    return text.replace(key, "\u2026") if len(key) >= 8 else text
 
 
 def complete(pid, cfg, system, user, opener=_open):
