@@ -60,6 +60,9 @@ Um quadro branco com aparência de desenho à mão, para diagramas e esboços.
 - **Tela:** infinita, com deslocamento e zoom; o quadro reabre exatamente onde você parou.
 - **Copiar e colar:** entre quadros, além de imagens ou texto de outros programas.
 - **Exportar:** PNG e SVG.
+- **Desfazer, histórico e apresentação:** a barra superior traz desfazer e refazer, o histórico de
+  versões (qualquer versão salva pode ser restaurada) e o ▶, que mostra o quadro em tela cheia,
+  ajustado ao desenho, com o ponteiro laser na mão.
 - **Pedir à LLM:** o mesmo logo flutuante abre um pedido no quadro. Um resumo das formas (posição,
   tamanho e texto, nunca imagens) vai junto, e a resposta é uma lista de operações de desenho: a LLM
   pode criar formas, notas, textos e setas, e alterar ou apagar o que existe. Uma resposta que mexe

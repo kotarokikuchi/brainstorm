@@ -87,6 +87,8 @@ export default {
   'history.empty': '以前のバージョンはまだありません。',
   'history.entryOne': '{title}・1 トピック',  // version with a single topic
   'history.entryMany': '{title}・{n} トピック',  // {n}: number of topics (0 or more than 1)
+  'history.elementOne': '{title}・要素 1 個',  // version of a board with a single element
+  'history.elementMany': '{title}・要素 {n} 個',  // {n}: number of elements of the board (0 or more than 1)
   'history.restoreConfirm': 'このバージョンを復元しますか？（Ctrl+Z で元に戻せます）',
   'history.loadError': 'このバージョンを読み込めませんでした。',
 

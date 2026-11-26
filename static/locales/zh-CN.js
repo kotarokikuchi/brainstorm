@@ -87,6 +87,8 @@ export default {
   'history.empty': '还没有历史版本。',
   'history.entryOne': '{title} · 1 个主题',  // version with a single topic
   'history.entryMany': '{title} · {n} 个主题',  // {n}: number of topics (0 or more than 1)
+  'history.elementOne': '{title} · 1 个元素',  // version of a board with a single element
+  'history.elementMany': '{title} · {n} 个元素',  // {n}: number of elements of the board (0 or more than 1)
   'history.restoreConfirm': '确定恢复此版本吗？（可按 Ctrl+Z 撤销）',
   'history.loadError': '无法加载此版本。',
 

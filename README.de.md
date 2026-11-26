@@ -64,6 +64,9 @@ Ein Whiteboard im handgezeichneten Look, für Diagramme und Skizzen.
   wieder, wo du es verlassen hast.
 - **Kopieren und Einfügen:** zwischen Boards, außerdem Bilder oder Text aus anderen Programmen.
 - **Export:** PNG und SVG.
+- **Rückgängig, Verlauf und Präsentation:** Die obere Leiste bietet Rückgängig und Wiederholen, den
+  Versionsverlauf (jede gespeicherte Version lässt sich wiederherstellen) und ▶, das das Board im
+  Vollbild zeigt, an die Zeichnung angepasst und mit dem Laserpointer in der Hand.
 - **Das LLM fragen:** Dasselbe schwebende Logo öffnet eine Anfrage auf dem Board. Eine
   Zusammenfassung der Formen (Position, Größe und Text, niemals Bilder) wird mitgesendet, und die
   Antwort ist eine Liste von Zeichenoperationen: Das LLM kann Formen, Notizen, Texte und Pfeile

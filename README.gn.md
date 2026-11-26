@@ -71,6 +71,9 @@ Pizarra morotĩ ojoguáva pópe ojehaívape, ejapo hag̃ua diagrama ha boceto.
 - **Lienzo:** ijapy'ỹva, ikatu emongu'e ha ejapo zoom; pizarra oñembojuruja jey rehejahaguépe.
 - **Mbohasarã ha mboja:** pizarra pa'ũme, ha avei ta'ãnga térã moñe'ẽrã ambue tembiporu'ígui.
 - **Guerahauka:** PNG ha SVG.
+- **Mbojevy, tembiasakue ha jehechauka:** yvategua barra oguereko mbojevy ha japo jey, versión
+  rembiasakue (oimeraẽ versión ñongatupyre ikatu oñembojevy) ha ▶, ohechaukáva pizarra pantalla
+  tuichakue javeve, ta'ãngápe ojeahusta, puntero láser reheve.
 - **Ejerure LLM-pe:** upe logo ovevéva avei oipe'a peteĩ jerure pizarra-pe. Oho hendive peteĩ
   ñemombyky umi ysaja rehegua (tenda, tuichakue ha moñe'ẽrã, araka'eve ta'ãnga), ha ñembohovái ha'e
   peteĩ tysýi tembiapo ta'ãngarã: LLM ikatu omoheñói ysaja, nota, moñe'ẽrã ha hu'y, ha omoambue térã

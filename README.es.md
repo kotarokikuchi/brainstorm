@@ -65,6 +65,9 @@ Una pizarra con aspecto de dibujo a mano, para diagramas y bocetos.
   dejaste.
 - **Copiar y pegar:** entre pizarras, y también imágenes o texto de otros programas.
 - **Exportar:** PNG y SVG.
+- **Deshacer, historial y presentación:** la barra superior tiene deshacer y rehacer, el historial
+  de versiones (cualquier versión guardada se puede restaurar) y ▶, que muestra la pizarra a
+  pantalla completa, ajustada al dibujo, con el puntero láser en la mano.
 - **Pedir al LLM:** el mismo logo flotante abre una petición en la pizarra. Con ella se envía un
   resumen de las formas (posición, tamaño y texto, nunca imágenes), y la respuesta es una lista de
   operaciones de dibujo: el LLM puede crear formas, notas, textos y flechas, y cambiar o borrar lo

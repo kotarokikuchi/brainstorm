@@ -37,7 +37,7 @@ const NOTE_PAD = 12, NOTE_SIZE = 200, NOTE_COLOR = '#ffec99';  // tools that sho
 export function initBoard(d) { deps = d; }
 export const currentBoard = () => board;
 export const boardPlace = () => ({ view: { ...view }, selection: [...selection] });
-export function closeBoard() { board = null; closeAssistant(); $('#board-ai-usage').hidden = true; }
+export function closeBoard() { stopBoardPresentation(); board = null; closeAssistant(); $('#board-ai-usage').hidden = true; }
 
 export const newBoard = (id, title = 'Untitled board') => ({ id, version: 0, type: 'board', title, elements: [] });
 
@@ -207,6 +207,56 @@ function restore(state) {
 }
 const undo = () => restore(history.undo(snapshot()));
 const redo = () => restore(history.redo(snapshot()));
+export { undo as boardUndo, redo as boardRedo };  // the buttons of the top bar (app.js)
+
+// A version from the history becomes the board again: a change like any other, so Ctrl+Z brings the current one back
+export function restoreBoard(old) {
+  if (!board) return;
+  if (editingText) commitText();
+  const before = snapshot();
+  board.elements = Array.isArray(old?.elements) ? old.elements : [];
+  selection = [];
+  changed(before);
+}
+
+// ---------- Presentation: the whole drawing on a full screen, with nothing to edit and the laser pointer in hand ----------
+let presenting = null;  // {view, tool, selection} to come back to
+
+export function startBoardPresentation() {
+  if (!board || presenting) return;
+  if (editingText) commitText();
+  presenting = { view: { ...view }, tool, selection: [...selection] };
+  document.body.classList.add('presenting');
+  $('#board-present-exit').hidden = false;
+  document.documentElement.requestFullscreen?.().catch(() => {});  // no fullscreen, stay in the window
+  setTool('laser');
+  setTimeout(() => {  // once the layout without the bars has settled, the drawing is fitted to the screen
+    if (!presenting) return;
+    const box = selectionBounds(board.elements, board.elements.map(x => x.id));
+    if (box) {
+      view.k = Math.max(0.1, Math.min(2, (svg.clientWidth - 80) / Math.max(box.w, 1), (svg.clientHeight - 80) / Math.max(box.h, 1)));
+      view.x = svg.clientWidth / 2 - (box.x + box.w / 2) * view.k;
+      view.y = svg.clientHeight / 2 - (box.y + box.h / 2) * view.k;
+    }
+    render();
+  }, 50);
+}
+
+export function stopBoardPresentation() {
+  if (!presenting) return;
+  const back = presenting;
+  presenting = null;
+  document.body.classList.remove('presenting');
+  $('#board-present-exit').hidden = true;
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  if (!board) return;
+  Object.assign(view, back.view);
+  setTool(back.tool);
+  selection = back.selection.filter(id => board.elements.some(x => x.id === id));
+  render();
+}
+$('#board-present-exit').onclick = stopBoardPresentation;
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) stopBoardPresentation(); });
 
 const toWorld = (e) => {
   const r = svg.getBoundingClientRect();
@@ -344,6 +394,10 @@ const TOOL_KEYS = {
 document.addEventListener('keydown', (e) => {
   if (!board || document.body.dataset.view !== 'board' || e.target.closest?.('input, textarea, select')) return;
   const ctrl = e.ctrlKey || e.metaKey, k = e.key.toLowerCase();
+  if (presenting) {  // while presenting, nothing edits: Esc leaves, and only panning (Space) and zoom go on
+    if (e.key === 'Escape') { e.preventDefault(); stopBoardPresentation(); return; }
+    if (e.key !== ' ' && !(ctrl && ['=', '+', '-'].includes(k))) return;
+  }
   if (ctrl && k === 'z') { e.preventDefault(); e.shiftKey ? redo() : undo(); }
   else if (ctrl && k === 'y') { e.preventDefault(); redo(); }
   else if (ctrl && (k === '=' || k === '+')) { e.preventDefault(); zoomCenter(1.1); }
@@ -384,7 +438,7 @@ let pendingPaste = 0;
 imageInput.addEventListener('change', () => { const f = imageInput.files[0]; imageInput.value = ''; insertImage(f); });
 // system clipboard: works across tabs and after a reload (the clipboard variable is only the fallback)
 const CLIP = 'application/x-brainstorm-board', MAX_CLIP = 1e6;
-const boardKeys = (e) => board && document.body.dataset.view === 'board' && !e.target.closest?.('input, textarea, select, dialog');
+const boardKeys = (e) => board && !presenting && document.body.dataset.view === 'board' && !e.target.closest?.('input, textarea, select, dialog');
 let pendingCut = 0;
 const selected = () => board.elements.filter(x => selection.includes(x.id));
 // images carry their source board: pasting into another board copies the file into it
@@ -444,7 +498,7 @@ function pasteText(text) {
 svg.addEventListener('dragover', (e) => e.preventDefault());
 svg.addEventListener('drop', (e) => {
   const f = [...e.dataTransfer.files].find(x => x.type.startsWith('image/'));
-  if (!f) return;
+  if (!f || presenting) return;
   e.preventDefault();
   insertImage(f, toWorld(e));
 });

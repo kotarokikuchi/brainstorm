@@ -3,7 +3,7 @@ import {
   History, fmtSize, layout, edgePath, navigate, moveNode, moveNodes, topLevel, removeNodes, addGroup, removeGroup, cleanGroups, groupBounds, dropTarget, addLink, removeLink, linkPath, linkHandle, pasteBranch, safeUrl, sideToward, indentNode, outdentNode, branchColor, toMarkdown, slides, cloudPath, branchBounds, MARKERS, markerShape, safeColor, wrapLines, isHex, hexColor, sanitizeBranch, FILE_ID,
 } from './model.js';
 import { folderOf, childFolders, folderPath, removeFolder, placeDoc, subtree, moveFolder, folderOptions, sortItems, searchItems } from './folders.js';
-import { initBoard, openBoard, closeBoard, currentBoard, newBoard, boardSvg, boardPlace, renameBoard } from './board.js';
+import { initBoard, openBoard, closeBoard, currentBoard, newBoard, boardSvg, boardPlace, renameBoard, boardUndo, boardRedo, restoreBoard, startBoardPresentation } from './board.js';
 import { initSkill, openSkill, closeSkill, currentSkill, newSkill, renameSkill, skillPlace } from './skill.js';
 import { openSettings } from './settings.js';
 import { LANGS, lang, setLang, t, applyI18n, fmtDateTime } from './i18n.js';
@@ -188,6 +188,7 @@ async function route() {
   }
   closeBoard();
   closeSkill();
+  $('#history-panel').hidden = true;  // the history shown was of the document being left
   const settings = location.hash.match(/^#\/settings\/(llm|backup)$/)?.[1];
   if (settings) { map = null; $('.brand').href = '#/'; openSettings(settings); return; }
   if (m) { await loadTree(); $('.brand').href = folderHref(folderOf(tree, m[2])); }  // going back lands in the document's folder
@@ -1166,8 +1167,9 @@ $('#style-btn').onclick = () => openNodePop(stylePop);
 $('#delete-btn').onclick = deleteSelected;
 addChildBtn.onclick = () => addAndEdit(() => addChild(map, selected));
 addSiblingBtn.onclick = () => addAndEdit(() => addSibling(map, selected));
-$('#undo').onclick = undo;
-$('#redo').onclick = redo;
+// the top bar serves the map and the board: each has its own history of changes
+$('#undo').onclick = () => (currentBoard() ? boardUndo() : undo());
+$('#redo').onclick = () => (currentBoard() ? boardRedo() : redo());
 
 function placeOverlays() {
   const b = drag?.active || linking || selectedLink || selectedGroup || outlineOn ? null : boxes.find(b => b.id === selected);
@@ -2346,14 +2348,16 @@ exportMenu.addEventListener('click', async (e) => {
 const historyPanel = $('#history-panel');
 
 async function loadHistory() {
-  const items = await (await api('GET', `/${map.id}/history`)).json();
+  const doc = map ?? currentBoard();
+  const items = await (await api('GET', `/${doc.id}/history`)).json();
   const rows = items.map((v) => {
     const li = document.createElement('li');
     const info = document.createElement('div');
     const when = document.createElement('strong');
     when.textContent = fmtDateTime(new Date(v.saved));
     const what = document.createElement('small');
-    what.textContent = v.nodes === 1 ? t('history.entryOne', { title: v.title }) : t('history.entryMany', { title: v.title, n: v.nodes });
+    what.textContent = map ? (v.nodes === 1 ? t('history.entryOne', { title: v.title }) : t('history.entryMany', { title: v.title, n: v.nodes }))
+      : (v.nodes === 1 ? t('history.elementOne', { title: v.title }) : t('history.elementMany', { title: v.title, n: v.nodes }));
     info.append(when, what);
     const btn = document.createElement('button');
     btn.dataset.restore = v.version;
@@ -2379,10 +2383,13 @@ $('#history-close').onclick = () => { historyPanel.hidden = true; };
 $('#history-list').addEventListener('click', async (e) => {
   const v = e.target.closest('[data-restore]')?.dataset.restore;
   if (!v || !confirm(t('history.restoreConfirm'))) return;
-  const r = await api('GET', `/${map.id}/history/${v}`);
+  const doc = map ?? currentBoard();
+  const r = await api('GET', `/${doc.id}/history/${v}`);
   if (!r.ok) { alert(t('history.loadError')); return; }
   const old = await r.json();
   historyPanel.hidden = true;
+  if ((map ?? currentBoard()) !== doc) return;  // another document was opened meanwhile
+  if (!map) { restoreBoard(old); return; }
   // restoring is a change like any other: it goes into undo and is saved over the current one
   mutate(() => { map.root = old.root; map.layout = old.layout ?? 'map'; map.links = old.links ?? []; map.groups = old.groups ?? []; cleanGroups(map); });
 });
@@ -2450,7 +2457,7 @@ function presentKey(ev) {
   else if (k === 'Escape') { ev.preventDefault(); stopPresentation(); }
 }
 
-$('#present-btn').onclick = startPresentation;
+$('#present-btn').onclick = () => (currentBoard() ? startBoardPresentation() : startPresentation());
 $('#present-prev').onclick = () => showSlide(presenting.i - 1);
 $('#present-next').onclick = () => showSlide(presenting.i + 1);
 $('#present-exit').onclick = stopPresentation;

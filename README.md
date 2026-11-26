@@ -60,6 +60,9 @@ A whiteboard with a hand-drawn look, for diagrams and sketches.
 - **Canvas:** infinite, with pan and zoom; the board reopens exactly where you left it.
 - **Copy and paste:** between boards, and images or text from other programs.
 - **Export:** PNG and SVG.
+- **Undo, history and presentation:** the top bar has undo and redo, the version history (any saved
+  version can be restored) and ▶, which shows the board on a full screen, fitted to the drawing,
+  with the laser pointer in hand.
 - **Ask the LLM:** the same floating logo opens a request on a board. A summary of the shapes
   (position, size and text, never images) goes with it, and the answer is a list of drawing
   operations: the LLM can add shapes, notes, texts and arrows, and change or delete what exists. An

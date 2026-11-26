@@ -88,6 +88,8 @@ export default {
   'history.empty': 'Ndaipóri gueteri versión mboyvegua.',
   'history.entryOne': '{title} · 1 téma',  // version with a single topic
   'history.entryMany': '{title} · {n} téma',  // {n}: number of topics (0 or more than 1)
+  'history.elementOne': '{title} · 1 elemento',  // version of a board with a single element
+  'history.elementMany': '{title} · {n} elemento',  // {n}: number of elements of the board (0 or more than 1)
   'history.restoreConfirm': '¿Embojevy ko versión? (Ctrl+Z omboguevi)',
   'history.loadError': 'Ndaikatúi oñemyanyhẽ ko versión.',
 
