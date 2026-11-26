@@ -537,8 +537,10 @@ class Handler(SimpleHTTPRequestHandler):
             ctx = llm_board.context(body.get("board"))
             ask = ctx and (llm_board.SYSTEM, llm_board.message(ctx, prompt))
         elif kind == "map":
-            ctx = llm_map.context(body.get("map"))
-            ask = ctx and (llm_map.SYSTEM, llm_map.message(ctx[0], prompt))
+            # with "path", the request is about one topic: the tree sent is its branch, and nothing else can be named
+            ctx, path = llm_map.context(body.get("map")), llm_map.above(body["path"]) if "path" in body else None
+            ask = ctx and ("path" not in body or path is not None) and (
+                llm_map.SYSTEM + ("\n" + llm_map.BRANCH if path is not None else ""), llm_map.message(ctx[0], prompt, path=path))
         else:
             ask = isinstance(content, str) and len(content) <= MAX_LLM_CONTENT and (llm.SKILL_SYSTEM, llm.skill_message(content, prompt))
         if not (isinstance(prompt, str) and prompt.strip() and len(prompt) <= MAX_LLM_PROMPT) or not ask:
