@@ -377,11 +377,26 @@ export default {
   'skill.copy': '复制',  // button: copies the Markdown of the skill
   'skill.copied': '已复制 Markdown',  // shown on the Copy button for a moment
   'skill.download': '下载 .md',  // link: downloads the skill as a .md file
+  'skill.ai.title': '向 LLM 提出请求',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'skill.ai.using': '使用 {llm}',  // the default LLM and its model, shown in the request
+  'skill.ai.placeholder': '你想在这个技能中创建或修改什么？',  // empty request box
+  'skill.ai.hint': '整个 Markdown 会随请求一起发送。回答将替换文本；原来的文本保留在版本历史中。',  // what happens to the text of the skill
+  'skill.ai.send': '发送',  // button
+  'skill.ai.cancel': '取消',  // button
+  'skill.ai.working': '处理中…',  // beside the spinner, while the LLM answers
+  'skill.ai.done': 'LLM 已更新文本',  // status after the answer became the text
+  'skill.ai.usage': '输入：{input} 个 token · 输出：{output} 个 token',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.notConfigured': '尚未配置默认 LLM。',  // no LLM marked as default in the settings
+  'skill.ai.noModel': '请在“{settings}”中填写此 LLM 的模型。',  // {settings}: label of the Configure LLM menu item
+  'skill.ai.refused': 'LLM 拒绝了请求。',  // error
+  'skill.ai.truncated': '回答被截断，文本未更改。',  // error: the answer hit the size limit
+  'skill.ai.network': '无法连接到 LLM。',  // error: no connection or timeout
+  'skill.ai.error': 'LLM 返回了错误：{detail}',  // error reported by the provider
   'topbar.settings': '设置',
   'topbar.settingsLlm': '配置 LLM',
   'topbar.settingsBackup': '配置备份（Object Storage）',
   'settings.llm.title': '配置 LLM',
-  'settings.llm.hint': 'API 密钥供日后的功能使用。密钥只保存在服务器上：保存后仅显示末尾几位字符，也不会进入备份。',
+  'settings.llm.hint': 'API 密钥由技能助手使用，助手会调用设为默认的 LLM。密钥只保存在服务器上：保存后仅显示末尾几位字符，也不会进入备份。',
   'settings.llm.custom': '自定义（兼容 OpenAI）',
   'settings.llm.key': 'API 密钥',
   'settings.llm.keyPlaceholder': '粘贴密钥',

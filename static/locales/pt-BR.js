@@ -377,11 +377,26 @@ export default {
   'skill.copy': 'Copiar',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown copiado',  // shown on the Copy button for a moment
   'skill.download': 'Baixar .md',  // link: downloads the skill as a .md file
+  'skill.ai.title': 'Pedir à LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'skill.ai.using': 'Usando {llm}',  // the default LLM and its model, shown in the request
+  'skill.ai.placeholder': 'O que você quer criar ou mudar neste skill?',  // empty request box
+  'skill.ai.hint': 'O Markdown inteiro vai junto com o pedido. A resposta substitui o texto; o anterior fica no histórico de versões.',  // what happens to the text of the skill
+  'skill.ai.send': 'Enviar',  // button
+  'skill.ai.cancel': 'Cancelar',  // button
+  'skill.ai.working': 'Processando…',  // beside the spinner, while the LLM answers
+  'skill.ai.done': 'Texto atualizado pela LLM',  // status after the answer became the text
+  'skill.ai.usage': 'Entrada: {input} tokens · Saída: {output} tokens',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.notConfigured': 'Nenhuma LLM padrão configurada.',  // no LLM marked as default in the settings
+  'skill.ai.noModel': 'Informe o modelo desta LLM em "{settings}".',  // {settings}: label of the Configure LLM menu item
+  'skill.ai.refused': 'A LLM recusou o pedido.',  // error
+  'skill.ai.truncated': 'A resposta veio cortada. O texto não foi alterado.',  // error: the answer hit the size limit
+  'skill.ai.network': 'Não foi possível falar com a LLM.',  // error: no connection or timeout
+  'skill.ai.error': 'A LLM devolveu um erro: {detail}',  // error reported by the provider
   'topbar.settings': 'Configurações',
   'topbar.settingsLlm': 'Configurar LLM',
   'topbar.settingsBackup': 'Configurar backup (Object Storage)',
   'settings.llm.title': 'Configurar LLM',
-  'settings.llm.hint': 'Chaves de API para funcionalidades futuras. Ficam guardadas só no servidor: depois de salvas, aparecem apenas os últimos caracteres, e nunca entram no backup.',
+  'settings.llm.hint': 'Chaves de API usadas pelo assistente dos skills, que chama a LLM marcada como padrão. Ficam guardadas só no servidor: depois de salvas, aparecem apenas os últimos caracteres, e nunca entram no backup.',
   'settings.llm.custom': 'Personalizado (compatível com OpenAI)',
   'settings.llm.key': 'Chave de API',
   'settings.llm.keyPlaceholder': 'Cole a chave',

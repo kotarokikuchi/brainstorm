@@ -377,11 +377,26 @@ export default {
   'skill.copy': 'コピー',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdownをコピーしました',  // shown on the Copy button for a moment
   'skill.download': '.mdをダウンロード',  // link: downloads the skill as a .md file
+  'skill.ai.title': 'LLMに依頼',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'skill.ai.using': '使用中: {llm}',  // the default LLM and its model, shown in the request
+  'skill.ai.placeholder': 'このスキルで作成または変更したい内容を入力してください',  // empty request box
+  'skill.ai.hint': 'Markdown全体が依頼と一緒に送信されます。回答でテキストが置き換えられ、以前のテキストはバージョン履歴に残ります。',  // what happens to the text of the skill
+  'skill.ai.send': '送信',  // button
+  'skill.ai.cancel': 'キャンセル',  // button
+  'skill.ai.working': '処理中…',  // beside the spinner, while the LLM answers
+  'skill.ai.done': 'LLMがテキストを更新しました',  // status after the answer became the text
+  'skill.ai.usage': '入力: {input} トークン · 出力: {output} トークン',  // what the last request to the LLM cost, shown beside the floating logo
+  'skill.ai.notConfigured': '既定のLLMが設定されていません。',  // no LLM marked as default in the settings
+  'skill.ai.noModel': '「{settings}」でこのLLMのモデルを指定してください。',  // {settings}: label of the Configure LLM menu item
+  'skill.ai.refused': 'LLMが依頼を拒否しました。',  // error
+  'skill.ai.truncated': '回答が途中で切れました。テキストは変更されていません。',  // error: the answer hit the size limit
+  'skill.ai.network': 'LLMに接続できませんでした。',  // error: no connection or timeout
+  'skill.ai.error': 'LLMがエラーを返しました: {detail}',  // error reported by the provider
   'topbar.settings': '設定',
   'topbar.settingsLlm': 'LLM の設定',
   'topbar.settingsBackup': 'バックアップの設定（オブジェクトストレージ）',
   'settings.llm.title': 'LLM の設定',
-  'settings.llm.hint': '今後の機能で使う API キーです。キーはサーバーにだけ保存され、保存後は末尾の数文字しか表示されません。バックアップにも含まれません。',
+  'settings.llm.hint': 'スキルのアシスタントが使う API キーです。アシスタントは既定に設定された LLM を呼び出します。キーはサーバーにだけ保存され、保存後は末尾の数文字しか表示されません。バックアップにも含まれません。',
   'settings.llm.custom': 'カスタム（OpenAI 互換）',
   'settings.llm.key': 'API キー',
   'settings.llm.keyPlaceholder': 'キーを貼り付け',

@@ -416,12 +416,26 @@
           <div class="skill-diff-bar"><button id="skill-close-compare" data-i18n="skill.closeCompare">Fechar comparação</button></div>
           <div id="skill-diff-lines"></div>
         </div>
+        <button id="skill-ai-usage" data-i18n-title="common.close" title="Fechar" hidden></button>
+        <button id="skill-ai-btn" data-i18n-title="skill.ai.title" title="Pedir à LLM" data-i18n-aria-label="skill.ai.title" aria-label="Pedir à LLM"></button>
       </div>
       <aside id="skill-versions" hidden>
         <p id="skill-no-versions" data-i18n="skill.noVersions" hidden>Nenhuma versão ainda.</p>
         <ul id="skill-version-list"></ul>
       </aside>
     </div>
+    <dialog id="skill-ai" aria-labelledby="skill-ai-title">
+      <h2 id="skill-ai-title"><span class="logo"></span><span data-i18n="skill.ai.title">Pedir à LLM</span></h2>
+      <p id="skill-ai-llm"><span></span> <a id="skill-ai-setup" href="#/settings/llm" data-i18n="topbar.settingsLlm" hidden>Configurar LLM</a></p>
+      <textarea id="skill-ai-prompt" maxlength="20000" data-i18n-placeholder="skill.ai.placeholder" data-i18n-aria-label="skill.ai.placeholder" placeholder="O que você quer criar ou mudar neste skill?" aria-label="O que você quer criar ou mudar neste skill?"></textarea>
+      <p class="muted" data-i18n="skill.ai.hint">O Markdown inteiro vai junto com o pedido. A resposta substitui o texto; o anterior fica no histórico de versões.</p>
+      <p id="skill-ai-error" role="alert" hidden></p>
+      <div class="skill-ai-actions">
+        <span id="skill-ai-busy" role="status" hidden><span class="spinner"></span><span data-i18n="skill.ai.working">Processando…</span></span>
+        <button id="skill-ai-cancel" type="button" data-i18n="skill.ai.cancel">Cancelar</button>
+        <button id="skill-ai-send" type="button" class="primary" data-i18n="skill.ai.send">Enviar</button>
+      </div>
+    </dialog>
   </section>
   <section id="board-view">
     <svg id="board-canvas"><g id="board-root"></g></svg>
