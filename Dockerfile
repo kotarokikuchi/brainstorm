@@ -7,7 +7,7 @@ ENV BRAINSTORM_HOST=0.0.0.0 \
     PYTHONUNBUFFERED=1
 
 WORKDIR /app
-COPY app.py store.py s3.py backup.py llm.py ./
+COPY app.py store.py s3.py backup.py llm.py llm_board.py ./
 COPY static ./static
 
 # runs as non-root; docker-compose swaps in your own user (so the files in ./data stay yours)

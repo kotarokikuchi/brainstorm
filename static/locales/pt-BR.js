@@ -377,27 +377,35 @@ export default {
   'skill.copy': 'Copiar',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown copiado',  // shown on the Copy button for a moment
   'skill.download': 'Baixar .md',  // link: downloads the skill as a .md file
-  'skill.ai.title': 'Pedir à LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
-  'skill.ai.using': 'Usando {llm}',  // the default LLM and its model, shown in the request
-  'skill.ai.placeholder': 'O que você quer criar ou mudar neste skill?',  // empty request box
-  'skill.ai.hint': 'O Markdown inteiro vai junto com o pedido. A resposta substitui o texto; o anterior fica no histórico de versões.',  // what happens to the text of the skill
-  'skill.ai.send': 'Enviar',  // button
-  'skill.ai.cancel': 'Cancelar',  // button
-  'skill.ai.working': 'Processando…',  // beside the spinner, while the LLM answers
-  'skill.ai.done': 'Texto atualizado pela LLM',  // status after the answer became the text
-  'skill.ai.usage': 'Entrada: {input} tokens · Saída: {output} tokens',  // what the last request to the LLM cost, shown beside the floating logo
-  'skill.ai.cleaned': '{n} caracteres ocultos removidos da resposta',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
-  'skill.ai.notConfigured': 'Nenhuma LLM padrão configurada.',  // no LLM marked as default in the settings
-  'skill.ai.noModel': 'Informe o modelo desta LLM em "{settings}".',  // {settings}: label of the Configure LLM menu item
-  'skill.ai.refused': 'A LLM recusou o pedido.',  // error
-  'skill.ai.truncated': 'A resposta veio cortada. O texto não foi alterado.',  // error: the answer hit the size limit
-  'skill.ai.network': 'Não foi possível falar com a LLM.',  // error: no connection or timeout
-  'skill.ai.error': 'A LLM devolveu um erro: {detail}',  // error reported by the provider
+  'ai.title': 'Pedir à LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'ai.using': 'Usando {llm}',  // the default LLM and its model, shown in the request
+  'ai.skillPlaceholder': 'O que você quer criar ou mudar neste skill?',  // empty request box, on a skill
+  'ai.skillHint': 'O Markdown inteiro vai junto com o pedido. A resposta substitui o texto; o anterior fica no histórico de versões.',  // what is sent and what happens to the text, on a skill
+  'ai.send': 'Enviar',  // button
+  'ai.cancel': 'Cancelar',  // button
+  'ai.working': 'Processando…',  // beside the spinner, while the LLM answers
+  'ai.done': 'Texto atualizado pela LLM',  // status after the answer became the text
+  'ai.usage': 'Entrada: {input} tokens · Saída: {output} tokens',  // what the last request to the LLM cost, shown beside the floating logo
+  'ai.cleaned': '{n} caracteres ocultos removidos da resposta',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
+  'ai.boardPlaceholder': 'O que você quer desenhar ou mudar neste quadro?',  // empty request box, on a board
+  'ai.boardHint': 'Um resumo das formas (posição, tamanho e texto) vai junto com o pedido; imagens não vão. A LLM pode criar, alterar e apagar formas. Ctrl+Z desfaz.',  // what is sent and what the LLM may do, on a board
+  'ai.boardConfirm': 'A resposta altera {changed} e apaga {deleted} formas que já existem. Aplicar?',  // asked before applying an answer that touches existing shapes
+  'ai.boardDeclined': 'Nada foi aplicado.',  // the person refused that question
+  'ai.boardDone': 'Formas: {added} criadas, {changed} alteradas, {deleted} apagadas',  // beside the logo: what the answer did to the board
+  'ai.rejected': '{n} operações inválidas descartadas',  // beside the logo: operations of the answer the server refused
+  'ai.noDrawing': 'A resposta não trouxe nenhum desenho válido. Nada foi alterado.',  // error: the answer had no usable drawing operation
+  'ai.busy': 'Já há um pedido à LLM em andamento. Aguarde ele terminar.',  // error: the server handles one request to the LLM at a time
+  'ai.notConfigured': 'Nenhuma LLM padrão configurada.',  // no LLM marked as default in the settings
+  'ai.noModel': 'Informe o modelo desta LLM em "{settings}".',  // {settings}: label of the Configure LLM menu item
+  'ai.refused': 'A LLM recusou o pedido.',  // error
+  'ai.truncated': 'A resposta veio cortada. O texto não foi alterado.',  // error: the answer hit the size limit
+  'ai.network': 'Não foi possível falar com a LLM.',  // error: no connection or timeout
+  'ai.error': 'A LLM devolveu um erro: {detail}',  // error reported by the provider
   'topbar.settings': 'Configurações',
   'topbar.settingsLlm': 'Configurar LLM',
   'topbar.settingsBackup': 'Configurar backup (Object Storage)',
   'settings.llm.title': 'Configurar LLM',
-  'settings.llm.hint': 'Chaves de API usadas pelo assistente dos skills, que chama a LLM marcada como padrão. Ficam guardadas só no servidor: depois de salvas, aparecem apenas os últimos caracteres, e nunca entram no backup.',
+  'settings.llm.hint': 'Chaves de API usadas pelos assistentes dos skills e dos quadros, que chamam a LLM marcada como padrão. Ficam guardadas só no servidor: depois de salvas, aparecem apenas os últimos caracteres, e nunca entram no backup.',
   'settings.llm.custom': 'Personalizado (compatível com OpenAI)',
   'settings.llm.key': 'Chave de API',
   'settings.llm.keyPlaceholder': 'Cole a chave',

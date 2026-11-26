@@ -1,7 +1,6 @@
 // E2E part: skills, the LLM assistant, settings, save conflicts and log out.
 // Run by tests/e2e.mjs with the other parts, or alone: node tests/e2e/skills-settings.mjs
-import { createServer } from 'node:http';
-import { assert, BASE, dlg, ev, finish, key, login, menu, n, shown, sleep, status, tab, typeText, unloadBlocked } from './harness.mjs';
+import { assert, BASE, fakeProvider, dlg, ev, finish, key, login, menu, n, shown, sleep, status, tab, typeText, unloadBlocked } from './harness.mjs';
 
 await login();
 
@@ -25,28 +24,22 @@ assert.deepEqual(await ev(`(async () => { const a = document.querySelector('#ski
 await sleep(1600);
 assert.equal(await ev(`document.querySelector('#skill-copy').textContent`), 'Copiar', 'the Copy button goes back to its label');
 // assistant: the floating logo opens a request to the default LLM (here, a fake OpenAI-compatible provider)
-const llmSeen = []; let llmAnswer = [200, { choices: [{ finish_reason: 'stop', message: { content: '# FEITO\u202e\n\n**OI**\u{E0041}\n' } }], usage: { prompt_tokens: 1234, completion_tokens: 56 } }];
-const fakeLlm = createServer((req, res) => { let raw = ''; req.on('data', c => raw += c); req.on('end', () => {
-  llmSeen.push({ url: req.url, auth: req.headers.authorization, body: JSON.parse(raw) });
-  setTimeout(() => { res.writeHead(llmAnswer[0], { 'Content-Type': 'application/json' }); res.end(JSON.stringify(llmAnswer[1])); }, 1200); }); });
-await new Promise(r => fakeLlm.listen(0, '127.0.0.1', r));
-fakeLlm.unref();
-const llmPut = (body) => ev(`fetch('/api/settings/llm/custom', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: ${JSON.stringify(JSON.stringify(body))} }).then(r => r.status)`);
-const aiState = () => ev(`(() => { const d = document.querySelector('#skill-ai'), q = s => d.querySelector(s); return { open: d.open, llm: q('#skill-ai-llm span').textContent, setup: !q('#skill-ai-setup').hidden, busy: !q('#skill-ai-busy').hidden, send: !q('#skill-ai-send').disabled, error: q('#skill-ai-error').hidden ? '' : q('#skill-ai-error').textContent }; })()`);
-const aiAsk = (text) => ev(`(() => { document.querySelector('#skill-ai-prompt').value = ${JSON.stringify(text)}; document.querySelector('#skill-ai-send').click(); })()`);
+const fake = await fakeProvider(), llmSeen = fake.seen;
+fake.says('# FEITO\u202e\n\n**OI**\u{E0041}\n', { prompt_tokens: 1234, completion_tokens: 56 });
+const aiState = () => ev(`(() => { const d = document.querySelector('#ai'), q = s => d.querySelector(s); return { open: d.open, llm: q('#ai-llm span').textContent, setup: !q('#ai-setup').hidden, busy: !q('#ai-busy').hidden, send: !q('#ai-send').disabled, error: q('#ai-error').hidden ? '' : q('#ai-error').textContent }; })()`);
+const aiAsk = (text) => ev(`(() => { document.querySelector('#ai-prompt').value = ${JSON.stringify(text)}; document.querySelector('#ai-send').click(); })()`);
 assert.notEqual(await ev(`document.querySelector('#skill-ai-btn').offsetParent`), null, 'the assistant logo floats over the skill');
 await ev(`document.querySelector('#skill-ai-btn').click()`); await sleep(600);
 assert.deepEqual(await aiState(), { open: true, llm: 'Nenhuma LLM padrão configurada.', setup: true, busy: false, send: false, error: '' }, 'without a default LLM the request cannot be sent and points to the settings');
-await ev(`document.querySelector('#skill-ai-cancel').click()`);
-assert.equal(await llmPut({ key: 'sk-fake-e2e-0000', model: 'fake-1', baseUrl: `http://127.0.0.1:${fakeLlm.address().port}/v1` }), 200);
-assert.equal(await llmPut({ default: true }), 200);
+await ev(`document.querySelector('#ai-cancel').click()`);
+await fake.use();
 await ev(`document.querySelector('#skill-ai-btn').click()`); await sleep(600);
 assert.deepEqual(await aiState(), { open: true, llm: 'Usando Personalizado (compatível com OpenAI) · fake-1', setup: false, busy: false, send: true, error: '' }, 'the request shows the selected LLM and its model');
 await aiAsk('deixe em maiúsculas'); await sleep(500);
 assert.deepEqual(await aiState(), { open: true, llm: 'Usando Personalizado (compatível com OpenAI) · fake-1', setup: false, busy: true, send: false, error: '' }, 'a spinner shows while the LLM works');
-assert.equal(await ev(`getComputedStyle(document.querySelector('#skill-ai-busy .spinner')).animationName`), 'spin');
+assert.equal(await ev(`getComputedStyle(document.querySelector('#ai-busy .spinner')).animationName`), 'spin');
 await sleep(2500);
-assert.deepEqual(await ev(`[document.querySelector('#skill-ai').open, document.querySelector('#skill-text').value, document.querySelector('#skill-preview h1')?.textContent]`), [false, '# FEITO\n\n**OI**\n', 'FEITO'], 'the answer becomes the Markdown');
+assert.deepEqual(await ev(`[document.querySelector('#ai').open, document.querySelector('#skill-text').value, document.querySelector('#skill-preview h1')?.textContent]`), [false, '# FEITO\n\n**OI**\n', 'FEITO'], 'the answer becomes the Markdown');
 assert.deepEqual(await ev(`[document.querySelector('#skill-ai-usage').offsetParent !== null, document.querySelector('#skill-ai-usage').textContent]`), [true, 'Entrada: 1.234 tokens · Saída: 56 tokens · 2 caracteres ocultos removidos da resposta'], 'the cost of the request shows beside the logo, and so do the hidden characters taken out of the answer');
 assert.deepEqual([llmSeen[0].url, llmSeen[0].auth, llmSeen[0].body.model], ['/v1/chat/completions', 'Bearer sk-fake-e2e-0000', 'fake-1']);
 assert.match(llmSeen[0].body.messages[1].content, /<document-([0-9a-f]{16})>\n\*\*oi\*\*\n<\/document-\1>\n\n<request-\1>\ndeixe em maiúsculas\n<\/request-\1>$/, 'the whole Markdown goes with the request, between tags with a random id');
@@ -54,16 +47,16 @@ await sleep(1200);
 const aiHist = await ev(`fetch('/api/maps/${skId}/history').then(r => r.json()).then(l => Promise.all(l.map(h => fetch('/api/maps/${skId}/history/' + h.version).then(r => r.json())))).then(l => l.map(b => b.content))`);
 assert.ok(aiHist.includes('**oi**'), 'the text from before the answer went to the history');
 assert.equal((await getSkill()).content, '# FEITO\n\n**OI**\n', 'the new text was saved');
-llmAnswer = [500, { error: { message: 'modelo fora do ar' } }];
+fake.answer = [500, { error: { message: 'modelo fora do ar' } }];
 await ev(`document.querySelector('#skill-ai-btn').click()`); await sleep(600);
 await aiAsk('de novo'); await sleep(2200);
 assert.equal(await ev(`document.querySelector('#skill-ai-usage').offsetParent`), null, 'a new request clears the previous cost');
 assert.deepEqual(await aiState(), { open: true, llm: 'Usando Personalizado (compatível com OpenAI) · fake-1', setup: false, busy: false, send: true, error: 'A LLM devolveu um erro: HTTP 500: modelo fora do ar' }, 'a provider error is shown and the request stays open');
 assert.equal(await ev(`document.querySelector('#skill-text').value`), '# FEITO\n\n**OI**\n', 'an error leaves the text alone');
 await aiAsk('e cancela'); await sleep(300);
-await ev(`document.querySelector('#skill-ai-cancel').click()`); await sleep(1800);
-assert.deepEqual(await ev(`[document.querySelector('#skill-ai').open, document.querySelector('#skill-text').value]`), [false, '# FEITO\n\n**OI**\n'], 'Cancel gives up on the request and drops its answer');
-assert.equal(await ev(`fetch('/api/settings/llm/custom', { method: 'DELETE' }).then(r => r.status)`), 204);
+await ev(`document.querySelector('#ai-cancel').click()`); await sleep(1800);
+assert.deepEqual(await ev(`[document.querySelector('#ai').open, document.querySelector('#skill-text').value]`), [false, '# FEITO\n\n**OI**\n'], 'Cancel gives up on the request and drops its answer');
+await fake.drop();
 await skType('**oi**'); await sleep(500);
 await ev(`(() => { const i = document.querySelector('#skill-tag-input'); i.value = 'teste'; i.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true })); })()`);
 assert.deepEqual(await ev(`[...document.querySelectorAll('#skill-tag-list .skill-tag')].map(c => c.firstChild.textContent)`), ['teste'], 'tag chip appears');

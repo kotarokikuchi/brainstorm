@@ -60,6 +60,10 @@ A whiteboard with a hand-drawn look, for diagrams and sketches.
 - **Canvas:** infinite, with pan and zoom; the board reopens exactly where you left it.
 - **Copy and paste:** between boards, and images or text from other programs.
 - **Export:** PNG and SVG.
+- **Ask the LLM:** the same floating logo opens a request on a board. A summary of the shapes
+  (position, size and text, never images) goes with it, and the answer is a list of drawing
+  operations: the LLM can add shapes, notes, texts and arrows, and change or delete what exists. An
+  answer that touches existing shapes asks first, and one Ctrl+Z undoes it all.
 
 ### Skills
 
@@ -127,9 +131,9 @@ first and is all or nothing. Details in [Automatic backup to Wasabi](#automatic-
 
 Stores API keys for Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter or an OpenAI-compatible
 server, with a default model per provider and one default provider. The keys stay on the server —
-the screen only shows their last characters — and are used by the skill assistant, which sends its
-requests to the default provider. Anthropic has a built-in default model; the other providers need
-the model typed in.
+the screen only shows their last characters — and are used by the assistants of the skills and of
+the boards, which send their requests to the default provider. Anthropic has a built-in default
+model; the other providers need the model typed in.
 
 ### Login and languages
 
@@ -223,9 +227,9 @@ all or nothing, signs nobody out and keeps the settings; while it runs, writes w
 503), and open tabs reload at the end. A backup from a newer version of the app is refused.
 
 **Configure LLM** holds the API keys (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter or an
-OpenAI-compatible server) used by the skill assistant: they are stored only on the server, and the
-screen shows just the masked ending. A request to the assistant sends the skill's whole text to the
-default provider.
+OpenAI-compatible server) used by the assistants of the skills and of the boards: they are stored
+only on the server, and the screen shows just the masked ending. A request sends the whole text of
+the skill, or a summary of the shapes of the board, to the default provider.
 
 To keep attachments directly on an external disk, use `BRAINSTORM_FILES=/path/to/disk` (with
 Docker, see the comment in `docker-compose.yml`).
@@ -256,6 +260,7 @@ port on `127.0.0.1`), set `BRAINSTORM_ALLOW_NO_LOGIN=1`.
 python3 -m unittest test_app        # server
 python3 -m unittest test_backup     # S3 client (SigV4), backup and restore against a fake S3
 python3 -m unittest test_llm        # LLM requests, against a fake provider
+python3 -m unittest test_llm_board  # what the board assistant accepts from the LLM
 node --test tests/*.test.mjs        # logic for maps, boards, skills and folders
 node tests/e2e.mjs                  # end to end in headless Chrome (~1.5 min, five parts side by side)
 ```

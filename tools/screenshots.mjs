@@ -134,9 +134,9 @@ await go('#/skill/review', 1500);
 await shot('skill');
 // the assistant: the floating logo opens the request, with the default LLM of the settings and a prompt typed in
 await ev(`document.querySelector('#skill-ai-btn').click()`); await sleep(800);
-await ev(`document.querySelector('#skill-ai-prompt').value = ${JSON.stringify(tr('Add an examples section and make the instructions more direct.'))}`);
+await ev(`document.querySelector('#ai-prompt').value = ${JSON.stringify(tr('Add an examples section and make the instructions more direct.'))}`);
 await shot('skill-assistant');
-await ev(`document.querySelector('#skill-ai-cancel').click()`); await sleep(300);
+await ev(`document.querySelector('#ai-cancel').click()`); await sleep(300);
 await ev(`document.querySelector('#skill-versions-btn').click()`); await sleep(800);
 await ev(`document.querySelector('#skill-version-list [data-compare]').click()`); await sleep(800);
 await shot('skill-versions');

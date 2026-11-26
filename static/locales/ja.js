@@ -377,27 +377,35 @@ export default {
   'skill.copy': 'コピー',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdownをコピーしました',  // shown on the Copy button for a moment
   'skill.download': '.mdをダウンロード',  // link: downloads the skill as a .md file
-  'skill.ai.title': 'LLMに依頼',  // title of the request to the LLM and tooltip of the floating logo that opens it
-  'skill.ai.using': '使用中: {llm}',  // the default LLM and its model, shown in the request
-  'skill.ai.placeholder': 'このスキルで作成または変更したい内容を入力してください',  // empty request box
-  'skill.ai.hint': 'Markdown全体が依頼と一緒に送信されます。回答でテキストが置き換えられ、以前のテキストはバージョン履歴に残ります。',  // what happens to the text of the skill
-  'skill.ai.send': '送信',  // button
-  'skill.ai.cancel': 'キャンセル',  // button
-  'skill.ai.working': '処理中…',  // beside the spinner, while the LLM answers
-  'skill.ai.done': 'LLMがテキストを更新しました',  // status after the answer became the text
-  'skill.ai.usage': '入力: {input} トークン · 出力: {output} トークン',  // what the last request to the LLM cost, shown beside the floating logo
-  'skill.ai.cleaned': '回答から非表示の文字を {n} 個削除しました',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
-  'skill.ai.notConfigured': '既定のLLMが設定されていません。',  // no LLM marked as default in the settings
-  'skill.ai.noModel': '「{settings}」でこのLLMのモデルを指定してください。',  // {settings}: label of the Configure LLM menu item
-  'skill.ai.refused': 'LLMが依頼を拒否しました。',  // error
-  'skill.ai.truncated': '回答が途中で切れました。テキストは変更されていません。',  // error: the answer hit the size limit
-  'skill.ai.network': 'LLMに接続できませんでした。',  // error: no connection or timeout
-  'skill.ai.error': 'LLMがエラーを返しました: {detail}',  // error reported by the provider
+  'ai.title': 'LLMに依頼',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'ai.using': '使用中: {llm}',  // the default LLM and its model, shown in the request
+  'ai.skillPlaceholder': 'このスキルで作成または変更したい内容を入力してください',  // empty request box, on a skill
+  'ai.skillHint': 'Markdown全体が依頼と一緒に送信されます。回答でテキストが置き換えられ、以前のテキストはバージョン履歴に残ります。',  // what is sent and what happens to the text, on a skill
+  'ai.send': '送信',  // button
+  'ai.cancel': 'キャンセル',  // button
+  'ai.working': '処理中…',  // beside the spinner, while the LLM answers
+  'ai.done': 'LLMがテキストを更新しました',  // status after the answer became the text
+  'ai.usage': '入力: {input} トークン · 出力: {output} トークン',  // what the last request to the LLM cost, shown beside the floating logo
+  'ai.cleaned': '回答から非表示の文字を {n} 個削除しました',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
+  'ai.boardPlaceholder': 'このボードで描きたいもの、変更したいことを入力してください',  // empty request box, on a board
+  'ai.boardHint': '図形の概要（位置・サイズ・テキスト）が依頼と一緒に送信されます。画像は送信されません。LLM は図形の作成・変更・削除ができます。Ctrl+Z で元に戻せます。',  // what is sent and what the LLM may do, on a board
+  'ai.boardConfirm': '回答は既存の図形を {changed} 個変更し、{deleted} 個削除します。適用しますか？',  // asked before applying an answer that touches existing shapes
+  'ai.boardDeclined': '何も適用されませんでした。',  // the person refused that question
+  'ai.boardDone': '図形: 作成 {added}、変更 {changed}、削除 {deleted}',  // beside the logo: what the answer did to the board
+  'ai.rejected': '無効な操作を {n} 件破棄しました',  // beside the logo: operations of the answer the server refused
+  'ai.noDrawing': '回答に有効な描画が含まれていません。何も変更されていません。',  // error: the answer had no usable drawing operation
+  'ai.busy': 'LLM への依頼がすでに進行中です。完了するまでお待ちください。',  // error: the server handles one request to the LLM at a time
+  'ai.notConfigured': '既定のLLMが設定されていません。',  // no LLM marked as default in the settings
+  'ai.noModel': '「{settings}」でこのLLMのモデルを指定してください。',  // {settings}: label of the Configure LLM menu item
+  'ai.refused': 'LLMが依頼を拒否しました。',  // error
+  'ai.truncated': '回答が途中で切れました。テキストは変更されていません。',  // error: the answer hit the size limit
+  'ai.network': 'LLMに接続できませんでした。',  // error: no connection or timeout
+  'ai.error': 'LLMがエラーを返しました: {detail}',  // error reported by the provider
   'topbar.settings': '設定',
   'topbar.settingsLlm': 'LLM の設定',
   'topbar.settingsBackup': 'バックアップの設定（オブジェクトストレージ）',
   'settings.llm.title': 'LLM の設定',
-  'settings.llm.hint': 'スキルのアシスタントが使う API キーです。アシスタントは既定に設定された LLM を呼び出します。キーはサーバーにだけ保存され、保存後は末尾の数文字しか表示されません。バックアップにも含まれません。',
+  'settings.llm.hint': 'スキルとボードのアシスタントが使う API キーです。アシスタントは既定に設定された LLM を呼び出します。キーはサーバーにだけ保存され、保存後は末尾の数文字しか表示されません。バックアップにも含まれません。',
   'settings.llm.custom': 'カスタム（OpenAI 互換）',
   'settings.llm.key': 'API キー',
   'settings.llm.keyPlaceholder': 'キーを貼り付け',

@@ -2,6 +2,7 @@ import io
 import json
 import re
 import tempfile
+import time
 import threading
 import unittest
 import urllib.error
@@ -198,6 +199,7 @@ class FakeProvider(BaseHTTPRequestHandler):
     def do_POST(self):
         body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         self.server.seen.append((self.path, self.headers.get("Authorization"), body))
+        time.sleep(getattr(self.server, "delay", 0))  # a test may ask for a slow provider
         status, answer = self.server.answer
         data = json.dumps(answer).encode()
         self.send_response(status)
@@ -207,7 +209,9 @@ class FakeProvider(BaseHTTPRequestHandler):
         self.wfile.write(data)
 
 
-class EndpointTest(unittest.TestCase):
+class ProviderCase(unittest.TestCase):
+    """The app with a fake provider beside it; the tests are in the subclasses."""
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.server = make_server(Path(self.tmp.name), 0)
@@ -239,6 +243,8 @@ class EndpointTest(unittest.TestCase):
         self.assertEqual(self.req("PUT", "/api/settings/llm/custom", cfg)[0], 200)
         self.assertEqual(self.req("PUT", "/api/settings/llm/custom", {"default": True})[0], 200)
 
+
+class EndpointTest(ProviderCase):
     def test_without_a_default_llm(self):
         self.assertEqual(self.req("GET", "/api/llm"), (200, {"provider": None, "model": ""}))
         self.assertEqual(self.req("POST", "/api/llm", {"prompt": "x", "content": ""}), (409, {"error": "not-configured", "detail": ""}))

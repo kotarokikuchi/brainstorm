@@ -377,27 +377,35 @@ export default {
   'skill.copy': '复制',  // button: copies the Markdown of the skill
   'skill.copied': '已复制 Markdown',  // shown on the Copy button for a moment
   'skill.download': '下载 .md',  // link: downloads the skill as a .md file
-  'skill.ai.title': '向 LLM 提出请求',  // title of the request to the LLM and tooltip of the floating logo that opens it
-  'skill.ai.using': '使用 {llm}',  // the default LLM and its model, shown in the request
-  'skill.ai.placeholder': '你想在这个技能中创建或修改什么？',  // empty request box
-  'skill.ai.hint': '整个 Markdown 会随请求一起发送。回答将替换文本；原来的文本保留在版本历史中。',  // what happens to the text of the skill
-  'skill.ai.send': '发送',  // button
-  'skill.ai.cancel': '取消',  // button
-  'skill.ai.working': '处理中…',  // beside the spinner, while the LLM answers
-  'skill.ai.done': 'LLM 已更新文本',  // status after the answer became the text
-  'skill.ai.usage': '输入：{input} 个 token · 输出：{output} 个 token',  // what the last request to the LLM cost, shown beside the floating logo
-  'skill.ai.cleaned': '已从回答中移除 {n} 个隐藏字符',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
-  'skill.ai.notConfigured': '尚未配置默认 LLM。',  // no LLM marked as default in the settings
-  'skill.ai.noModel': '请在“{settings}”中填写此 LLM 的模型。',  // {settings}: label of the Configure LLM menu item
-  'skill.ai.refused': 'LLM 拒绝了请求。',  // error
-  'skill.ai.truncated': '回答被截断，文本未更改。',  // error: the answer hit the size limit
-  'skill.ai.network': '无法连接到 LLM。',  // error: no connection or timeout
-  'skill.ai.error': 'LLM 返回了错误：{detail}',  // error reported by the provider
+  'ai.title': '向 LLM 提出请求',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'ai.using': '使用 {llm}',  // the default LLM and its model, shown in the request
+  'ai.skillPlaceholder': '你想在这个技能中创建或修改什么？',  // empty request box, on a skill
+  'ai.skillHint': '整个 Markdown 会随请求一起发送。回答将替换文本；原来的文本保留在版本历史中。',  // what is sent and what happens to the text, on a skill
+  'ai.send': '发送',  // button
+  'ai.cancel': '取消',  // button
+  'ai.working': '处理中…',  // beside the spinner, while the LLM answers
+  'ai.done': 'LLM 已更新文本',  // status after the answer became the text
+  'ai.usage': '输入：{input} 个 token · 输出：{output} 个 token',  // what the last request to the LLM cost, shown beside the floating logo
+  'ai.cleaned': '已从回答中移除 {n} 个隐藏字符',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
+  'ai.boardPlaceholder': '你想在这个白板上画什么或修改什么？',  // empty request box, on a board
+  'ai.boardHint': '形状的摘要（位置、大小和文字）会随请求一起发送；图片不会发送。LLM 可以创建、修改和删除形状。Ctrl+Z 可撤销。',  // what is sent and what the LLM may do, on a board
+  'ai.boardConfirm': '回答将修改 {changed} 个、删除 {deleted} 个已有的形状。要应用吗？',  // asked before applying an answer that touches existing shapes
+  'ai.boardDeclined': '未应用任何更改。',  // the person refused that question
+  'ai.boardDone': '形状：新建 {added} 个，修改 {changed} 个，删除 {deleted} 个',  // beside the logo: what the answer did to the board
+  'ai.rejected': '已丢弃 {n} 个无效操作',  // beside the logo: operations of the answer the server refused
+  'ai.noDrawing': '回答中没有有效的绘图，未做任何更改。',  // error: the answer had no usable drawing operation
+  'ai.busy': '已有一个发给 LLM 的请求正在进行，请等待它完成。',  // error: the server handles one request to the LLM at a time
+  'ai.notConfigured': '尚未配置默认 LLM。',  // no LLM marked as default in the settings
+  'ai.noModel': '请在“{settings}”中填写此 LLM 的模型。',  // {settings}: label of the Configure LLM menu item
+  'ai.refused': 'LLM 拒绝了请求。',  // error
+  'ai.truncated': '回答被截断，文本未更改。',  // error: the answer hit the size limit
+  'ai.network': '无法连接到 LLM。',  // error: no connection or timeout
+  'ai.error': 'LLM 返回了错误：{detail}',  // error reported by the provider
   'topbar.settings': '设置',
   'topbar.settingsLlm': '配置 LLM',
   'topbar.settingsBackup': '配置备份（Object Storage）',
   'settings.llm.title': '配置 LLM',
-  'settings.llm.hint': 'API 密钥由技能助手使用，助手会调用设为默认的 LLM。密钥只保存在服务器上：保存后仅显示末尾几位字符，也不会进入备份。',
+  'settings.llm.hint': 'API 密钥由技能和白板的助手使用，助手会调用设为默认的 LLM。密钥只保存在服务器上：保存后仅显示末尾几位字符，也不会进入备份。',
   'settings.llm.custom': '自定义（兼容 OpenAI）',
   'settings.llm.key': 'API 密钥',
   'settings.llm.keyPlaceholder': '粘贴密钥',

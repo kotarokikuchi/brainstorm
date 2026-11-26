@@ -377,27 +377,35 @@ export default {
   'skill.copy': 'Copy',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown copied',  // shown on the Copy button for a moment
   'skill.download': 'Download .md',  // link: downloads the skill as a .md file
-  'skill.ai.title': 'Ask the LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
-  'skill.ai.using': 'Using {llm}',  // the default LLM and its model, shown in the request
-  'skill.ai.placeholder': 'What do you want to create or change in this skill?',  // empty request box
-  'skill.ai.hint': 'The whole Markdown goes with the request. The answer replaces the text; the previous one stays in the version history.',  // what happens to the text of the skill
-  'skill.ai.send': 'Send',  // button
-  'skill.ai.cancel': 'Cancel',  // button
-  'skill.ai.working': 'Processing…',  // beside the spinner, while the LLM answers
-  'skill.ai.done': 'Text updated by the LLM',  // status after the answer became the text
-  'skill.ai.usage': 'Input: {input} tokens · Output: {output} tokens',  // what the last request to the LLM cost, shown beside the floating logo
-  'skill.ai.cleaned': '{n} hidden characters removed from the answer',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
-  'skill.ai.notConfigured': 'No default LLM is configured.',  // no LLM marked as default in the settings
-  'skill.ai.noModel': 'Set the model of this LLM in "{settings}".',  // {settings}: label of the Configure LLM menu item
-  'skill.ai.refused': 'The LLM declined the request.',  // error
-  'skill.ai.truncated': 'The answer came back cut short. The text was not changed.',  // error: the answer hit the size limit
-  'skill.ai.network': 'Could not reach the LLM.',  // error: no connection or timeout
-  'skill.ai.error': 'The LLM returned an error: {detail}',  // error reported by the provider
+  'ai.title': 'Ask the LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'ai.using': 'Using {llm}',  // the default LLM and its model, shown in the request
+  'ai.skillPlaceholder': 'What do you want to create or change in this skill?',  // empty request box, on a skill
+  'ai.skillHint': 'The whole Markdown goes with the request. The answer replaces the text; the previous one stays in the version history.',  // what is sent and what happens to the text, on a skill
+  'ai.send': 'Send',  // button
+  'ai.cancel': 'Cancel',  // button
+  'ai.working': 'Processing…',  // beside the spinner, while the LLM answers
+  'ai.done': 'Text updated by the LLM',  // status after the answer became the text
+  'ai.usage': 'Input: {input} tokens · Output: {output} tokens',  // what the last request to the LLM cost, shown beside the floating logo
+  'ai.cleaned': '{n} hidden characters removed from the answer',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
+  'ai.boardPlaceholder': 'What do you want to draw or change on this board?',  // empty request box, on a board
+  'ai.boardHint': 'A summary of the shapes (position, size and text) goes with the request; images do not. The LLM can create, change and delete shapes. Ctrl+Z undoes it.',  // what is sent and what the LLM may do, on a board
+  'ai.boardConfirm': 'The answer changes {changed} and deletes {deleted} shapes that already exist. Apply it?',  // asked before applying an answer that touches existing shapes
+  'ai.boardDeclined': 'Nothing was applied.',  // the person refused that question
+  'ai.boardDone': 'Shapes: {added} created, {changed} changed, {deleted} deleted',  // beside the logo: what the answer did to the board
+  'ai.rejected': '{n} invalid operations discarded',  // beside the logo: operations of the answer the server refused
+  'ai.noDrawing': 'The answer brought no valid drawing. Nothing was changed.',  // error: the answer had no usable drawing operation
+  'ai.busy': 'A request to the LLM is already in progress. Wait for it to finish.',  // error: the server handles one request to the LLM at a time
+  'ai.notConfigured': 'No default LLM is configured.',  // no LLM marked as default in the settings
+  'ai.noModel': 'Set the model of this LLM in "{settings}".',  // {settings}: label of the Configure LLM menu item
+  'ai.refused': 'The LLM declined the request.',  // error
+  'ai.truncated': 'The answer came back cut short. The text was not changed.',  // error: the answer hit the size limit
+  'ai.network': 'Could not reach the LLM.',  // error: no connection or timeout
+  'ai.error': 'The LLM returned an error: {detail}',  // error reported by the provider
   'topbar.settings': 'Settings',
   'topbar.settingsLlm': 'Configure LLM',
   'topbar.settingsBackup': 'Configure backup (Object Storage)',
   'settings.llm.title': 'Configure LLM',
-  'settings.llm.hint': 'API keys used by the skill assistant, which calls the LLM marked as default. They are stored only on the server: once saved, only the last characters are shown, and they never go into the backup.',
+  'settings.llm.hint': 'API keys used by the assistants of the skills and of the boards, which call the LLM marked as default. They are stored only on the server: once saved, only the last characters are shown, and they never go into the backup.',
   'settings.llm.custom': 'Custom (OpenAI-compatible)',
   'settings.llm.key': 'API key',
   'settings.llm.keyPlaceholder': 'Paste the key',

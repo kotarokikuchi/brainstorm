@@ -3,10 +3,11 @@
 
 import {
   createElement, resizeTo, elementPaths, fillPath, elementBounds, DEFAULTS, elementAt, elementsInBox,
-  moveElements, alignElements, resizeElement, bringToFront, sendToBack, duplicateElements, elementsHitBy, paint, elementsInPolygon, forwardOne, backwardOne, okElement, sanitizeElement,
+  moveElements, alignElements, resizeElement, selectionBounds, bringToFront, sendToBack, duplicateElements, elementsHitBy, paint, elementsInPolygon, forwardOne, backwardOne, okElement, sanitizeElement,
 } from './board-model.js';
 import { History, safeUrl, wrapLines, isHex, FILE_ID } from './model.js';
 import { t } from './i18n.js';
+import { openAssistant, closeAssistant, costNotes } from './assistant.js';
 
 const $ = (s) => document.querySelector(s);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -36,7 +37,7 @@ const NOTE_PAD = 12, NOTE_SIZE = 200, NOTE_COLOR = '#ffec99';  // tools that sho
 export function initBoard(d) { deps = d; }
 export const currentBoard = () => board;
 export const boardPlace = () => ({ view: { ...view }, selection: [...selection] });
-export function closeBoard() { board = null; }
+export function closeBoard() { board = null; closeAssistant(); $('#board-ai-usage').hidden = true; }
 
 export const newBoard = (id, title = 'Untitled board') => ({ id, version: 0, type: 'board', title, elements: [] });
 
@@ -383,7 +384,7 @@ let pendingPaste = 0;
 imageInput.addEventListener('change', () => { const f = imageInput.files[0]; imageInput.value = ''; insertImage(f); });
 // system clipboard: works across tabs and after a reload (the clipboard variable is only the fallback)
 const CLIP = 'application/x-brainstorm-board', MAX_CLIP = 1e6;
-const boardKeys = (e) => board && document.body.dataset.view === 'board' && !e.target.closest?.('input, textarea, select');
+const boardKeys = (e) => board && document.body.dataset.view === 'board' && !e.target.closest?.('input, textarea, select, dialog');
 let pendingCut = 0;
 const selected = () => board.elements.filter(x => selection.includes(x.id));
 // images carry their source board: pasting into another board copies the file into it
@@ -661,6 +662,167 @@ props.addEventListener('click', (e) => {
   if (prop) setProp(prop, NUMERIC.has(prop) ? Number(btn.dataset.value) : btn.dataset.value);
 });
 $('#board-opacity').addEventListener('change', (e) => { setProp('opacity', Number(e.target.value)); e.target.blur(); });
+
+// ---------- Assistant: a request and a description of the board go to the default LLM, which answers with drawing operations ----------
+// The server rebuilt every operation from a closed list of types, fields and ranges (llm_board.py). Here they become
+// elements through the same checks as a paste from outside, with ids made here; and elements that already exist are
+// only reached through the names they were given in the request.
+const AI_SENT = 500, AI_LIMIT = 100000;
+const AI_STYLE = ['strokeColor', 'backgroundColor', 'fillStyle', 'strokeWidth', 'strokeStyle', 'fontSize'];
+const AI_SHAPES = new Set(['rectangle', 'diamond', 'ellipse']), AI_LINES = new Set(['arrow', 'line']);
+
+// What the model is told: the visible area and, for each element, its type, box and text. Never an image, a link or an
+// id: ids[i] is the element the model knows as e(i + 1).
+function boardSummary() {
+  const k = view.k, ids = [], elements = [];
+  for (const e of board.elements) {
+    const b = elementBounds(e), box = [b.x, b.y, b.w, b.h].map(Math.round);
+    if (ids.length >= AI_SENT || !box.every(Number.isFinite) || box.some(n => Math.abs(n) > AI_LIMIT)) continue;
+    ids.push(e.id);
+    elements.push({ type: e.type, x: box[0], y: box[1], w: Math.max(0, box[2]), h: Math.max(0, box[3]),
+      ...(typeof e.text === 'string' && e.text ? { text: e.text.slice(0, 300) } : {}) });
+  }
+  const within = (n) => Math.max(-AI_LIMIT, Math.min(AI_LIMIT, Math.round(n)));
+  return { ids, board: { elements, view: { x: within(-view.x / k), y: within(-view.y / k), w: Math.max(1, within(svg.clientWidth / k)), h: Math.max(1, within(svg.clientHeight / k)) } } };
+}
+
+// the element of the board that the model called e1, e2..., if it was sent and still exists
+const sentElement = (name, ids) => (/^e[1-9][0-9]{0,3}$/.test(name ?? '') ? board.elements.find(x => x.id === ids[Number(name.slice(1)) - 1]) : undefined);
+
+// how many existing elements an answer would change and delete (asked about before anything is applied)
+function boardChanges(ops, ids) {
+  const hit = (kind) => new Set(ops.filter(o => o.op === kind).map(o => sentElement(o.id, ids)).filter(Boolean)).size;
+  return { changed: hit('update'), deleted: hit('delete') };
+}
+
+// point on the border of box r (plus a small gap) on the way to [tx, ty]: where a line joining two shapes starts
+function borderPoint(r, [tx, ty]) {
+  const cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = tx - cx, dy = ty - cy;
+  if (!dx && !dy) return [cx, cy];
+  const s = Math.min(dx ? (r.w / 2 + 6) / Math.abs(dx) : Infinity, dy ? (r.h / 2 + 6) / Math.abs(dy) : Infinity);
+  return [cx + dx * s, cy + dy * s];
+}
+
+// Applies the operations as one undo step. Returns how many elements were added, changed and deleted, or null when
+// nothing was done.
+function drawOperations(ops, ids) {
+  const before = snapshot(), named = new Map(), added = [];
+  const styleOf = (op) => Object.fromEntries(AI_STYLE.filter(key => op[key] != null).map(key => [key, op[key]]));
+  const make = (type, x, y, opts) => createElement(type, [x, y], { ...DEFAULTS, fontSize: 20, ...TEXT_DEFAULTS, ...opts });
+  const keep = (e) => {  // same gate as a paste from another site
+    if (!okElement(e)) return null;
+    const clean = sanitizeElement(e);
+    board.elements.push(clean);
+    added.push(clean.id);
+    return clean;
+  };
+  // shapes, notes and texts first, so that a line can join anything named in the same answer
+  for (const op of ops) {
+    if (op.op !== 'add') continue;
+    if (AI_SHAPES.has(op.type)) {
+      const shape = make(op.type, op.x, op.y, { ...styleOf(op), w: op.w, h: op.h });
+      const label = typeof op.label === 'string' && op.label.trim()
+        ? make('text', 0, 0, { text: op.label, textAlign: 'center', fontSize: op.fontSize ?? 20, strokeColor: op.strokeColor ?? DEFAULTS.strokeColor }) : null;
+      if (label) {
+        measureText(label);
+        // a label that does not fit widens the shape around its centre
+        const w = Math.max(shape.w, label.w + 24), h = Math.max(shape.h, label.h + 16);
+        Object.assign(shape, { x: shape.x - (w - shape.w) / 2, y: shape.y - (h - shape.h) / 2, w, h });
+        Object.assign(label, { x: shape.x + (w - label.w) / 2, y: shape.y + (h - label.h) / 2 });
+      }
+      const kept = keep(shape);
+      if (kept && op.name) named.set(op.name, kept);
+      if (kept && label) keep(label);
+    } else if (op.type === 'note' && typeof op.text === 'string') {
+      const note = make('note', op.x, op.y, { ...styleOf(op), backgroundColor: isHex(op.backgroundColor) ? op.backgroundColor : NOTE_COLOR, w: op.w, h: op.h, text: op.text });
+      fitNote(note);
+      keep(note);
+    } else if (op.type === 'text' && typeof op.text === 'string') {
+      const text = make('text', op.x, op.y, { ...styleOf(op), text: op.text });
+      measureText(text);
+      keep(text);
+    }
+  }
+  for (const op of ops) {
+    if (op.op !== 'add' || !AI_LINES.has(op.type)) continue;
+    let pts = Array.isArray(op.points) ? op.points : null;
+    if (!pts) {
+      const a = named.get(op.from) ?? sentElement(op.from, ids), b = named.get(op.to) ?? sentElement(op.to, ids);
+      if (!a || !b || a === b) continue;
+      const ra = elementBounds(a), rb = elementBounds(b), mid = (r) => [r.x + r.w / 2, r.y + r.h / 2];
+      pts = [borderPoint(ra, mid(rb)), borderPoint(rb, mid(ra))];
+    }
+    if (!pts.every(p => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite))) continue;
+    const line = make(op.type, pts[0][0], pts[0][1], styleOf(op));
+    line.points = pts.map(([x, y]) => [x - pts[0][0], y - pts[0][1]]);
+    keep(line);
+  }
+  // then what already exists: only elements that were sent with the request
+  const touched = new Set(), gone = new Set();
+  for (const op of ops) {
+    const e = op.op === 'update' || op.op === 'delete' ? sentElement(op.id, ids) : null;
+    if (!e) continue;
+    if (op.op === 'delete') { board.elements = board.elements.filter(x => x !== e); touched.delete(e.id); gone.add(e.id); continue; }
+    const was = { ...e }, b = elementBounds(e), points = Array.isArray(e.points);
+    if (Number.isFinite(op.x)) e.x += op.x - b.x;  // the model saw the box of the element, which for a line is not its origin
+    if (Number.isFinite(op.y)) e.y += op.y - b.y;
+    if (!points && e.type !== 'text') for (const key of ['w', 'h']) if (Number.isFinite(op[key]) && op[key] > 0) e[key] = op[key];
+    if (HAS_TEXT.has(e.type) && typeof op.text === 'string' && op.text.trim()) e.text = op.text;
+    if (e.type !== 'image') Object.assign(e, styleOf(op));
+    if (e.type === 'text') measureText(e);
+    if (e.type === 'note') fitNote(e);
+    if (okElement(e)) touched.add(e.id);
+    else { for (const key of Object.keys(e)) if (!(key in was)) delete e[key]; Object.assign(e, was); }  // a change that broke it is undone
+  }
+  if (!added.length && !touched.size && !gone.size) { board.elements = JSON.parse(before); return null; }
+  setTool('select');
+  selection = added;
+  // the new elements come into view when they landed outside it
+  const box = selectionBounds(board.elements, added), k = view.k;
+  if (box && (box.x + box.w < -view.x / k || box.x > (svg.clientWidth - view.x) / k || box.y + box.h < -view.y / k || box.y > (svg.clientHeight - view.y) / k)) {
+    view.x = svg.clientWidth / 2 - (box.x + box.w / 2) * k;
+    view.y = svg.clientHeight / 2 - (box.y + box.h / 2) * k;
+  }
+  changed(before);
+  return { added: added.length, changed: touched.size, deleted: gone.size };
+}
+
+function askAboutBoard() {
+  const doc = board;
+  if (!doc) return;
+  if (editingText) commitText();
+  let ids = [], did = null;
+  openAssistant({
+    placeholder: t('ai.boardPlaceholder'),
+    hint: t('ai.boardHint'),
+    path: '/api/llm/board',
+    body: (prompt) => { const sum = boardSummary(); ids = sum.ids; return { prompt, board: sum.board }; },
+    valid: (data) => Array.isArray(data?.operations),
+    alive: () => board === doc,
+    start: () => { $('#board-ai-usage').hidden = true; },
+    apply: async (data) => {
+      // an answer that touches what already exists is shown in numbers first: a text of the board may have talked
+      // the model into it. And the board as it is goes to the version history before being changed.
+      const { changed: c, deleted: d } = boardChanges(data.operations, ids);
+      if (c || d) {
+        if (!confirm(t('ai.boardConfirm', { changed: c, deleted: d }))) return t('ai.boardDeclined');
+        await deps.flushSave();
+        const h = board === doc && await deps.api('POST', `/${doc.id}/history`, {});
+        if (board !== doc) return null;
+        if (!h.ok) return t('skill.versionError');
+      }
+      did = drawOperations(data.operations, ids);
+      return did ? null : t('ai.noDrawing');
+    },
+    done: (data) => {
+      const notes = [t('ai.boardDone', did), ...(data.rejected > 0 ? [t('ai.rejected', { n: data.rejected })] : []), ...costNotes(data)];
+      $('#board-ai-usage').hidden = false;
+      $('#board-ai-usage').textContent = notes.join(' · ');
+    },
+  });
+}
+$('#board-ai-btn').onclick = askAboutBoard;
+$('#board-ai-usage').onclick = (e) => { e.currentTarget.hidden = true; };
 
 // ---------- Text ----------
 const textArea = $('#board-text');

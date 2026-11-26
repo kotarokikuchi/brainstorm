@@ -416,26 +416,14 @@
           <div class="skill-diff-bar"><button id="skill-close-compare" data-i18n="skill.closeCompare">Fechar comparação</button></div>
           <div id="skill-diff-lines"></div>
         </div>
-        <button id="skill-ai-usage" data-i18n-title="common.close" title="Fechar" hidden></button>
-        <button id="skill-ai-btn" data-i18n-title="skill.ai.title" title="Pedir à LLM" data-i18n-aria-label="skill.ai.title" aria-label="Pedir à LLM"></button>
+        <button id="skill-ai-usage" class="ai-usage" data-i18n-title="common.close" title="Fechar" hidden></button>
+        <button id="skill-ai-btn" class="ai-btn" data-i18n-title="ai.title" title="Pedir à LLM" data-i18n-aria-label="ai.title" aria-label="Pedir à LLM"></button>
       </div>
       <aside id="skill-versions" hidden>
         <p id="skill-no-versions" data-i18n="skill.noVersions" hidden>Nenhuma versão ainda.</p>
         <ul id="skill-version-list"></ul>
       </aside>
     </div>
-    <dialog id="skill-ai" aria-labelledby="skill-ai-title">
-      <h2 id="skill-ai-title"><span class="logo"></span><span data-i18n="skill.ai.title">Pedir à LLM</span></h2>
-      <p id="skill-ai-llm"><span></span> <a id="skill-ai-setup" href="#/settings/llm" data-i18n="topbar.settingsLlm" hidden>Configurar LLM</a></p>
-      <textarea id="skill-ai-prompt" maxlength="20000" data-i18n-placeholder="skill.ai.placeholder" data-i18n-aria-label="skill.ai.placeholder" placeholder="O que você quer criar ou mudar neste skill?" aria-label="O que você quer criar ou mudar neste skill?"></textarea>
-      <p class="muted" data-i18n="skill.ai.hint">O Markdown inteiro vai junto com o pedido. A resposta substitui o texto; o anterior fica no histórico de versões.</p>
-      <p id="skill-ai-error" role="alert" hidden></p>
-      <div class="skill-ai-actions">
-        <span id="skill-ai-busy" role="status" hidden><span class="spinner"></span><span data-i18n="skill.ai.working">Processando…</span></span>
-        <button id="skill-ai-cancel" type="button" data-i18n="skill.ai.cancel">Cancelar</button>
-        <button id="skill-ai-send" type="button" class="primary" data-i18n="skill.ai.send">Enviar</button>
-      </div>
-    </dialog>
   </section>
   <section id="board-view">
     <svg id="board-canvas"><g id="board-root"></g></svg>
@@ -479,6 +467,8 @@
         <p data-i18n="board.props.actions">Ações</p><div class="seg"><button data-act="duplicate" data-i18n-title="common.duplicate" title="Duplicar" data-i18n-aria-label="common.duplicate" aria-label="Duplicar"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button><button data-act="delete" data-i18n-title="common.delete" title="Apagar" data-i18n-aria-label="common.delete" aria-label="Apagar"><svg viewBox="0 0 24 24"><use href="#i-trash"/></svg></button><button data-act="link" data-i18n-title="board.props.link" title="Link (Ctrl+K)" data-i18n-aria-label="common.link" aria-label="Link"><svg viewBox="0 0 24 24"><use href="#i-link"/></svg></button></div>
       </div>
     </div>
+    <button id="board-ai-usage" class="ai-usage" data-i18n-title="common.close" title="Fechar" hidden></button>
+    <button id="board-ai-btn" class="ai-btn" data-i18n-title="ai.title" title="Pedir à LLM" data-i18n-aria-label="ai.title" aria-label="Pedir à LLM"></button>
     <div id="board-bottom" class="card">
       <button id="board-zoom-out" class="icon" data-i18n-title="board.zoomOut" title="Diminuir zoom (Ctrl −)"><svg viewBox="0 0 24 24"><use href="#i-minus"/></svg></button>
       <button id="board-zoom" data-i18n-title="zoom.reset" title="Zoom 100%">100%</button>
@@ -505,6 +495,20 @@
       </dl>
     </div>
   </section>
+
+  <!-- the request to the LLM, shared by skills and boards (assistant.js) -->
+  <dialog id="ai" aria-labelledby="ai-title">
+    <h2 id="ai-title"><span class="logo"></span><span data-i18n="ai.title">Pedir à LLM</span></h2>
+    <p id="ai-llm"><span></span> <a id="ai-setup" href="#/settings/llm" data-i18n="topbar.settingsLlm" hidden>Configurar LLM</a></p>
+    <textarea id="ai-prompt" maxlength="20000"></textarea>
+    <p id="ai-hint" class="muted"></p>
+    <p id="ai-error" role="alert" hidden></p>
+    <div class="ai-actions">
+      <span id="ai-busy" role="status" hidden><span class="spinner"></span><span data-i18n="ai.working">Processando…</span></span>
+      <button id="ai-cancel" type="button" data-i18n="ai.cancel">Cancelar</button>
+      <button id="ai-send" type="button" class="primary" data-i18n="ai.send">Enviar</button>
+    </div>
+  </dialog>
 
   <script type="module" src="app.js"></script>
 </body>

@@ -71,6 +71,10 @@ Pizarra morotĩ ojoguáva pópe ojehaívape, ejapo hag̃ua diagrama ha boceto.
 - **Lienzo:** ijapy'ỹva, ikatu emongu'e ha ejapo zoom; pizarra oñembojuruja jey rehejahaguépe.
 - **Mbohasarã ha mboja:** pizarra pa'ũme, ha avei ta'ãnga térã moñe'ẽrã ambue tembiporu'ígui.
 - **Guerahauka:** PNG ha SVG.
+- **Ejerure LLM-pe:** upe logo ovevéva avei oipe'a peteĩ jerure pizarra-pe. Oho hendive peteĩ
+  ñemombyky umi ysaja rehegua (tenda, tuichakue ha moñe'ẽrã, araka'eve ta'ãnga), ha ñembohovái ha'e
+  peteĩ tysýi tembiapo ta'ãngarã: LLM ikatu omoheñói ysaja, nota, moñe'ẽrã ha hu'y, ha omoambue térã
+  ombogue oĩmava. Ñembohovái opokóva ysaja oĩmavare oporandu raẽ, ha peteĩ Ctrl+Z ombojevy opavave.
 
 ### Skills
 
@@ -140,9 +144,9 @@ añoite: ñepyrũrã oñeñongatujey opa mba'e ag̃agua, ha ojejapopaite térã 
 
 Oñongatu API clave Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter térã mohendahavusu
 ojokupytýva OpenAI ndive peg̃uarã, peteĩ modelo ypygua proveedor ñavo ha peteĩ proveedor ypygua
-reheve. Umi clave opyta mohendahavusúpe — mba'erechaha ohechauka tai pahagua añoite — ha oiporu
-skill pytyvõhára, omondóva ijerure proveedor ypyguápe. Anthropic oguereko peteĩ modelo ypygua; ambue
-proveedor-pe tekotevẽ ojehai modelo.
+reheve. Umi clave opyta mohendahavusúpe — mba'erechaha ohechauka tai pahagua añoite — ha oiporu umi
+pytyvõhára skill ha pizarra pegua, omondóva ijerure proveedor ypyguápe. Anthropic oguereko peteĩ
+modelo ypygua; ambue proveedor-pe tekotevẽ ojehai modelo.
 
 ### Jeike ha ñe'ẽ
 
@@ -238,9 +242,9 @@ oñemboguevi); ñemyengovia ojejapopaite térã ndojejapói mba'eve, nomosẽi a
 Ñongatujey tembiporu'i versión ipyahuvévagui noñemoneĩri.
 
 **LLM ñemboheko** oñongatu API clave (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter térã
-mohendahavusu ojokupytýva OpenAI ndive) oiporúva skill pytyvõhára: oñeñongatu mohendahavusúpe
-añoite, ha mba'erechaha ohechauka ipaha añoite, ambue oñemokañy. Peteĩ jerure pytyvõhárape omondo
-skill moñe'ẽrã tuichakue proveedor ypyguápe.
+mohendahavusu ojokupytýva OpenAI ndive) oiporúva umi pytyvõhára skill ha pizarra pegua: oñeñongatu
+mohendahavusúpe añoite, ha mba'erechaha ohechauka ipaha añoite, ambue oñemokañy. Peteĩ jerure omondo
+proveedor ypyguápe skill moñe'ẽrã tuichakue, térã peteĩ ñemombyky pizarra ysaja rehegua.
 
 Eñongatu hag̃ua moirũha disco okapeguápe voi, eiporu `BRAINSTORM_FILES=/path/to/disk` (Docker
 ndive, ehecha je'erei oĩva `docker-compose.yml`-pe).
@@ -271,6 +275,7 @@ puerto `127.0.0.1`-pe añoite), emoĩ `BRAINSTORM_ALLOW_NO_LOGIN=1`.
 python3 -m unittest test_app        # mohendahavusu
 python3 -m unittest test_backup     # cliente S3 (SigV4), ñongatujey ha ñembojevy peteĩ S3 gua'u ndive
 python3 -m unittest test_llm        # jerure LLM-pe, peteĩ proveedor gua'u ndive
+python3 -m unittest test_llm_board  # mba'épa pizarra pytyvõhára oguerohory LLM-gui
 node --test tests/*.test.mjs        # mapa, pizarra, skill ha ñongatuha lógica
 node tests/e2e.mjs                  # ñepyrũ guive paha peve Chrome headless-pe (~1,5 min, po pehẽngue oñondive)
 ```

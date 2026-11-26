@@ -378,27 +378,35 @@ export default {
   'skill.copy': 'Mbohasarã',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown oñembohasáma',  // shown on the Copy button for a moment
   'skill.download': 'Mboguejy .md',  // link: downloads the skill as a .md file
-  'skill.ai.title': 'Ejerure LLM-pe',  // title of the request to the LLM and tooltip of the floating logo that opens it
-  'skill.ai.using': 'Ojeporu {llm}',  // the default LLM and its model, shown in the request
-  'skill.ai.placeholder': 'Mba\'épa remoheñóise térã remoambuese ko skill-pe?',  // empty request box
-  'skill.ai.hint': 'Markdown tuichakue oho jerure ndive. Ñembohovái omyengovia moñe\'ẽrã; upe mboyvegua opyta versión rembiasakuépe.',  // what happens to the text of the skill
-  'skill.ai.send': 'Mondo',  // button
-  'skill.ai.cancel': 'Heja',  // button
-  'skill.ai.working': 'Oñemba\'apo hína…',  // beside the spinner, while the LLM answers
-  'skill.ai.done': 'LLM ombopyahu moñe\'ẽrã',  // status after the answer became the text
-  'skill.ai.usage': 'Jeike: {input} token · Ñesẽ: {output} token',  // what the last request to the LLM cost, shown beside the floating logo
-  'skill.ai.cleaned': '{n} tai kañymby oñeguenohẽ ñembohováigui',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
-  'skill.ai.notConfigured': 'Ndaipóri LLM ypygua oñemboheko\'akue.',  // no LLM marked as default in the settings
-  'skill.ai.noModel': 'Emoĩ ko LLM modelo "{settings}"-pe.',  // {settings}: label of the Configure LLM menu item
-  'skill.ai.refused': 'LLM ombotove jerure.',  // error
-  'skill.ai.truncated': 'Ñembohovái oguahẽ oñekytĩ. Moñe\'ẽrã noñemoambuéi.',  // error: the answer hit the size limit
-  'skill.ai.network': 'Ndaikatúi oñeñe\'ẽ LLM ndive.',  // error: no connection or timeout
-  'skill.ai.error': 'LLM ome\'ẽ peteĩ jejavy: {detail}',  // error reported by the provider
+  'ai.title': 'Ejerure LLM-pe',  // title of the request to the LLM and tooltip of the floating logo that opens it
+  'ai.using': 'Ojeporu {llm}',  // the default LLM and its model, shown in the request
+  'ai.skillPlaceholder': 'Mba\'épa remoheñóise térã remoambuese ko skill-pe?',  // empty request box, on a skill
+  'ai.skillHint': 'Markdown tuichakue oho jerure ndive. Ñembohovái omyengovia moñe\'ẽrã; upe mboyvegua opyta versión rembiasakuépe.',  // what is sent and what happens to the text, on a skill
+  'ai.send': 'Mondo',  // button
+  'ai.cancel': 'Heja',  // button
+  'ai.working': 'Oñemba\'apo hína…',  // beside the spinner, while the LLM answers
+  'ai.done': 'LLM ombopyahu moñe\'ẽrã',  // status after the answer became the text
+  'ai.usage': 'Jeike: {input} token · Ñesẽ: {output} token',  // what the last request to the LLM cost, shown beside the floating logo
+  'ai.cleaned': '{n} tai kañymby oñeguenohẽ ñembohováigui',  // beside the cost: control, bidirectional or invisible characters the server took out of the answer
+  'ai.boardPlaceholder': 'Mba\'épa rembosako\'ise térã remoambuese ko pizarra-pe?',  // empty request box, on a board
+  'ai.boardHint': 'Peteĩ ñemombyky umi ysaja rehegua (tenda, tuichakue ha moñe\'ẽrã) oho jerure ndive; ta\'ãnga ndohói. LLM ikatu omoheñói, omoambue ha ombogue ysaja. Ctrl+Z ombojevy.',  // what is sent and what the LLM may do, on a board
+  'ai.boardConfirm': 'Ñembohovái omoambue {changed} ha ombogue {deleted} ysaja oĩmava. Ejapóta?',  // asked before applying an answer that touches existing shapes
+  'ai.boardDeclined': 'Ndojejapói mba\'eve.',  // the person refused that question
+  'ai.boardDone': 'Ysaja: {added} oñemoheñói, {changed} oñemoambue, {deleted} oñembogue',  // beside the logo: what the answer did to the board
+  'ai.rejected': '{n} tembiapo ndoikóiva oñemombo',  // beside the logo: operations of the answer the server refused
+  'ai.noDrawing': 'Ñembohovái ndoguerúi ta\'ãnga oikóva. Noñemoambuéi mba\'eve.',  // error: the answer had no usable drawing operation
+  'ai.busy': 'Oĩma peteĩ jerure LLM-pe oikóva. Eha\'arõ opa peve.',  // error: the server handles one request to the LLM at a time
+  'ai.notConfigured': 'Ndaipóri LLM ypygua oñemboheko\'akue.',  // no LLM marked as default in the settings
+  'ai.noModel': 'Emoĩ ko LLM modelo "{settings}"-pe.',  // {settings}: label of the Configure LLM menu item
+  'ai.refused': 'LLM ombotove jerure.',  // error
+  'ai.truncated': 'Ñembohovái oguahẽ oñekytĩ. Moñe\'ẽrã noñemoambuéi.',  // error: the answer hit the size limit
+  'ai.network': 'Ndaikatúi oñeñe\'ẽ LLM ndive.',  // error: no connection or timeout
+  'ai.error': 'LLM ome\'ẽ peteĩ jejavy: {detail}',  // error reported by the provider
   'topbar.settings': 'Ñemboheko',
   'topbar.settingsLlm': 'LLM ñemboheko',
   'topbar.settingsBackup': 'Ñongatujey ñemboheko (Object Storage)',
   'settings.llm.title': 'LLM ñemboheko',
-  'settings.llm.hint': 'API clave oiporúva skill pytyvõhára, ohenóiva LLM ypygua. Oñeñongatu mohendahavusúpe añoite: oñeñongatu rire, ojehechauka tai pahagua añoite, ha araka\'eve ndoikéi ñongatujeýpe.',
+  'settings.llm.hint': 'API clave oiporúva umi pytyvõhára skill ha pizarra pegua, ohenóiva LLM ypygua. Oñeñongatu mohendahavusúpe añoite: oñeñongatu rire, ojehechauka tai pahagua añoite, ha araka\'eve ndoikéi ñongatujeýpe.',
   'settings.llm.custom': 'Mboavapyre (ojokupytýva OpenAI ndive)',
   'settings.llm.key': 'API clave',
   'settings.llm.keyPlaceholder': 'Emboja clave',
