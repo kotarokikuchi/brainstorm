@@ -812,7 +812,12 @@ function askAboutBoard() {
         if (!h.ok) return t('skill.versionError');
       }
       did = drawOperations(data.operations, ids);
-      return did ? null : t('ai.noDrawing');
+      if (!did) return t('ai.noDrawing');
+      // a board that still has the name it was created with takes the title the model gave to the drawing;
+      // a name somebody typed is never replaced
+      const title = typeof data.title === 'string' ? data.title.trim().slice(0, 80) : '';
+      if (title && [t('doc.untitledBoard'), 'Quadro sem título', 'Untitled board'].includes(board.title)) renameBoard(title);
+      return null;
     },
     done: (data) => {
       const notes = [t('ai.boardDone', did), ...(data.rejected > 0 ? [t('ai.rejected', { n: data.rejected })] : []), ...costNotes(data)];
