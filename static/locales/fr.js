@@ -392,6 +392,7 @@ export default {
   'ai.boardConfirm': 'La réponse modifie {changed} et supprime {deleted} formes existantes. L’appliquer ?',  // asked before applying an answer that touches existing shapes
   'ai.boardDeclined': 'Rien n’a été appliqué.',  // the person refused that question
   'ai.boardDone': 'Formes : {added} créées, {changed} modifiées, {deleted} supprimées',  // beside the logo: what the answer did to the board
+  'ai.boardNamed': 'Nom du tableau : {title}',  // beside the logo: an untitled board took the title of the drawing
   'ai.rejected': '{n} opérations non valides écartées',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'La réponse ne contenait aucun dessin valide. Rien n’a été modifié.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Une demande au LLM est déjà en cours. Attendez qu’elle se termine.',  // error: the server handles one request to the LLM at a time

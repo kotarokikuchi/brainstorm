@@ -392,6 +392,7 @@ export default {
   'ai.boardConfirm': 'The answer changes {changed} and deletes {deleted} shapes that already exist. Apply it?',  // asked before applying an answer that touches existing shapes
   'ai.boardDeclined': 'Nothing was applied.',  // the person refused that question
   'ai.boardDone': 'Shapes: {added} created, {changed} changed, {deleted} deleted',  // beside the logo: what the answer did to the board
+  'ai.boardNamed': 'Board named: {title}',  // beside the logo: an untitled board took the title of the drawing
   'ai.rejected': '{n} invalid operations discarded',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'The answer brought no valid drawing. Nothing was changed.',  // error: the answer had no usable drawing operation
   'ai.busy': 'A request to the LLM is already in progress. Wait for it to finish.',  // error: the server handles one request to the LLM at a time

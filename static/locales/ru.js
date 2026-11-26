@@ -392,6 +392,7 @@ export default {
   'ai.boardConfirm': 'Ответ изменяет существующих фигур: {changed}, удаляет: {deleted}. Применить?',  // asked before applying an answer that touches existing shapes
   'ai.boardDeclined': 'Ничего не применено.',  // the person refused that question
   'ai.boardDone': 'Фигуры: создано {added}, изменено {changed}, удалено {deleted}',  // beside the logo: what the answer did to the board
+  'ai.boardNamed': 'Название доски: {title}',  // beside the logo: an untitled board took the title of the drawing
   'ai.rejected': 'Отброшено недопустимых операций: {n}',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'В ответе нет допустимого рисунка. Ничего не изменено.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Запрос к LLM уже выполняется. Дождитесь его завершения.',  // error: the server handles one request to the LLM at a time
