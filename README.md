@@ -126,11 +126,12 @@ under the cursor is marked in the comparison.
 Notes are stickies for what does not need a map: a thought, a shopping list, something to remember.
 
 - **Wall:** every note is a coloured card; pinned ones come first. Search looks into titles, texts,
-  items and tags, and a tag filters the wall.
+  items and tags, and a tag filters the wall. Drag a note onto another to rearrange the wall, which
+  takes the whole width of the window.
 - **Text or list:** a note is free text or a list of items to tick, and switches between the two; an
   item can be ticked right on the card.
 - **Colour, pin, tags and image:** eleven colours, a pin to keep a note on top, tags, and one image
-  per note.
+  per note. An image on the clipboard can be pasted straight into the note.
 - **Reminder:** later today, tomorrow, next week or a date and time; the notice shows while
   Brainstorm is open in the browser.
 - **Like any document:** notes live in folders, appear in the list and in the search, go to the

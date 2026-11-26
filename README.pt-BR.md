@@ -127,11 +127,12 @@ As notas são lembretes adesivos para o que não precisa de um mapa: uma ideia, 
 algo para lembrar.
 
 - **Mural:** cada nota é um cartão colorido; as fixadas vêm primeiro. A busca olha títulos, textos,
-  itens e tags, e uma tag filtra o mural.
+  itens e tags, e uma tag filtra o mural. Arraste uma nota sobre outra para reorganizar o mural, que
+  ocupa toda a largura da janela.
 - **Texto ou lista:** a nota é texto livre ou uma lista de itens para marcar, e alterna entre os
   dois; um item pode ser marcado direto no cartão.
 - **Cor, fixar, tags e imagem:** onze cores, um alfinete para manter a nota no topo, tags e uma
-  imagem por nota.
+  imagem por nota. Uma imagem da área de transferência pode ser colada direto na nota.
 - **Lembrete:** ainda hoje, amanhã, na próxima semana ou em data e hora escolhidas; o aviso aparece
   enquanto o Brainstorm está aberto no navegador.
 - **Como qualquer documento:** as notas ficam em pastas, aparecem na lista e na busca, vão para a

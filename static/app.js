@@ -2545,7 +2545,7 @@ $('#branch-layout-row').addEventListener('click', (e) => {
 initSkill({ api, setStatus, scheduleSave, flushSave, isDirty: () => dirty, loadPlace, resetSave: () => { if (conflict) dirty = false; conflict = false; } });
 
 // ---------- Boards (whiteboard) ----------
-initNotes({ api, setStatus, scheduleSave, flushSave, create: createNote, resetSave: () => { if (conflict) dirty = false; conflict = false; } });
+initNotes({ api, setStatus, scheduleSave, flushSave, create: createNote, loadTree, order: () => tree.order ?? [], saveOrder: (ids) => saveTree(t => ({ ...t, order: ids.slice(0, 5000) })), resetSave: () => { if (conflict) dirty = false; conflict = false; } });
 startReminders();
 initBoard({
   api,

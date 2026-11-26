@@ -139,11 +139,12 @@ Umi nota ha'e kuatia'i ojejapóva umi mba'e noikotevẽiva mapa rehe: peteĩ tem
 jeguarã, peteĩ mba'e mandu'arã.
 
 - **Pared:** peteĩteĩ nota ha'e peteĩ kuatia'i isa'ýva; umi oñemohendáva oĩ raẽ. Jeheka omaña téra,
-  moñe'ẽrã, mba'e ha teramoĩ rehe, ha peteĩ teramoĩ omboguaha pared.
+  moñe'ẽrã, mba'e ha teramoĩ rehe, ha peteĩ teramoĩ omboguaha pared. Embotyryry peteĩ nota ambue ári
+  emohenda jey hag̃ua pared, oipurúva ovetã pekue tuichakue.
 - **Moñe'ẽrã térã tysýi:** peteĩ nota ha'e moñe'ẽrã térã peteĩ tysýi ojeporavóva, ha ova peteĩgui
   ambuépe; peteĩ mba'e ikatu ojeporavo kuatia'ípe voi.
 - **Sa'y, ñemohenda, teramoĩ ha ta'ãnga:** pateĩ sa'y, peteĩ alfiler omoĩva nota yvate, teramoĩ ha
-  peteĩ ta'ãnga nota ñavo.
+  peteĩ ta'ãnga nota ñavo. Peteĩ ta'ãnga oĩva portapapeles-pe ikatu oñemboja nota-pe voi.
 - **Mandu'arã:** ko árape ka'aruve, ko'ẽrõ, arapokõindy oúvape térã peteĩ ára ha aravo; marandu
   ojehechauka Brainstorm ojepe'a aja kundahárape.
 - **Oimeraẽ kuatiáicha:** umi nota oĩ ñongatuhápe, ojehechauka tysýipe ha jehekápe, oho yty rendápe,

@@ -138,11 +138,13 @@ courses, une chose à ne pas oublier.
 
 - **Mur :** chaque note est une fiche colorée ; les notes épinglées viennent en premier. La
   recherche porte sur les titres, les textes, les éléments et les étiquettes, et une étiquette
-  filtre le mur.
+  filtre le mur. Faites glisser une note sur une autre pour réorganiser le mur, qui occupe toute la
+  largeur de la fenêtre.
 - **Texte ou liste :** une note est un texte libre ou une liste d'éléments à cocher, et passe de
   l'un à l'autre ; un élément se coche directement sur la fiche.
 - **Couleur, épingle, étiquettes et image :** onze couleurs, une épingle pour garder une note en
-  haut, des étiquettes et une image par note.
+  haut, des étiquettes et une image par note. Une image du presse-papiers se colle directement dans
+  la note.
 - **Rappel :** plus tard aujourd'hui, demain, la semaine prochaine, ou une date et une heure ;
   l'avis s'affiche tant que Brainstorm est ouvert dans le navigateur.
 - **Comme tout document :** les notes se rangent dans des dossiers, apparaissent dans la liste et la

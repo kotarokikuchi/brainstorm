@@ -4,10 +4,10 @@ import { t, fmtDateTime } from './i18n.js';
 import { History, FILE_ID } from './model.js';
 import {
   NOTE_COLORS, NOTE_ITEMS, newItem, normalizeNote, noteColor, toList, toText, progress, noteMarkdown,
-  sortNotes, filterNotes, allTags, stamp, stampDate, isStamp, isDue, remindPresets, dueReminders,
+  sortNotes, moveNote, filterNotes, allTags, stamp, stampDate, isStamp, isDue, remindPresets, dueReminders,
 } from './note-model.js';
 
-let deps = null;    // {api, scheduleSave, flushSave, setStatus, resetSave, create}
+let deps = null;    // {api, scheduleSave, flushSave, setStatus, resetSave, create, loadTree, order, saveOrder}
 let note = null;    // the note being edited
 let history = new History();
 let cards = [];     // the notes of the wall, as the document list brings them
@@ -33,7 +33,7 @@ export function closeNote() { note = null; for (const p of document.querySelecto
 // ---------- The wall ----------
 export async function showWall() {
   document.body.dataset.view = 'notes';
-  const r = await deps.api('GET');
+  const [r] = await Promise.all([deps.api('GET'), deps.loadTree()]);  // the order of the wall is saved beside the folders
   if (document.body.dataset.view !== 'notes') return;  // left meanwhile
   cards = r.ok ? (await r.json()).filter(d => d.type === 'note') : [];
   if (wallTag && !allTags(cards).includes(wallTag)) wallTag = null;
@@ -46,10 +46,10 @@ function remindBadge(remind) {
 }
 
 function card(c) {
-  const box = el('article', { className: 'note-card', tabIndex: 0 });
+  const box = el('article', { className: 'note-card', tabIndex: 0, draggable: true });
   box.dataset.id = c.id;
   if (noteColor(c.color)) box.style.background = noteColor(c.color);
-  if (c.image && FILE_ID.test(c.image.id ?? '')) box.append(el('img', { src: fileUrl(c.id, c.image.id), alt: '', loading: 'lazy' }));
+  if (c.image && FILE_ID.test(c.image.id ?? '')) box.append(el('img', { src: fileUrl(c.id, c.image.id), alt: '', loading: 'lazy', draggable: false }));
   const pin = el('button', { className: 'icon note-card-pin' + (c.pinned ? ' on' : ''), title: c.pinned ? t('note.unpin') : t('note.pin') }, icon('pin'));
   pin.dataset.pin = c.id;
   box.append(pin);
@@ -75,7 +75,7 @@ function renderWall() {
     b.onclick = () => { wallTag = tag; renderWall(); };
     return b;
   }));
-  const shown = sortNotes(filterNotes(cards, $('#notes-search').value, wallTag));
+  const shown = sortNotes(filterNotes(cards, $('#notes-search').value, wallTag), deps.order());
   const pinned = shown.filter(c => c.pinned), others = shown.filter(c => !c.pinned);
   $('#notes-pinned').replaceChildren(...pinned.map(card));
   $('#notes-others').replaceChildren(...others.map(card));
@@ -306,6 +306,16 @@ function bind() {
   $('#note-image-btn').onclick = () => $('#note-image-input').click();
   $('#note-image-input').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; setImage(f); });
   $('#note-image-remove').onclick = () => change(() => { note.image = null; });
+  // an image on the clipboard (a screenshot, a copied picture) pasted anywhere on the page becomes the image of the note
+  document.addEventListener('paste', (e) => {
+    if (!note || document.body.dataset.view !== 'note') return;
+    const file = [...(e.clipboardData?.files ?? [])].find(f => f.type.startsWith('image/'));
+    if (file) { e.preventDefault(); setImage(file); }
+  });
+  // a click on the empty space around the note goes back to the wall (not a drag that began inside the note)
+  let pressedOutside = false;
+  $('#note-view').addEventListener('pointerdown', (e) => { pressedOutside = e.target === e.currentTarget; });
+  $('#note-view').addEventListener('click', (e) => { if (pressedOutside && e.target === e.currentTarget) location.hash = '#/notes'; });
   document.addEventListener('pointerdown', (e) => {
     if (!e.target.closest('.note-pop, #note-color-btn, #note-remind-btn')) for (const p of document.querySelectorAll('.note-pop')) p.hidden = true;
   }, true);
@@ -319,6 +329,7 @@ function bind() {
   });
 }
 
+let dragged = null;  // id of the note being dragged on the wall
 function bindWall() {
   $('#notes-search').addEventListener('input', renderWall);
   const walls = [$('#notes-pinned'), $('#notes-others')];
@@ -333,6 +344,38 @@ function bindWall() {
     });
     wall.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && e.target.classList.contains('note-card')) location.hash = `#/note/${e.target.dataset.id}`;
+    });
+    // arranging: a note dragged onto another of the same group takes its place
+    // ponytail: mouse drag only (HTML drag and drop); a touch screen needs pointer events
+    const target = (e) => {
+      const box = e.target.closest('.note-card');
+      return dragged && box && box.dataset.id !== dragged && [...wall.children].some(c => c.dataset.id === dragged) ? box : null;
+    };
+    wall.addEventListener('dragstart', (e) => {
+      const box = e.target.closest('.note-card');
+      if (!box) return;
+      dragged = box.dataset.id;
+      e.dataTransfer.effectAllowed = 'move';
+      e.dataTransfer.setData('text/plain', dragged);
+      box.classList.add('dragging');
+    });
+    wall.addEventListener('dragover', (e) => {
+      const box = target(e);
+      for (const c of wall.querySelectorAll('.drop')) if (c !== box) c.classList.remove('drop');
+      if (!box) return;
+      e.preventDefault();
+      box.classList.add('drop');
+    });
+    wall.addEventListener('drop', async (e) => {
+      const box = target(e), id = dragged;
+      if (!box) return;
+      e.preventDefault();
+      const ids = moveNote(sortNotes(cards, deps.order()).map(c => c.id), id, box.dataset.id);
+      if (await deps.saveOrder(ids)) renderWall();
+    });
+    wall.addEventListener('dragend', () => {
+      dragged = null;
+      for (const c of wall.querySelectorAll('.dragging, .drop')) c.classList.remove('dragging', 'drop');
     });
   }
   $('#notes-new').onclick = () => deps.create();

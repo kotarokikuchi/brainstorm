@@ -88,6 +88,19 @@ await sleep(2000);
 doc = await noteDoc(id);
 assert.match(doc.image?.id ?? '', /^[a-f0-9]{32}\.png$/, 'the image is a file of the note');
 assert.deepEqual([await shown('#note-image'), await ev(`document.querySelector('#note-image img').naturalWidth`)], [true, 40], 'and it is drawn on the sheet');
+// an image on the clipboard, pasted while the cursor is in the text, becomes the image of the note
+const firstImage = doc.image.id;
+await ev(`(async () => {
+  const c = document.createElement('canvas'); c.width = 24; c.height = 24;
+  c.getContext('2d').fillRect(0, 0, 24, 24);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const dt = new DataTransfer(); dt.items.add(new File([blob], 'image.png', { type: 'image/png' }));
+  document.querySelector('#note-title').dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+})()`);
+await sleep(2000);
+doc = await noteDoc(id);
+assert.deepEqual([/^[a-f0-9]{32}\.png$/.test(doc.image?.id ?? ''), doc.image?.id !== firstImage, await ev(`document.querySelector('#note-image img').naturalWidth`)], [true, true, 24], 'a pasted image replaces the image of the note');
+assert.equal(await ev(`(() => { const dt = new DataTransfer(); dt.setData('text/plain', 'abc'); return document.querySelector('#note-title').dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); })()`), true, 'pasted text is left to the field');
 
 // version history: a stored version is listed and restored; undo returns
 await fetch(BASE + `/api/maps/${id}/history`, { method: 'POST', body: '{}' });
@@ -139,6 +152,30 @@ assert.deepEqual(await ev(`[...document.querySelectorAll('.note-card strong')].m
 // the pin on the card
 await ev(`document.querySelector('.note-card-pin').click()`); await sleep(1500);
 assert.equal((await noteDoc(id)).pinned, false, 'the pin of the card unpins the note');
+
+// arranging the wall: a note dragged onto another takes its place, and the order is kept (saved beside the folders)
+await ev(`document.querySelector('#notes-tags button').click()`); await sleep(300);  // back to every tag
+const wallIds = () => ev(`[...document.querySelectorAll('#notes-others .note-card')].map(c => c.dataset.id)`);
+const before = await wallIds();
+assert.deepEqual([...before].sort(), [id, id2].sort(), 'two notes in the same group');
+await ev(`(() => {
+  const [a, b] = document.querySelectorAll('#notes-others .note-card'), dt = new DataTransfer();
+  const fire = (el, type) => el.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
+  fire(a, 'dragstart'); fire(b, 'dragover'); fire(b, 'drop'); fire(a, 'dragend');
+})()`); await sleep(1200);
+assert.deepEqual(await wallIds(), [before[1], before[0]], 'the dragged note took the place of the other');
+assert.deepEqual((await (await fetch(BASE + '/api/folders')).json()).order, [before[1], before[0]], 'the order is saved on the server');
+await ev(`location.reload()`); await sleep(2500);
+assert.deepEqual(await wallIds(), [before[1], before[0]], 'and it is still there after a reload');
+assert.equal(await ev(`document.querySelector('#notes-view').getBoundingClientRect().width >= innerWidth - 40`), true, 'the wall takes the whole width of the window');
+
+// a click on the empty space around an open note goes back to the wall; a click on the note does not
+await ev(`location.hash = '#/note/${id}'`); await sleep(1500);
+const press = (sel) => ev(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); e.click(); })()`);
+await press('#note-sheet'); await sleep(400);
+assert.equal(await view(), 'note', 'a click on the note keeps it open');
+await press('#note-view'); await sleep(1200);
+assert.deepEqual([await ev(`location.hash`), await view()], ['#/notes', 'notes'], 'a click outside the note goes back to the wall');
 
 // notes are documents: they show in the list, the search finds them, and the trash takes them
 await ev(`location.hash = '#/'`); await sleep(1200);
