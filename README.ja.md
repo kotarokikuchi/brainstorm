@@ -181,7 +181,7 @@ python3 -m unittest test_app        # サーバー
 python3 -m unittest test_backup     # S3 クライアント（SigV4）、偽の S3 に対するバックアップと復元
 python3 -m unittest test_llm        # LLM への依頼（偽のプロバイダーに対して）
 node --test tests/*.test.mjs        # マップ、ボード、スキル、フォルダのロジック
-node tests/e2e.mjs                  # ヘッドレス Chrome でのエンドツーエンド（約 4 分）
+node tests/e2e.mjs                  # ヘッドレス Chrome でのエンドツーエンド（約 1.5 分、5 つのパートを並列実行）
 ```
 
 Node のテストには Node 22 以降が必要です。`e2e` にはさらに、PATH 上に `google-chrome` が必要です。
