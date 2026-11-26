@@ -88,6 +88,19 @@ await sleep(2000);
 doc = await noteDoc(id);
 assert.match(doc.image?.id ?? '', /^[a-f0-9]{32}\.png$/, 'the image is a file of the note');
 assert.deepEqual([await shown('#note-image'), await ev(`document.querySelector('#note-image img').naturalWidth`)], [true, 40], 'and it is drawn on the sheet');
+// an image on the clipboard, pasted while the cursor is in the text, becomes the image of the note
+const firstImage = doc.image.id;
+await ev(`(async () => {
+  const c = document.createElement('canvas'); c.width = 24; c.height = 24;
+  c.getContext('2d').fillRect(0, 0, 24, 24);
+  const blob = await new Promise(r => c.toBlob(r, 'image/png'));
+  const dt = new DataTransfer(); dt.items.add(new File([blob], 'image.png', { type: 'image/png' }));
+  document.querySelector('#note-title').dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }));
+})()`);
+await sleep(2000);
+doc = await noteDoc(id);
+assert.deepEqual([/^[a-f0-9]{32}\.png$/.test(doc.image?.id ?? ''), doc.image?.id !== firstImage, await ev(`document.querySelector('#note-image img').naturalWidth`)], [true, true, 24], 'a pasted image replaces the image of the note');
+assert.equal(await ev(`(() => { const dt = new DataTransfer(); dt.setData('text/plain', 'abc'); return document.querySelector('#note-title').dispatchEvent(new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true })); })()`), true, 'pasted text is left to the field');
 
 // version history: a stored version is listed and restored; undo returns
 await fetch(BASE + `/api/maps/${id}/history`, { method: 'POST', body: '{}' });

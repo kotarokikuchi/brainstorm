@@ -306,6 +306,12 @@ function bind() {
   $('#note-image-btn').onclick = () => $('#note-image-input').click();
   $('#note-image-input').addEventListener('change', (e) => { const f = e.target.files[0]; e.target.value = ''; setImage(f); });
   $('#note-image-remove').onclick = () => change(() => { note.image = null; });
+  // an image on the clipboard (a screenshot, a copied picture) pasted anywhere on the page becomes the image of the note
+  document.addEventListener('paste', (e) => {
+    if (!note || document.body.dataset.view !== 'note') return;
+    const file = [...(e.clipboardData?.files ?? [])].find(f => f.type.startsWith('image/'));
+    if (file) { e.preventDefault(); setImage(file); }
+  });
   // a click on the empty space around the note goes back to the wall (not a drag that began inside the note)
   let pressedOutside = false;
   $('#note-view').addEventListener('pointerdown', (e) => { pressedOutside = e.target === e.currentTarget; });
