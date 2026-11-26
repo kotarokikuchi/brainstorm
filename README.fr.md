@@ -7,7 +7,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · **Français** · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
-Cartes mentales, tableaux de dessin et skills (des textes Markdown destinés aux LLM, avec aperçu,
+Cartes mentales, tableaux de dessin, notes et skills (des textes Markdown destinés aux LLM, avec aperçu,
 étiquettes et versions nommées) pour un usage personnel, le tout sur votre propre machine.
 
 Aucune dépendance : le serveur repose sur la bibliothèque standard de Python et sur SQLite, et le
@@ -128,6 +128,28 @@ texte actuel est d'abord versé dans l'historique) :
 
 Pendant la comparaison, l'éditeur et la comparaison défilent aussi ensemble, et la ligne sous le
 curseur est signalée dans la comparaison.
+
+### Notes
+
+![Mur de notes : des fiches colorées avec des listes à cocher, des étiquettes et un rappel](screenshots/fr/notes.png)
+
+Les notes sont des pense-bêtes pour ce qui ne demande pas une carte : une idée, une liste de
+courses, une chose à ne pas oublier.
+
+- **Mur :** chaque note est une fiche colorée ; les notes épinglées viennent en premier. La
+  recherche porte sur les titres, les textes, les éléments et les étiquettes, et une étiquette
+  filtre le mur.
+- **Texte ou liste :** une note est un texte libre ou une liste d'éléments à cocher, et passe de
+  l'un à l'autre ; un élément se coche directement sur la fiche.
+- **Couleur, épingle, étiquettes et image :** onze couleurs, une épingle pour garder une note en
+  haut, des étiquettes et une image par note.
+- **Rappel :** plus tard aujourd'hui, demain, la semaine prochaine, ou une date et une heure ;
+  l'avis s'affiche tant que Brainstorm est ouvert dans le navigateur.
+- **Comme tout document :** les notes se rangent dans des dossiers, apparaissent dans la liste et la
+  recherche, vont à la corbeille, gardent un historique des versions, s'annulent et se rétablissent,
+  et s'exportent en Markdown.
+
+![Une note ouverte : une liste avec des éléments cochés, un rappel et une étiquette](screenshots/fr/note.png)
 
 ### Documents et dossiers
 
@@ -311,7 +333,7 @@ python3 -m unittest test_llm        # demandes au LLM, sur un faux fournisseur
 python3 -m unittest test_llm_board  # ce que l'assistant des tableaux accepte du LLM
 python3 -m unittest test_llm_map    # ce que l'assistant des cartes accepte du LLM
 node --test tests/*.test.mjs        # logique des cartes, tableaux, skills et dossiers
-node tests/e2e.mjs                  # de bout en bout dans Chrome headless (~1,5 min, cinq parties en parallèle)
+node tests/e2e.mjs                  # de bout en bout dans Chrome headless (~1,5 min, six parties en parallèle)
 ```
 
 Les tests Node nécessitent Node 22 ou une version plus récente ; les tests `e2e` requièrent en outre

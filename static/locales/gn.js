@@ -382,6 +382,42 @@ export default {
   'skill.copy': 'Mbohasarã',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown oñembohasáma',  // shown on the Copy button for a moment
   'skill.download': 'Mboguejy .md',  // link: downloads the skill as a .md file
+  'topbar.notes': 'Nota',  // top menu and title of the wall of notes
+  'topbar.listNotes': 'Nota tysýi',
+  'list.newNote': 'Nota pyahu',
+  'list.newNoteList': 'Tysýi pyahu',  // button: a new note that starts as a list of items to tick
+  'list.createNoteError': 'Ndaikatúi oñemoheñói nota.',
+  'doc.trashConfirmNote': 'Emongu\'e nota "{title}" yty rendápe?',
+  'notes.search': 'Eheka notakuérape',
+  'notes.pinned': 'Oñemohendáva',
+  'notes.others': 'Ambuéva',
+  'notes.empty': 'Ndaipóri gueteri nota. Emoheñói peteĩha.',
+  'notes.noResults': 'Ndojejuhúi nota.',
+  'notes.allTags': 'Opavave',
+  'notes.moreItems': '+ {n} mba\'e',  // on a card: items of the list that do not fit
+  'note.title': 'Téra',
+  'note.text': 'Ehai peteĩ nota…',
+  'note.item': 'Tysýi mba\'e',
+  'note.removeItem': 'Eipe\'a mba\'e',
+  'note.pin': 'Emohenda nota',
+  'note.unpin': 'Eipe\'a nota ñemohenda',
+  'note.color': 'Sa\'y',
+  'note.noColor': 'Sa\'y\'ỹre',
+  'note.remind': 'Mandu\'arã',
+  'note.remind.today': 'Ko árape, ka\'aruve',
+  'note.remind.tomorrow': 'Ko\'ẽrõ',
+  'note.remind.nextWeek': 'Arapokõindy oúvape',
+  'note.remind.pick': 'Eiporavo ára ha aravo',
+  'note.remind.set': 'Emoĩ',
+  'note.remind.remove': 'Eipe\'a mandu\'arã',
+  'note.remind.hint': 'Marandu ojehechauka Brainstorm ojepe\'a aja kundahárape.',  // under the reminder choices
+  'note.remind.toast': 'Mandu\'arã: {title}',  // notice shown when a reminder comes due
+  'note.remind.open': 'Eipe\'a',
+  'note.image': 'Ta\'ãnga',
+  'note.removeImage': 'Eipe\'a ta\'ãnga',
+  'note.imageError': 'Ndaikatúi oñemondo ta\'ãnga: {error}',  // the image could not be uploaded
+  'note.toList': 'Ehechauka kuatiarogue jeporavorã',  // button: turns the text into a list of items to tick
+  'note.toText': 'Emokañy kuatiarogue jeporavorã',  // button: turns the list back into text
   'ai.title': 'Ejerure LLM-pe',  // title of the request to the LLM and tooltip of the floating logo that opens it
   'ai.using': 'Ojeporu {llm}',  // the default LLM and its model, shown in the request
   'ai.skillPlaceholder': 'Mba\'épa remoheñóise térã remoambuese ko skill-pe?',  // empty request box, on a skill

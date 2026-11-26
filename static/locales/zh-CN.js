@@ -381,6 +381,42 @@ export default {
   'skill.copy': '复制',  // button: copies the Markdown of the skill
   'skill.copied': '已复制 Markdown',  // shown on the Copy button for a moment
   'skill.download': '下载 .md',  // link: downloads the skill as a .md file
+  'topbar.notes': '便签',  // top menu and title of the wall of notes
+  'topbar.listNotes': '列出便签',
+  'list.newNote': '新建便签',
+  'list.newNoteList': '新建清单',  // button: a new note that starts as a list of items to tick
+  'list.createNoteError': '无法创建便签。',
+  'doc.trashConfirmNote': '将便签“{title}”移到回收站？',
+  'notes.search': '搜索便签',
+  'notes.pinned': '已置顶',
+  'notes.others': '其他',
+  'notes.empty': '还没有便签。创建第一个吧。',
+  'notes.noResults': '没有找到便签。',
+  'notes.allTags': '全部',
+  'notes.moreItems': '+ {n} 项',  // on a card: items of the list that do not fit
+  'note.title': '标题',
+  'note.text': '写点什么…',
+  'note.item': '清单项',
+  'note.removeItem': '删除此项',
+  'note.pin': '置顶便签',
+  'note.unpin': '取消置顶',
+  'note.color': '颜色',
+  'note.noColor': '无颜色',
+  'note.remind': '提醒',
+  'note.remind.today': '今天晚些时候',
+  'note.remind.tomorrow': '明天',
+  'note.remind.nextWeek': '下周',
+  'note.remind.pick': '选择日期和时间',
+  'note.remind.set': '设定',
+  'note.remind.remove': '删除提醒',
+  'note.remind.hint': '在浏览器中打开 Brainstorm 时才会显示提醒。',  // under the reminder choices
+  'note.remind.toast': '提醒：{title}',  // notice shown when a reminder comes due
+  'note.remind.open': '打开',
+  'note.image': '图片',
+  'note.removeImage': '删除图片',
+  'note.imageError': '无法上传图片：{error}',  // the image could not be uploaded
+  'note.toList': '显示复选框',  // button: turns the text into a list of items to tick
+  'note.toText': '隐藏复选框',  // button: turns the list back into text
   'ai.title': '向 LLM 提出请求',  // title of the request to the LLM and tooltip of the floating logo that opens it
   'ai.using': '使用 {llm}',  // the default LLM and its model, shown in the request
   'ai.skillPlaceholder': '你想在这个技能中创建或修改什么？',  // empty request box, on a skill

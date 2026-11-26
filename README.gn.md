@@ -15,7 +15,7 @@
 
 <div align="center">
 
-Mapa mental, pizarra emoha'ãnga hag̃ua ha skill (moñe'ẽrã Markdown LLM-pe g̃uarã, jehecha ypy,
+Mapa mental, pizarra emoha'ãnga hag̃ua, nota ha skill (moñe'ẽrã Markdown LLM-pe g̃uarã, jehecha ypy,
 teramoĩ ha versión hérava reheve), nde jeporurã, oikóva ne mohendahápe.
 
 Dependencia'ỹre: mohendahavusu oiporu Python biblioteca estándar ha SQLite añoite, ha frontend
@@ -130,6 +130,26 @@ ag̃agua oho raẽ tembiasakuépe):
 
 Oñembojoja aja, mbosako'iha ha ñembojoja oku'e avei oñondive, ha línea oĩva cursor guýpe oñemarka
 ñembojojápe.
+
+### Nota
+
+![Nota pared: kuatia'i isa'ýva tysýi jeporavorã, teramoĩ ha peteĩ mandu'arã reheve](screenshots/gn/notes.png)
+
+Umi nota ha'e kuatia'i ojejapóva umi mba'e noikotevẽiva mapa rehe: peteĩ temiandu, peteĩ tysýi
+jeguarã, peteĩ mba'e mandu'arã.
+
+- **Pared:** peteĩteĩ nota ha'e peteĩ kuatia'i isa'ýva; umi oñemohendáva oĩ raẽ. Jeheka omaña téra,
+  moñe'ẽrã, mba'e ha teramoĩ rehe, ha peteĩ teramoĩ omboguaha pared.
+- **Moñe'ẽrã térã tysýi:** peteĩ nota ha'e moñe'ẽrã térã peteĩ tysýi ojeporavóva, ha ova peteĩgui
+  ambuépe; peteĩ mba'e ikatu ojeporavo kuatia'ípe voi.
+- **Sa'y, ñemohenda, teramoĩ ha ta'ãnga:** pateĩ sa'y, peteĩ alfiler omoĩva nota yvate, teramoĩ ha
+  peteĩ ta'ãnga nota ñavo.
+- **Mandu'arã:** ko árape ka'aruve, ko'ẽrõ, arapokõindy oúvape térã peteĩ ára ha aravo; marandu
+  ojehechauka Brainstorm ojepe'a aja kundahárape.
+- **Oimeraẽ kuatiáicha:** umi nota oĩ ñongatuhápe, ojehechauka tysýipe ha jehekápe, oho yty rendápe,
+  oguereko versión rembiasakue, mbojevy ha japo jey, ha osẽ Markdown-pe.
+
+![Peteĩ nota ijurujáva: tysýi mba'e ojeporavóva, peteĩ mandu'arã ha peteĩ teramoĩ reheve](screenshots/gn/note.png)
 
 ### Kuatia ha ñongatuha
 
@@ -299,7 +319,7 @@ python3 -m unittest test_llm        # jerure LLM-pe, peteĩ proveedor gua'u ndiv
 python3 -m unittest test_llm_board  # mba'épa pizarra pytyvõhára oguerohory LLM-gui
 python3 -m unittest test_llm_map    # mba'épa mapa pytyvõhára oguerohory LLM-gui
 node --test tests/*.test.mjs        # mapa, pizarra, skill ha ñongatuha lógica
-node tests/e2e.mjs                  # ñepyrũ guive paha peve Chrome headless-pe (~1,5 min, po pehẽngue oñondive)
+node tests/e2e.mjs                  # ñepyrũ guive paha peve Chrome headless-pe (~1,5 min, poteĩ pehẽngue oñondive)
 ```
 
 Node test oikotevẽ Node 22 térã ipyahuvéva; `e2e` oikotevẽ avei `google-chrome` PATH-pe.

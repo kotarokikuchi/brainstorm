@@ -7,7 +7,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · **简体中文** · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
-思维导图、绘图白板和技能（供 LLM 使用的 Markdown 文本，支持预览、标签和命名版本），供个人使用，运行在你自己的机器上。
+思维导图、绘图白板、便签和技能（供 LLM 使用的 Markdown 文本，支持预览、标签和命名版本），供个人使用，运行在你自己的机器上。
 
 没有任何依赖：服务器只用到 Python 标准库和 SQLite，前端是原生 JavaScript。界面提供英语、葡萄牙语（巴西）、西班牙语、日语、法语、简体中文、俄语、德语和瓜拉尼语。
 
@@ -86,6 +86,20 @@
 ![将已保存的版本与当前文本进行对比](screenshots/zh-CN/skill-versions.png)
 
 对比时，编辑器和对比视图同样一起滚动，光标所在的行会在对比视图中标出。
+
+### 便签
+
+![便签墙：带清单、标签和提醒的彩色便签](screenshots/zh-CN/notes.png)
+
+便签适合记录不需要画成导图的内容：一个想法、一张购物清单、一件要记住的事。
+
+- **便签墙**：每条便签都是一张彩色卡片，置顶的排在最前。搜索会查找标题、正文、清单项和标签，点击标签可筛选便签墙。
+- **文本或清单**：便签可以是自由文本，也可以是可勾选的清单，并能在两者之间切换；清单项可以直接在卡片上勾选。
+- **颜色、置顶、标签和图片**：十一种颜色，置顶可让便签保持在最上方，还有标签和每条便签一张图片。
+- **提醒**：今天晚些时候、明天、下周，或指定日期和时间；在浏览器中打开 Brainstorm 时才会显示提醒。
+- **与其他文档一样**：便签可以放进文件夹，出现在列表和搜索中，可移到回收站，有版本历史、撤销和重做，并可导出为 Markdown。
+
+![打开的便签：带已勾选项目的清单、提醒和标签](screenshots/zh-CN/note.png)
 
 ### 文档和文件夹
 
@@ -202,7 +216,7 @@ python3 -m unittest test_llm        # 向 LLM 发出的请求（针对模拟提�
 python3 -m unittest test_llm_board  # 白板助手从 LLM 接受的内容
 python3 -m unittest test_llm_map    # 导图助手从 LLM 接受的内容
 node --test tests/*.test.mjs        # 导图、白板、技能和文件夹的逻辑
-node tests/e2e.mjs                  # 在无头 Chrome 中进行端到端测试（约 1.5 分钟，五个部分并行）
+node tests/e2e.mjs                  # 在无头 Chrome 中进行端到端测试（约 1.5 分钟，六个部分并行）
 ```
 
 Node 测试需要 Node 22 或更高版本；`e2e` 还要求 `google-chrome` 在 PATH 中。

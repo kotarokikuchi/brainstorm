@@ -8,6 +8,8 @@ import { initBoard, openBoard, closeBoard, currentBoard, newBoard, boardSvg, boa
 import { initSkill, openSkill, closeSkill, currentSkill, newSkill, renameSkill, skillPlace } from './skill.js';
 import { openSettings } from './settings.js';
 import { openAssistant, costNotes } from './assistant.js';
+import { initNotes, initWall, showWall, openNote, closeNote, currentNote, renameNote, noteUndo, noteRedo, restoreNote, noteExport, startReminders } from './notes.js';
+import { newNote } from './note-model.js';
 import { LANGS, lang, setLang, t, applyI18n, fmtDateTime } from './i18n.js';
 
 const $ = (s) => document.querySelector(s);
@@ -175,11 +177,11 @@ async function route() {
   savePlace();  // the previous document is still open
   finishEdit(true);  // navigating mid-typing confirms the text
   await flushSave();
-  const m = location.hash.match(/^#\/(map|board|skill)\/([a-z0-9-]+)$/);
+  const m = location.hash.match(/^#\/(map|board|skill|note)\/([a-z0-9-]+)$/);
   // leaving a document that failed to save: ask before abandoning the changes
   if (dirty && pending && pending.id !== m?.[2]) {
     if (!confirm(t('doc.unsavedLeaveConfirm'))) {
-      const kind = ['board', 'skill'].includes(pending.type) ? pending.type : 'map';
+      const kind = ['board', 'skill', 'note'].includes(pending.type) ? pending.type : 'map';
       window.history.replaceState(null, '', `#/${kind}/${pending.id}`);  // restores the address without a new navigation
       return;
     }
@@ -190,6 +192,7 @@ async function route() {
   }
   closeBoard();
   closeSkill();
+  closeNote();
   $('#history-panel').hidden = true;  // the history shown was of the document being left
   $('#map-ai-usage').hidden = true;
   const settings = location.hash.match(/^#\/settings\/(llm|backup)$/)?.[1];
@@ -197,7 +200,9 @@ async function route() {
   if (m) { await loadTree(); $('.brand').href = folderHref(folderOf(tree, m[2])); }  // going back lands in the document's folder
   if (m) $('#back-btn').href = `#/${m[1]}s`;  // Back: the list of documents of the same type
   searchInput.value = '';  // navigating (opening a folder, going back) clears the search
-  if (m?.[1] === 'board') { map = null; openBoard(m[2]); } else if (m?.[1] === 'skill') { map = null; openSkill(m[2]); } else if (m) openMap(m[2]);
+  if (m?.[1] === 'board') { map = null; openBoard(m[2]); } else if (m?.[1] === 'skill') { map = null; openSkill(m[2]); }
+  else if (m?.[1] === 'note') { map = null; openNote(m[2]); } else if (m) openMap(m[2]);
+  else if (location.hash === '#/notes') { map = null; $('.brand').href = '#/'; initWall(); showWall(); }  // the wall of notes
   else {
     const kind = { '#/maps': 'map', '#/boards': 'board', '#/skills': 'skill' }[location.hash] ?? null;  // "List maps / boards"
     showList(location.hash.match(/^#\/folder\/([a-z0-9-]+)$/)?.[1] ?? null, kind);
@@ -209,7 +214,7 @@ const duplicateDoc = (id) => fetch(`/api/maps/${id}/duplicate`, { method: 'POST'
 // deleting a document: ask first (it goes to the trash, it can be restored)
 const confirmTrash = (type, title) => {
   const o = { title: title || t('doc.untitled') };
-  return confirm(type === 'board' ? t('doc.trashConfirmBoard', o) : type === 'skill' ? t('doc.trashConfirmSkill', o) : t('doc.trashConfirmMap', o));
+  return confirm(type === 'board' ? t('doc.trashConfirmBoard', o) : type === 'skill' ? t('doc.trashConfirmSkill', o) : type === 'note' ? t('doc.trashConfirmNote', o) : t('doc.trashConfirmMap', o));
 };
 
 // ---------- Folders ----------
@@ -315,8 +320,9 @@ function renderList() {
     const kind = it.type ?? 'map';
     li.classList.toggle('board', kind === 'board');
     li.classList.toggle('skill', kind === 'skill');
+    li.classList.toggle('note', kind === 'note');
     a.href = `#/${kind}/${it.id}`;
-    a.innerHTML = `<svg viewBox="0 0 24 24"><use href="#i-${kind === 'board' ? 'brush' : kind === 'skill' ? 'file-text' : 'sitemap'}"/></svg>`;
+    a.innerHTML = `<svg viewBox="0 0 24 24"><use href="#i-${{ board: 'brush', skill: 'file-text', note: 'note' }[kind] ?? 'sitemap'}"/></svg>`;
     a.append(it.title || t('doc.untitled'));
     for (const tag of (it.tags ?? []).slice(0, 5)) a.append(Object.assign(document.createElement('span'), { className: 'tag', textContent: tag }));
     const time = document.createElement('time');
@@ -456,6 +462,7 @@ const editTitle = () => {
   if (map) inlineEdit(titleEl, map.root.text, (t) => mutate(() => { map.root.text = t; }));
   else if (currentBoard()) inlineEdit(titleEl, currentBoard().title, renameBoard);
   else if (currentSkill()) inlineEdit(titleEl, currentSkill().title, renameSkill);
+  else if (currentNote()) inlineEdit(titleEl, currentNote().title, renameNote);
 };
 titleEl.onclick = editTitle;
 titleEl.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); editTitle(); } };
@@ -494,6 +501,16 @@ $('#new-skill').onclick = async () => {
   if (r.ok) location.hash = `#/skill/${sk.id}`;
   else alert(t('list.createSkillError'));
 };
+
+// a note: created empty (text or list) and opened right away, in the folder that is open in the list
+async function createNote(list = false) {
+  const n = newNote(uid(), '', list);
+  const r = await api('PUT', `/${n.id}`, n);
+  if (r.ok && listFolder && document.body.dataset.view === 'list') await saveTree(t => placeDoc(t, n.id, listFolder));
+  if (r.ok) location.hash = `#/note/${n.id}`;
+  else alert(t('list.createNoteError'));
+}
+$('#new-note').onclick = () => createNote();
 
 $('#new-map').onclick = async () => {
   const m = newMap(uid(), t('doc.centralTopic'));
@@ -1171,8 +1188,8 @@ $('#delete-btn').onclick = deleteSelected;
 addChildBtn.onclick = () => addAndEdit(() => addChild(map, selected));
 addSiblingBtn.onclick = () => addAndEdit(() => addSibling(map, selected));
 // the top bar serves the map and the board: each has its own history of changes
-$('#undo').onclick = () => (currentBoard() ? boardUndo() : undo());
-$('#redo').onclick = () => (currentBoard() ? boardRedo() : redo());
+$('#undo').onclick = () => (currentBoard() ? boardUndo() : currentNote() ? noteUndo() : undo());
+$('#redo').onclick = () => (currentBoard() ? boardRedo() : currentNote() ? noteRedo() : redo());
 
 function placeOverlays() {
   const b = drag?.active || linking || selectedLink || selectedGroup || outlineOn ? null : boxes.find(b => b.id === selected);
@@ -1638,7 +1655,7 @@ document.addEventListener('pointerdown', (e) => {
 }, true);
 
 // top menus: one open at a time; clicking the button again closes it
-const topPops = () => [$('#export-menu'), $('#history-panel'), $('#map-menu'), $('#maps-menu'), $('#boards-menu'), $('#skills-menu'), $('#settings-menu')];
+const topPops = () => [$('#export-menu'), $('#history-panel'), $('#map-menu'), $('#maps-menu'), $('#boards-menu'), $('#skills-menu'), $('#notes-menu'), $('#settings-menu')];
 function toggleTop(pop) {
   const show = pop.hidden;
   for (const p of topPops()) p.hidden = true;
@@ -1652,10 +1669,12 @@ $('#list-maps').onclick = () => { location.hash = '#/maps'; };
 $('#list-boards').onclick = () => { location.hash = '#/boards'; };
 $('#skills-menu-btn').onclick = () => toggleTop($('#skills-menu'));
 $('#list-skills').onclick = () => { location.hash = '#/skills'; };
+$('#notes-menu-btn').onclick = () => toggleTop($('#notes-menu'));
+$('#list-notes').onclick = () => { location.hash = '#/notes'; };
 $('#settings-menu-btn').onclick = () => toggleTop($('#settings-menu'));
 $('#settings-llm-btn').onclick = () => { location.hash = '#/settings/llm'; };
 $('#settings-backup-btn').onclick = () => { location.hash = '#/settings/backup'; };
-for (const m of [$('#maps-menu'), $('#boards-menu'), $('#skills-menu'), $('#settings-menu')]) m.addEventListener('click', (e) => { if (e.target.closest('button')) m.hidden = true; });
+for (const m of [$('#maps-menu'), $('#boards-menu'), $('#skills-menu'), $('#notes-menu'), $('#settings-menu')]) m.addEventListener('click', (e) => { if (e.target.closest('button')) m.hidden = true; });
 
 // ---------- Bending links ----------
 let bending = null;  // {link, a, b, pushed} while dragging the control point
@@ -2265,7 +2284,7 @@ $('#outline-btn').onclick = () => setOutline(!outlineOn);
 
 // ---------- Export: PNG, PDF (print) and Markdown ----------
 const exportMenu = $('#export-menu');
-const fileBase = () => ((map ? map.root.text : currentBoard().title).replace(/[^\p{L}\p{N} _-]/gu, '').trim() || t('export.fileFallback')).slice(0, 60);
+const fileBase = () => ((map ? map.root.text : (currentBoard() ?? currentNote()).title).replace(/[^\p{L}\p{N} _-]/gu, '').trim() || t('export.fileFallback')).slice(0, 60);
 
 function download(blob, name) {
   const a = document.createElement('a');
@@ -2328,7 +2347,7 @@ const EXPORTS = {
     const { xml } = currentBoard() ? await boardSvg() : await standaloneSvg();
     download(new Blob([xml], { type: 'image/svg+xml' }), `${fileBase()}.svg`);
   },
-  md: () => download(new Blob([toMarkdown(map)], { type: 'text/markdown' }), `${fileBase()}.md`),
+  md: () => download(new Blob([currentNote() ? noteExport().text : toMarkdown(map)], { type: 'text/markdown' }), `${fileBase()}.md`),
   pdf: () => {
     if (outlineOn) setOutline(false);
     closeNodePops();
@@ -2351,7 +2370,7 @@ exportMenu.addEventListener('click', async (e) => {
 const historyPanel = $('#history-panel');
 
 async function loadHistory() {
-  const doc = map ?? currentBoard();
+  const doc = map ?? currentBoard() ?? currentNote();
   const items = await (await api('GET', `/${doc.id}/history`)).json();
   const rows = items.map((v) => {
     const li = document.createElement('li');
@@ -2359,7 +2378,8 @@ async function loadHistory() {
     const when = document.createElement('strong');
     when.textContent = fmtDateTime(new Date(v.saved));
     const what = document.createElement('small');
-    what.textContent = map ? (v.nodes === 1 ? t('history.entryOne', { title: v.title }) : t('history.entryMany', { title: v.title, n: v.nodes }))
+    what.textContent = currentNote() ? (v.title || t('doc.untitled'))
+      : map ? (v.nodes === 1 ? t('history.entryOne', { title: v.title }) : t('history.entryMany', { title: v.title, n: v.nodes }))
       : (v.nodes === 1 ? t('history.elementOne', { title: v.title }) : t('history.elementMany', { title: v.title, n: v.nodes }));
     info.append(when, what);
     const btn = document.createElement('button');
@@ -2386,12 +2406,13 @@ $('#history-close').onclick = () => { historyPanel.hidden = true; };
 $('#history-list').addEventListener('click', async (e) => {
   const v = e.target.closest('[data-restore]')?.dataset.restore;
   if (!v || !confirm(t('history.restoreConfirm'))) return;
-  const doc = map ?? currentBoard();
+  const doc = map ?? currentBoard() ?? currentNote();
   const r = await api('GET', `/${doc.id}/history/${v}`);
   if (!r.ok) { alert(t('history.loadError')); return; }
   const old = await r.json();
   historyPanel.hidden = true;
-  if ((map ?? currentBoard()) !== doc) return;  // another document was opened meanwhile
+  if ((map ?? currentBoard() ?? currentNote()) !== doc) return;  // another document was opened meanwhile
+  if (currentNote()) { restoreNote(old); return; }
   if (!map) { restoreBoard(old); return; }
   // restoring is a change like any other: it goes into undo and is saved over the current one
   mutate(() => { map.root = old.root; map.layout = old.layout ?? 'map'; map.links = old.links ?? []; map.groups = old.groups ?? []; cleanGroups(map); });
@@ -2405,7 +2426,7 @@ mapMenu.addEventListener('click', async (e) => {
   const action = e.target.closest('[data-map-action]')?.dataset.mapAction;
   if (!action) return;
   mapMenu.hidden = true;
-  const doc = map ?? currentBoard() ?? currentSkill(), id = doc.id, kind = doc.type ?? 'map';
+  const doc = map ?? currentBoard() ?? currentSkill() ?? currentNote(), id = doc.id, kind = doc.type ?? 'map';
   await flushSave();
   if (action === 'duplicate') {
     const r = await duplicateDoc(id);
@@ -2532,6 +2553,8 @@ $('#branch-layout-row').addEventListener('click', (e) => {
 initSkill({ api, setStatus, scheduleSave, flushSave, isDirty: () => dirty, loadPlace, resetSave: () => { if (conflict) dirty = false; conflict = false; } });
 
 // ---------- Boards (whiteboard) ----------
+initNotes({ api, setStatus, scheduleSave, flushSave, create: createNote, resetSave: () => { if (conflict) dirty = false; conflict = false; } });
+startReminders();
 initBoard({
   api,
   setStatus,

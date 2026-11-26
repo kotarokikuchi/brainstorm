@@ -7,7 +7,7 @@
 
 [English](README.md) · **Português (Brasil)** · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · [Deutsch](README.de.md) · [Avañe'ẽ](README.gn.md)
 
-Mapas mentais, quadros de desenho e skills (textos em Markdown para LLMs, com preview, tags e
+Mapas mentais, quadros de desenho, notas e skills (textos em Markdown para LLMs, com preview, tags e
 versões nomeadas) para uso pessoal, rodando na sua própria máquina.
 
 Sem dependências: o servidor é a biblioteca padrão do Python mais SQLite, e o frontend é JavaScript
@@ -118,6 +118,26 @@ atual vai para o histórico):
 
 Durante a comparação, o editor e a comparação também rolam juntos, e a linha sob o cursor fica
 marcada na comparação.
+
+### Notas
+
+![Mural de notas: cartões coloridos com listas de tarefas, tags e um lembrete](screenshots/pt-BR/notes.png)
+
+As notas são lembretes adesivos para o que não precisa de um mapa: uma ideia, uma lista de compras,
+algo para lembrar.
+
+- **Mural:** cada nota é um cartão colorido; as fixadas vêm primeiro. A busca olha títulos, textos,
+  itens e tags, e uma tag filtra o mural.
+- **Texto ou lista:** a nota é texto livre ou uma lista de itens para marcar, e alterna entre os
+  dois; um item pode ser marcado direto no cartão.
+- **Cor, fixar, tags e imagem:** onze cores, um alfinete para manter a nota no topo, tags e uma
+  imagem por nota.
+- **Lembrete:** ainda hoje, amanhã, na próxima semana ou em data e hora escolhidas; o aviso aparece
+  enquanto o Brainstorm está aberto no navegador.
+- **Como qualquer documento:** as notas ficam em pastas, aparecem na lista e na busca, vão para a
+  lixeira, têm histórico de versões, desfazer e refazer, e exportam em Markdown.
+
+![Uma nota aberta: lista com itens marcados, um lembrete e uma tag](screenshots/pt-BR/note.png)
 
 ### Documentos e pastas
 
@@ -291,7 +311,7 @@ python3 -m unittest test_llm        # pedidos à LLM, contra um provedor falso
 python3 -m unittest test_llm_board  # o que o assistente dos quadros aceita da LLM
 python3 -m unittest test_llm_map    # o que o assistente dos mapas aceita da LLM
 node --test tests/*.test.mjs        # lógica de mapas, quadros, skills e pastas
-node tests/e2e.mjs                  # ponta a ponta no Chrome headless (~1,5 min, cinco partes em paralelo)
+node tests/e2e.mjs                  # ponta a ponta no Chrome headless (~1,5 min, seis partes em paralelo)
 ```
 
 Os testes de Node exigem Node 22 ou mais recente; o `e2e` também precisa do `google-chrome` no

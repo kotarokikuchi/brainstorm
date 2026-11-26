@@ -381,6 +381,42 @@ export default {
   'skill.copy': 'コピー',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdownをコピーしました',  // shown on the Copy button for a moment
   'skill.download': '.mdをダウンロード',  // link: downloads the skill as a .md file
+  'topbar.notes': 'ノート',  // top menu and title of the wall of notes
+  'topbar.listNotes': 'ノートを一覧表示',
+  'list.newNote': '新しいノート',
+  'list.newNoteList': '新しいリスト',  // button: a new note that starts as a list of items to tick
+  'list.createNoteError': 'ノートを作成できませんでした。',
+  'doc.trashConfirmNote': 'ノート「{title}」をゴミ箱に移動しますか？',
+  'notes.search': 'ノートを検索',
+  'notes.pinned': '固定済み',
+  'notes.others': 'その他',
+  'notes.empty': 'ノートはまだありません。最初のノートを作成しましょう。',
+  'notes.noResults': 'ノートが見つかりません。',
+  'notes.allTags': 'すべて',
+  'notes.moreItems': '+ {n} 件',  // on a card: items of the list that do not fit
+  'note.title': 'タイトル',
+  'note.text': 'ノートを入力…',
+  'note.item': 'リスト項目',
+  'note.removeItem': '項目を削除',
+  'note.pin': 'ノートを固定',
+  'note.unpin': '固定を解除',
+  'note.color': '色',
+  'note.noColor': '色なし',
+  'note.remind': 'リマインダー',
+  'note.remind.today': '今日のあとで',
+  'note.remind.tomorrow': '明日',
+  'note.remind.nextWeek': '来週',
+  'note.remind.pick': '日時を選択',
+  'note.remind.set': '設定',
+  'note.remind.remove': 'リマインダーを削除',
+  'note.remind.hint': '通知は、ブラウザーで Brainstorm を開いている間に表示されます。',  // under the reminder choices
+  'note.remind.toast': 'リマインダー: {title}',  // notice shown when a reminder comes due
+  'note.remind.open': '開く',
+  'note.image': '画像',
+  'note.removeImage': '画像を削除',
+  'note.imageError': '画像をアップロードできませんでした: {error}',  // the image could not be uploaded
+  'note.toList': 'チェックボックスを表示',  // button: turns the text into a list of items to tick
+  'note.toText': 'チェックボックスを非表示',  // button: turns the list back into text
   'ai.title': 'LLMに依頼',  // title of the request to the LLM and tooltip of the floating logo that opens it
   'ai.using': '使用中: {llm}',  // the default LLM and its model, shown in the request
   'ai.skillPlaceholder': 'このスキルで作成または変更したい内容を入力してください',  // empty request box, on a skill

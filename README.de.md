@@ -7,7 +7,7 @@
 
 [English](README.md) · [Português (Brasil)](README.pt-BR.md) · [Español](README.es.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [简体中文](README.zh-CN.md) · [Русский](README.ru.md) · **Deutsch** · [Avañe'ẽ](README.gn.md)
 
-Mindmaps, Zeichen-Boards und Skills (Markdown-Texte für LLMs, mit Vorschau, Tags und benannten
+Mindmaps, Zeichen-Boards, Notizen und Skills (Markdown-Texte für LLMs, mit Vorschau, Tags und benannten
 Versionen) für den persönlichen Gebrauch, die auf deinem eigenen Rechner laufen.
 
 Keine Abhängigkeiten: Der Server besteht aus der Python-Standardbibliothek plus SQLite, das Frontend
@@ -126,6 +126,27 @@ aktuelle Text wandert vorher in den Verlauf):
 
 Während des Vergleichs scrollen Editor und Vergleich ebenfalls gemeinsam, und die Zeile unter dem
 Cursor wird im Vergleich markiert.
+
+### Notizen
+
+![Notizwand: farbige Zettel mit Listen zum Abhaken, Tags und einer Erinnerung](screenshots/de/notes.png)
+
+Notizen sind Klebezettel für alles, was keine Mindmap braucht: ein Gedanke, eine Einkaufsliste,
+etwas zum Merken.
+
+- **Wand:** Jede Notiz ist ein farbiger Zettel; angepinnte stehen vorn. Die Suche durchsucht Titel,
+  Texte, Einträge und Tags, und ein Tag filtert die Wand.
+- **Text oder Liste:** Eine Notiz ist freier Text oder eine Liste zum Abhaken und wechselt zwischen
+  beidem; ein Eintrag lässt sich direkt auf dem Zettel abhaken.
+- **Farbe, Pin, Tags und Bild:** elf Farben, ein Pin, der die Notiz oben hält, Tags und ein Bild pro
+  Notiz.
+- **Erinnerung:** später heute, morgen, nächste Woche oder zu Datum und Uhrzeit; der Hinweis
+  erscheint, solange Brainstorm im Browser geöffnet ist.
+- **Wie jedes Dokument:** Notizen liegen in Ordnern, erscheinen in Liste und Suche, wandern in den
+  Papierkorb, haben Versionsverlauf, Rückgängig und Wiederholen und lassen sich als Markdown
+  exportieren.
+
+![Eine geöffnete Notiz: eine Liste mit abgehakten Einträgen, einer Erinnerung und einem Tag](screenshots/de/note.png)
 
 ### Dokumente und Ordner
 
@@ -304,7 +325,7 @@ python3 -m unittest test_llm        # LLM-Anfragen gegen einen Fake-Anbieter
 python3 -m unittest test_llm_board  # was der Board-Assistent vom LLM annimmt
 python3 -m unittest test_llm_map    # was der Mindmap-Assistent vom LLM annimmt
 node --test tests/*.test.mjs        # Logik für Mindmaps, Boards, Skills und Ordner
-node tests/e2e.mjs                  # End-to-End in Headless Chrome (ca. 1,5 Min., fünf Teile parallel)
+node tests/e2e.mjs                  # End-to-End in Headless Chrome (ca. 1,5 Min., sechs Teile parallel)
 ```
 
 Die Node-Tests brauchen Node 22 oder neuer; der `e2e`-Test braucht außerdem `google-chrome` im PATH.

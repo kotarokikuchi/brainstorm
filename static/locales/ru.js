@@ -381,6 +381,42 @@ export default {
   'skill.copy': 'Копировать',  // button: copies the Markdown of the skill
   'skill.copied': 'Markdown скопирован',  // shown on the Copy button for a moment
   'skill.download': 'Скачать .md',  // link: downloads the skill as a .md file
+  'topbar.notes': 'Заметки',  // top menu and title of the wall of notes
+  'topbar.listNotes': 'Список заметок',
+  'list.newNote': 'Новая заметка',
+  'list.newNoteList': 'Новый список',  // button: a new note that starts as a list of items to tick
+  'list.createNoteError': 'Не удалось создать заметку.',
+  'doc.trashConfirmNote': 'Переместить заметку «{title}» в корзину?',
+  'notes.search': 'Поиск по заметкам',
+  'notes.pinned': 'Закреплённые',
+  'notes.others': 'Остальные',
+  'notes.empty': 'Заметок пока нет. Создайте первую.',
+  'notes.noResults': 'Заметки не найдены.',
+  'notes.allTags': 'Все',
+  'notes.moreItems': '+ ещё {n}',  // on a card: items of the list that do not fit
+  'note.title': 'Заголовок',
+  'note.text': 'Напишите заметку…',
+  'note.item': 'Пункт списка',
+  'note.removeItem': 'Удалить пункт',
+  'note.pin': 'Закрепить заметку',
+  'note.unpin': 'Открепить заметку',
+  'note.color': 'Цвет',
+  'note.noColor': 'Без цвета',
+  'note.remind': 'Напоминание',
+  'note.remind.today': 'Сегодня позже',
+  'note.remind.tomorrow': 'Завтра',
+  'note.remind.nextWeek': 'На следующей неделе',
+  'note.remind.pick': 'Выбрать дату и время',
+  'note.remind.set': 'Установить',
+  'note.remind.remove': 'Убрать напоминание',
+  'note.remind.hint': 'Уведомление появляется, пока Brainstorm открыт в браузере.',  // under the reminder choices
+  'note.remind.toast': 'Напоминание: {title}',  // notice shown when a reminder comes due
+  'note.remind.open': 'Открыть',
+  'note.image': 'Изображение',
+  'note.removeImage': 'Убрать изображение',
+  'note.imageError': 'Не удалось загрузить изображение: {error}',  // the image could not be uploaded
+  'note.toList': 'Показать флажки',  // button: turns the text into a list of items to tick
+  'note.toText': 'Скрыть флажки',  // button: turns the list back into text
   'ai.title': 'Спросить LLM',  // title of the request to the LLM and tooltip of the floating logo that opens it
   'ai.using': 'Используется {llm}',  // the default LLM and its model, shown in the request
   'ai.skillPlaceholder': 'Что вы хотите создать или изменить в этом навыке?',  // empty request box, on a skill
