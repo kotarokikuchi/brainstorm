@@ -66,6 +66,9 @@ Un tableau blanc à l'aspect dessiné à la main, pour les schémas et les croqu
 - **Copier-coller :** entre tableaux, ainsi que des images ou du texte provenant d'autres
   programmes.
 - **Export :** PNG et SVG.
+- **Annuler, historique et présentation :** la barre supérieure propose annuler et rétablir,
+  l'historique des versions (toute version enregistrée peut être restaurée) et ▶, qui affiche le
+  tableau en plein écran, ajusté au dessin, avec le pointeur laser en main.
 - **Demander au LLM :** le même logo flottant ouvre une demande sur un tableau. Un résumé des formes
   (position, taille et texte, jamais les images) est envoyé avec elle, et la réponse est une liste
   d'opérations de dessin : le LLM peut créer des formes, des notes, des textes et des flèches, et
