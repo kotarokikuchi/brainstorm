@@ -68,6 +68,10 @@ A whiteboard with a hand-drawn look, for diagrams and sketches.
   operations: the LLM can add shapes, notes, texts and arrows, and change or delete what exists. An
   answer that touches existing shapes asks first, and one Ctrl+Z undoes it all.
 
+The assistant draws from a request, on top of what is already on the board:
+
+![Request to the LLM over a board: the selected LLM and model, and the prompt](screenshots/board-assistant.png)
+
 ### Skills
 
 ![Skill editor: Markdown on the left, live preview on the right](screenshots/skill.png)

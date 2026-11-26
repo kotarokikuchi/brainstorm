@@ -75,6 +75,10 @@ Un tableau blanc à l'aspect dessiné à la main, pour les schémas et les croqu
   modifier ou supprimer l'existant. Une réponse qui touche à des formes existantes demande d'abord
   confirmation, et un seul Ctrl+Z annule le tout.
 
+L'assistant dessine à partir d'une demande, par-dessus ce qui se trouve déjà sur le tableau :
+
+![Demande au LLM sur un tableau : le LLM et le modèle sélectionnés, et le prompt](screenshots/fr/board-assistant.png)
+
 ### Skills
 
 ![Éditeur de skill : le Markdown à gauche, l'aperçu en direct à droite](screenshots/fr/skill.png)

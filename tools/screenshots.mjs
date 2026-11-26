@@ -129,6 +129,11 @@ await go('#/board/flow', 2000);
 for (const type of ['mousePressed', 'mouseReleased']) await cmd('Input.dispatchMouseEvent', { type, x: 290 + 522, y: 52 + 230 + 275, button: 'left', clickCount: 1 });
 await sleep(600);
 await shot('board');
+// the assistant of the boards: the same request, with a prompt typed in
+await ev(`document.querySelector('#board-ai-btn').click()`); await sleep(800);
+await ev(`document.querySelector('#ai-prompt').value = ${JSON.stringify(tr('Draw the password recovery flow next to the sign-up.'))}`);
+await shot('board-assistant');
+await ev(`document.querySelector('#ai-cancel').click()`); await sleep(300);
 
 await go('#/skill/review', 1500);
 await shot('skill');

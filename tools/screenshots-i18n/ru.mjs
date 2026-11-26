@@ -21,7 +21,8 @@ export const STRINGS = {
   'review': 'ревью', 'engineering': 'разработка', 'security': 'безопасность', 'writing': 'тексты', 'v1 – first draft': 'v1 – первый черновик',
   'Work': 'Работа', 'Clients': 'Клиенты', 'Personal': 'Личное', 'Prompt library': 'Библиотека промптов',
   'Phase 1': 'Этап 1', 'Milestones': 'Вехи',
-  'Add an examples section and make the instructions more direct.': 'Добавь раздел с примерами и сделай инструкции более прямыми.',  // request typed into the LLM assistant
+  'Add an examples section and make the instructions more direct.': 'Добавь раздел с примерами и сделай инструкции более прямыми.',  // request typed into the LLM assistant,
+  'Draw the password recovery flow next to the sign-up.': "Нарисуй сценарий восстановления пароля рядом с регистрацией.",  // request typed into the LLM assistant of a board
 };
 
 // the "Code review" skill: [named version, current text]
