@@ -89,6 +89,10 @@ personal de prompts y procedimientos.
 - **Versiones:** además del historial automático, "Guardar versión" almacena una versión con nombre
   que nunca se descarta.
 
+El asistente envía el skill y tu petición al LLM predeterminado, y la respuesta pasa a ser el texto:
+
+![Petición al LLM sobre un skill: el LLM y el modelo seleccionados, y el prompt](screenshots/es/skill-assistant.png)
+
 Cualquier versión se puede comparar con el texto actual, línea por línea, y restaurar (el texto
 actual pasa antes al historial):
 

@@ -83,6 +83,10 @@ prompts and procedures.
 - **Versions:** on top of the automatic history, "Save version" stores a named version that is
   never pruned.
 
+The assistant sends the skill and your request to the default LLM, and the answer becomes the text:
+
+![Request to the LLM over a skill: the selected LLM and model, and the prompt](screenshots/skill-assistant.png)
+
 Any version can be compared with the current text, line by line, and restored (the current text
 goes to the history first):
 

@@ -91,6 +91,10 @@ personnelle de prompts et de procédures.
 - **Versions :** en plus de l'historique automatique, « Enregistrer une version » conserve une
   version nommée qui n'est jamais purgée.
 
+L'assistant envoie le skill et votre demande au LLM par défaut, et la réponse devient le texte :
+
+![Demande au LLM sur un skill : le LLM et le modèle sélectionnés, et le prompt](screenshots/fr/skill-assistant.png)
+
 N'importe quelle version peut être comparée au texte actuel, ligne par ligne, puis restaurée (le
 texte actuel est d'abord versé dans l'historique) :
 

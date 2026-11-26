@@ -20,6 +20,7 @@ export const STRINGS = {
   'review': 'revisión', 'engineering': 'ingeniería', 'security': 'seguridad', 'writing': 'redacción', 'v1 – first draft': 'v1 – primer borrador',
   'Work': 'Trabajo', 'Clients': 'Clientes', 'Prompt library': 'Biblioteca de prompts',
   'Phase 1': 'Fase 1', 'Milestones': 'Hitos',
+  'Add an examples section and make the instructions more direct.': 'Añade una sección de ejemplos y haz las instrucciones más directas.',  // request typed into the LLM assistant
 };
 
 // the "Code review" skill: [named version, current text]

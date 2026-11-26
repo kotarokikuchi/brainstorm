@@ -89,6 +89,10 @@ Bibliothek aus Prompts und Abläufen.
 - **Versionen:** Zusätzlich zum automatischen Verlauf legt „Version speichern“ eine benannte Version
   ab, die nie automatisch gelöscht wird.
 
+Der Assistent sendet den Skill und deine Anfrage an das Standard-LLM, und die Antwort wird zum Text:
+
+![Anfrage an das LLM zu einem Skill: das gewählte LLM und Modell sowie der Prompt](screenshots/de/skill-assistant.png)
+
 Jede Version lässt sich Zeile für Zeile mit dem aktuellen Text vergleichen und wiederherstellen (der
 aktuelle Text wandert vorher in den Verlauf):
 
