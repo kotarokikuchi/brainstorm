@@ -545,8 +545,8 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if board:
                 text, usage = llm.complete(pid, cfg, llm_board.SYSTEM, llm_board.message(ctx, prompt))
-                ops, rejected, removed = llm_board.operations(text, len(ctx["elements"]))
-                result = {"operations": ops, "rejected": rejected}
+                ops, rejected, removed, title = llm_board.operations(text, len(ctx["elements"]))
+                result = {"operations": ops, "rejected": rejected, "title": title}
             else:
                 text, usage = llm.complete(pid, cfg, llm.SKILL_SYSTEM, llm.skill_message(content, prompt))
                 text, removed = llm.clean(llm.unfence(text))

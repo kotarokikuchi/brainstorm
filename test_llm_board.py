@@ -11,7 +11,12 @@ HIDDEN = chr(0x202E) + chr(0xE0041)  # a direction override and an invisible tag
 
 
 def ops(answer, count=3):
-    return llm_board.operations(json.dumps(answer) if not isinstance(answer, str) else answer, count)
+    return llm_board.operations(json.dumps(answer) if not isinstance(answer, str) else answer, count)[:3]
+
+
+def title(value):
+    answer = {"title": value, "operations": [{"op": "delete", "id": "e1"}]}
+    return llm_board.operations(json.dumps(answer), 1)[2:]  # (hidden characters removed, title)
 
 
 class ContextTest(unittest.TestCase):
@@ -124,6 +129,15 @@ class OperationsTest(unittest.TestCase):
         self.assertEqual((rejected, removed), (0, 6))
         self.assertEqual((got[0]["label"], len(got[1]["text"]), got[2]["text"]), (("A" + "B" * 300)[:200], 2000, "x"))
 
+    def test_the_title_of_the_drawing(self):
+        self.assertEqual(title("Login flow"), (0, "Login flow"))
+        self.assertEqual(title("  Two\nlines\tand   spaces  "), (0, "Two lines and spaces"), "one line, single spaces")
+        self.assertEqual(title("Hidden" + HIDDEN + " text"), (2, "Hidden text"))
+        self.assertEqual(title("x" * 500), (0, "x" * 80), "cut at the limit")
+        for none in (None, 5, ["a"], {"t": 1}, "", "   ", HIDDEN):
+            self.assertEqual(title(none)[1], "", repr(none))
+        self.assertEqual(llm_board.operations('{"operations": [{"op": "delete", "id": "e1"}]}', 1)[3], "", "an answer without a title")
+
     def test_too_many_operations(self):
         box = {"op": "add", "type": "rectangle", "x": 0, "y": 0, "w": 10, "h": 10}
         got, rejected, _ = ops({"operations": [box] * 230})
@@ -165,12 +179,14 @@ class BoardEndpointTest(ProviderCase):
 
     def test_draws_with_the_default_llm(self):
         self.configure()
-        self.answer([{"op": "add", "type": "ellipse", "x": 400, "y": 100, "w": 120, "h": 60, "label": "Done", "link": "javascript:1"},
-                     {"op": "delete", "id": "e2"}, {"op": "delete", "id": "e3"}], usage={"prompt_tokens": 300, "completion_tokens": 40})
+        self.fake.answer = (200, {"usage": {"prompt_tokens": 300, "completion_tokens": 40}, "choices": [{"finish_reason": "stop", "message": {"content": json.dumps({
+            "title": "Login\nflow", "operations": [
+                {"op": "add", "type": "ellipse", "x": 400, "y": 100, "w": 120, "h": 60, "label": "Done", "link": "javascript:1"},
+                {"op": "delete", "id": "e2"}, {"op": "delete", "id": "e3"}]})}}]})
         status, body = self.req("POST", "/api/llm/board", {"prompt": "add a Done step", "board": self.BOARD})
         self.assertEqual((status, body), (200, {
             "operations": [{"op": "add", "type": "ellipse", "x": 400, "y": 100, "w": 120, "h": 60, "label": "Done"}, {"op": "delete", "id": "e2"}],
-            "rejected": 1, "removed": 0, "provider": "custom", "model": "fake-model", "usage": {"input": 300, "output": 40}}))
+            "rejected": 1, "title": "Login flow", "removed": 0, "provider": "custom", "model": "fake-model", "usage": {"input": 300, "output": 40}}))
         (_, auth, sent), = self.fake.seen
         self.assertEqual((auth, sent["messages"][0]), ("Bearer sk-fake-secret-1234", {"role": "system", "content": llm_board.SYSTEM}))
         user = sent["messages"][1]["content"]
