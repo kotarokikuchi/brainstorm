@@ -38,6 +38,7 @@ assert.deepEqual(await aiState(), { open: true, llm: 'Usando Personalizado (comp
 await aiAsk('deixe em maiúsculas'); await sleep(500);
 assert.deepEqual(await aiState(), { open: true, llm: 'Usando Personalizado (compatível com OpenAI) · fake-1', setup: false, busy: true, send: false, error: '' }, 'a spinner shows while the LLM works');
 assert.equal(await ev(`getComputedStyle(document.querySelector('#ai-busy .spinner')).animationName`), 'spin');
+assert.deepEqual(await ev(`(() => { const b = document.querySelector('#ai-send'), c = getComputedStyle(b); return [b.disabled, c.opacity, c.cursor]; })()`), [true, '0.45', 'not-allowed'], 'Send is disabled while the LLM works, and looks disabled');
 await sleep(2500);
 assert.deepEqual(await ev(`[document.querySelector('#ai').open, document.querySelector('#skill-text').value, document.querySelector('#skill-preview h1')?.textContent]`), [false, '# FEITO\n\n**OI**\n', 'FEITO'], 'the answer becomes the Markdown');
 assert.deepEqual(await ev(`[document.querySelector('#skill-ai-usage').offsetParent !== null, document.querySelector('#skill-ai-usage').textContent]`), [true, 'Entrada: 1.234 tokens · Saída: 56 tokens · 2 caracteres ocultos removidos da resposta'], 'the cost of the request shows beside the logo, and so do the hidden characters taken out of the answer');
