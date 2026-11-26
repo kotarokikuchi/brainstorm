@@ -5,6 +5,7 @@ export default {
   // ---- Common (same text in several places) ----
   'common.undo': '撤销 (Ctrl+Z)',  // button tooltip
   'common.redo': '重做 (Ctrl+Shift+Z)',  // button tooltip
+  'footer.rights': 'Kikuchi Software - 保留所有权利 - 2026',  // foot of the list, the settings and the login page
   'common.close': '关闭',  // tooltip of the × button
   'common.save': '保存',  // button
   'common.delete': '删除',  // button (folder, document, topic, board element)
