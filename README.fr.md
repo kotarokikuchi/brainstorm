@@ -82,6 +82,10 @@ personnelle de prompts et de procédures.
   dans l'aperçu, et un clic dans l'aperçu place le curseur sur la ligne source.
 - **Copier et télécharger :** « Copier » place le Markdown dans le presse-papiers et « Télécharger
   .md » l'enregistre dans un fichier au nom du skill.
+- **Demander au LLM :** le logo flottant en bas à droite ouvre une demande au LLM par défaut des
+  réglages. Tout le Markdown est envoyé avec elle et la réponse remplace le texte ; l'ancien texte
+  reste dans l'historique des versions. La demande indique quel LLM et quel modèle vont répondre
+  puis, une fois la réponse arrivée, combien de tokens sont entrés et sortis.
 - **Étiquettes :** ajoutez des étiquettes sous forme de pastilles ; elles apparaissent dans la liste
   et la recherche les retrouve.
 - **Versions :** en plus de l'historique automatique, « Enregistrer une version » conserve une
@@ -130,8 +134,9 @@ automatique vers Wasabi](#sauvegarde-automatique-vers-wasabi-ou-un-autre-s3).
 
 Stocke les clés API d'Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter ou d'un serveur
 compatible OpenAI, avec un modèle par défaut pour chaque fournisseur et un fournisseur par défaut.
-Les clés restent sur le serveur — l'écran n'en affiche que les derniers caractères — et sont
-réservées à de futures fonctionnalités : rien dans l'application n'appelle encore de LLM.
+Les clés restent sur le serveur — l'écran n'en affiche que les derniers caractères — et servent à
+l'assistant des skills, qui envoie ses demandes au fournisseur par défaut. Anthropic a un modèle par
+défaut intégré ; pour les autres fournisseurs, il faut indiquer le modèle.
 
 ### Connexion et langues
 
@@ -237,8 +242,9 @@ attente (elles répondent 503), et les onglets ouverts se rechargent à la fin. 
 d'une version plus récente de l'application est refusée.
 
 **Configurer les LLM** regroupe les clés API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter ou un
-serveur compatible OpenAI) destinées à de futures fonctionnalités : elles sont stockées uniquement
-sur le serveur, et l'écran n'en affiche que la fin, le reste étant masqué.
+serveur compatible OpenAI) utilisées par l'assistant des skills : elles sont stockées uniquement sur
+le serveur, et l'écran n'en affiche que la fin, le reste étant masqué. Une demande à l'assistant
+envoie le texte entier du skill au fournisseur par défaut.
 
 Pour conserver les pièces jointes directement sur un disque externe, utilisez
 `BRAINSTORM_FILES=/path/to/disk` (avec Docker, voir le commentaire dans `docker-compose.yml`).
@@ -269,6 +275,7 @@ conteneur, qui ne publie le port que sur `127.0.0.1`), définissez `BRAINSTORM_A
 ```bash
 python3 -m unittest test_app        # serveur
 python3 -m unittest test_backup     # client S3 (SigV4), sauvegarde et restauration sur un faux S3
+python3 -m unittest test_llm        # demandes au LLM, sur un faux fournisseur
 node --test tests/*.test.mjs        # logique des cartes, tableaux, skills et dossiers
 node tests/e2e.mjs                  # de bout en bout dans Chrome headless (~4 min)
 ```

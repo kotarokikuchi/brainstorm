@@ -80,6 +80,10 @@ Bibliothek aus Prompts und Abläufen.
   Vorschau markiert, und ein Klick in die Vorschau setzt den Cursor in die zugehörige Quellzeile.
 - **Kopieren und herunterladen:** „Kopieren“ legt das Markdown in die Zwischenablage, und „.md
   herunterladen“ speichert es als Datei mit dem Namen des Skills.
+- **Das LLM fragen:** Das schwebende Logo unten rechts öffnet eine Anfrage an das Standard-LLM der
+  Einstellungen. Das gesamte Markdown wird mitgesendet, und die Antwort ersetzt den Text; der
+  bisherige Text bleibt im Versionsverlauf. Die Anfrage zeigt, welches LLM und welches Modell
+  antworten, und danach, wie viele Tokens hinein- und herausgingen.
 - **Tags:** Füge Tags als Chips hinzu; sie erscheinen in der Liste und werden von der Suche
   gefunden.
 - **Versionen:** Zusätzlich zum automatischen Verlauf legt „Version speichern“ eine benannte Version
@@ -127,8 +131,9 @@ vorher den aktuellen Stand und gelingt ganz oder gar nicht. Details unter
 
 Speichert API-Schlüssel für Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter oder einen
 OpenAI-kompatiblen Server, mit einem Standardmodell pro Anbieter und einem Standardanbieter. Die
-Schlüssel bleiben auf dem Server – die Oberfläche zeigt nur ihre letzten Zeichen – und sind für
-künftige Funktionen vorgesehen: Noch ruft nichts in der App ein LLM auf.
+Schlüssel bleiben auf dem Server – die Oberfläche zeigt nur ihre letzten Zeichen – und werden vom
+Skill-Assistenten verwendet, der seine Anfragen an den Standardanbieter schickt. Für Anthropic ist
+ein Standardmodell eingebaut; bei den anderen Anbietern muss das Modell eingetragen werden.
 
 ### Anmeldung und Sprachen
 
@@ -231,8 +236,9 @@ Schreibzugriffe (sie werden mit 503 beantwortet), und offene Tabs laden am Ende 
 einer neueren Version der App wird abgelehnt.
 
 **LLM einrichten** verwaltet die API-Schlüssel (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter oder
-ein OpenAI-kompatibler Server) für künftige Funktionen: Sie werden nur auf dem Server gespeichert,
-und die Oberfläche zeigt lediglich das maskierte Ende.
+ein OpenAI-kompatibler Server), die der Skill-Assistent verwendet: Sie werden nur auf dem Server
+gespeichert, und die Oberfläche zeigt lediglich das maskierte Ende. Eine Anfrage an den Assistenten
+sendet den gesamten Text des Skills an den Standardanbieter.
 
 Um Anhänge direkt auf einem externen Datenträger abzulegen, verwende
 `BRAINSTORM_FILES=/path/to/disk` (mit Docker: siehe den Kommentar in `docker-compose.yml`).
@@ -262,6 +268,7 @@ auf `127.0.0.1` veröffentlicht), setze `BRAINSTORM_ALLOW_NO_LOGIN=1`.
 ```bash
 python3 -m unittest test_app        # Server
 python3 -m unittest test_backup     # S3-Client (SigV4), Backup und Wiederherstellung mit Fake-S3
+python3 -m unittest test_llm        # LLM-Anfragen gegen einen Fake-Anbieter
 node --test tests/*.test.mjs        # Logik für Mindmaps, Boards, Skills und Ordner
 node tests/e2e.mjs                  # End-to-End in Headless Chrome (ca. 4 Min.)
 ```
