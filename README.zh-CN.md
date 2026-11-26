@@ -42,6 +42,10 @@
 
 ![针对思维导图向 LLM 提出的请求：所选的 LLM 和模型，以及提示词](screenshots/zh-CN/map-assistant.png)
 
+从所选主题的工具条打开时，请求只作用于该主题：
+
+![选中的主题及其工具条，助手的标志可只针对该主题向 LLM 提出请求](screenshots/zh-CN/map-topic-bar.png)
+
 ### 白板
 
 ![带有手绘风格形状、箭头、便签和样式面板的白板](screenshots/zh-CN/board.png)

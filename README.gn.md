@@ -65,6 +65,10 @@ Pytyvõhára omopu'ã ha omohenda jey mapa peteĩ jerure rupive:
 
 ![Jerure LLM-pe peteĩ mapa rehe: LLM ha modelo ojeporavóva, ha prompt](screenshots/gn/map-assistant.png)
 
+Peteĩ téma ojeporavóva barra guive, jerure ovale upe témape g̃uarã añoite:
+
+![Peteĩ téma ojeporavóva ha ibarra, pytyvõhára logo ojerurehápe LLM-pe upe téma rehe añoite](screenshots/gn/map-topic-bar.png)
+
 ### Pizarra
 
 ![Pizarra ysaja pópe haipyre, hu'y, nota adhesiva ha mbohekoha ra'ãngarupa reheve](screenshots/gn/board.png)

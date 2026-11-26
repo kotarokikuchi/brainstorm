@@ -58,6 +58,10 @@ El asistente construye y reorganiza el mapa a partir de una petición:
 
 ![Petición al LLM sobre un mapa mental: el LLM y el modelo seleccionados, y el prompt](screenshots/es/map-assistant.png)
 
+Desde la barra de un tema seleccionado, la petición solo vale para ese tema:
+
+![Un tema seleccionado y su barra, donde el logo del asistente pide al LLM solo sobre ese tema](screenshots/es/map-topic-bar.png)
+
 ### Pizarras
 
 ![Pizarra con formas dibujadas a mano, flechas, notas adhesivas y el panel de estilo](screenshots/es/board.png)

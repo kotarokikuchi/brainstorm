@@ -56,6 +56,10 @@ The assistant builds and reshapes the map from a request:
 
 ![Request to the LLM over a mind map: the selected LLM and model, and the prompt](screenshots/map-assistant.png)
 
+From the bar of a selected topic, the request is about that topic alone:
+
+![A selected topic and its bar, where the logo of the assistant asks the LLM about that topic alone](screenshots/map-topic-bar.png)
+
 ### Boards
 
 ![Board with hand-drawn shapes, arrows, sticky notes and the style panel](screenshots/board.png)

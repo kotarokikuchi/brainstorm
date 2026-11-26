@@ -59,6 +59,10 @@ L'assistant construit et réorganise la carte à partir d'une demande :
 
 ![Demande au LLM sur une carte mentale : le LLM et le modèle sélectionnés, et le prompt](screenshots/fr/map-assistant.png)
 
+Depuis la barre d'un sujet sélectionné, la demande ne porte que sur ce sujet :
+
+![Un sujet sélectionné et sa barre, où le logo de l'assistant interroge le LLM sur ce seul sujet](screenshots/fr/map-topic-bar.png)
+
 ### Tableaux
 
 ![Tableau avec des formes dessinées à la main, des flèches, des notes adhésives et le panneau de style](screenshots/fr/board.png)
