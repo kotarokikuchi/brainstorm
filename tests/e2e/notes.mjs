@@ -75,6 +75,12 @@ await ev(`[...document.querySelectorAll('#note-remind-quick button')].find(b => 
 doc = await noteDoc(id);
 assert.match(doc.remind, /^\d{4}-\d\d-\d\dT08:00$/, 'tomorrow at eight');
 assert.deepEqual([await shown('#note-remind'), await shown('#note-remind-badge'), await ev(`document.querySelector('#note-remind-badge').classList.contains('due')`)], [false, true, false]);
+// a chosen date and time: the Set button is a visible button (it was white on white), and it stores what was picked
+await click('#note-remind-btn'); await sleep(200);
+assert.deepEqual(await ev(`(() => { const s = getComputedStyle(document.querySelector('#note-remind-set')); return [s.backgroundColor !== 'rgba(0, 0, 0, 0)', s.backgroundColor !== s.color, document.querySelector('#note-remind-set').getClientRects().length > 0]; })()`), [true, true, true], 'the Set button can be seen');
+await ev(`document.querySelector('#note-remind-when').value = '2030-01-02T09:30'`);
+await click('#note-remind-set'); await sleep(1500);
+assert.deepEqual([(await noteDoc(id)).remind, await shown('#note-remind')], ['2030-01-02T09:30', false], 'the chosen date and time are stored');
 
 // image: uploaded to the note and shown at the top of the sheet
 await ev(`(async () => {
@@ -143,6 +149,7 @@ assert.deepEqual([await ev(`[...document.querySelectorAll('#notes-pinned .note-c
   [['Compras'], ['Ideias para o blog'], true], 'pinned first, the others after');
 await type('#notes-search', 'usuarios'); await sleep(300);
 assert.deepEqual(await ev(`[...document.querySelectorAll('.note-card strong')].map(s => s.textContent)`), ['Ideias para o blog'], 'the search looks into the items, without accents');
+assert.deepEqual(await ev(`[...document.querySelectorAll('.note-card mark')].map(m => m.textContent)`), ['usuários'], 'what was found is marked on the card');
 await type('#notes-search', 'nada disso'); await sleep(300);
 assert.equal(await ev(`document.querySelector('#notes-empty').textContent`), 'Nenhuma nota encontrada.');
 await type('#notes-search', ''); await sleep(300);
@@ -161,8 +168,12 @@ assert.deepEqual([...before].sort(), [id, id2].sort(), 'two notes in the same gr
 await ev(`(() => {
   const [a, b] = document.querySelectorAll('#notes-others .note-card'), dt = new DataTransfer();
   const fire = (el, type) => el.dispatchEvent(new DragEvent(type, { bubbles: true, cancelable: true, dataTransfer: dt }));
-  fire(a, 'dragstart'); fire(b, 'dragover'); fire(b, 'drop'); fire(a, 'dragend');
+  fire(a, 'dragstart'); fire(b, 'dragover');
+  const bar = document.querySelector('#notes-drop'), r = b.getBoundingClientRect(), x = bar.getBoundingClientRect();
+  window.dropBar = [bar.hidden, x.left > r.right, Math.round(x.height) === Math.round(r.height), x.width];
+  fire(b, 'drop'); fire(a, 'dragend');
 })()`); await sleep(1200);
+assert.deepEqual(await ev(`[window.dropBar, document.querySelector('#notes-drop').hidden]`), [[false, true, true, 4], true], 'a vertical bar shows on which side the note lands, and goes away');
 assert.deepEqual(await wallIds(), [before[1], before[0]], 'the dragged note took the place of the other');
 assert.deepEqual((await (await fetch(BASE + '/api/folders')).json()).order, [before[1], before[0]], 'the order is saved on the server');
 await ev(`location.reload()`); await sleep(2500);
