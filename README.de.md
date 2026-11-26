@@ -73,6 +73,10 @@ Ein Whiteboard im handgezeichneten Look, für Diagramme und Skizzen.
   erstellen und Vorhandenes ändern oder löschen. Eine Antwort, die vorhandene Formen berührt, fragt
   vorher nach, und ein Strg+Z macht alles rückgängig.
 
+Der Assistent zeichnet auf Anfrage, zusätzlich zu dem, was schon auf dem Board ist:
+
+![Anfrage an das LLM zu einem Board: das gewählte LLM und Modell sowie der Prompt](screenshots/de/board-assistant.png)
+
 ### Skills
 
 ![Skill-Editor: links Markdown, rechts die Live-Vorschau](screenshots/de/skill.png)

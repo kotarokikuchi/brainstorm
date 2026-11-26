@@ -73,6 +73,10 @@ Una pizarra con aspecto de dibujo a mano, para diagramas y bocetos.
   operaciones de dibujo: el LLM puede crear formas, notas, textos y flechas, y cambiar o borrar lo
   que existe. Una respuesta que toca formas existentes pregunta antes, y un Ctrl+Z lo deshace todo.
 
+El asistente dibuja a partir de una petición, sobre lo que ya hay en la pizarra:
+
+![Petición al LLM sobre una pizarra: el LLM y el modelo seleccionados, y el prompt](screenshots/es/board-assistant.png)
+
 ### Skills
 
 ![Editor de skills: Markdown a la izquierda, vista previa en vivo a la derecha](screenshots/es/skill.png)

@@ -68,6 +68,10 @@ Um quadro branco com aparência de desenho à mão, para diagramas e esboços.
   pode criar formas, notas, textos e setas, e alterar ou apagar o que existe. Uma resposta que mexe
   em formas existentes pergunta antes, e um Ctrl+Z desfaz tudo.
 
+O assistente desenha a partir de um pedido, sobre o que já está no quadro:
+
+![Pedido à LLM sobre um quadro: a LLM e o modelo selecionados, e o prompt](screenshots/pt-BR/board-assistant.png)
+
 ### Skills
 
 ![Editor de skill: Markdown à esquerda, preview ao vivo à direita](screenshots/pt-BR/skill.png)

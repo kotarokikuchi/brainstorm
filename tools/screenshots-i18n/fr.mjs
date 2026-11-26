@@ -21,7 +21,8 @@ export const STRINGS = {
   'review': 'revue', 'engineering': 'ingénierie', 'security': 'sécurité', 'writing': 'rédaction', 'v1 – first draft': 'v1 – premier jet',
   'Work': 'Travail', 'Personal': 'Personnel', 'Prompt library': 'Bibliothèque de prompts',
   'Milestones': 'Jalons',
-  'Add an examples section and make the instructions more direct.': 'Ajoute une section d’exemples et rends les instructions plus directes.',  // request typed into the LLM assistant
+  'Add an examples section and make the instructions more direct.': 'Ajoute une section d’exemples et rends les instructions plus directes.',  // request typed into the LLM assistant,
+  'Draw the password recovery flow next to the sign-up.': "Dessine le parcours de récupération du mot de passe à côté de l’inscription.",  // request typed into the LLM assistant of a board
 };
 
 // the "Code review" skill: [named version, current text]

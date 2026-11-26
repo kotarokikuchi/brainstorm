@@ -79,6 +79,10 @@ Pizarra morotĩ ojoguáva pópe ojehaívape, ejapo hag̃ua diagrama ha boceto.
   peteĩ tysýi tembiapo ta'ãngarã: LLM ikatu omoheñói ysaja, nota, moñe'ẽrã ha hu'y, ha omoambue térã
   ombogue oĩmava. Ñembohovái opokóva ysaja oĩmavare oporandu raẽ, ha peteĩ Ctrl+Z ombojevy opavave.
 
+Pytyvõhára ombosako'i peteĩ jerure rupive, pizarra-pe oĩmava ári:
+
+![Jerure LLM-pe peteĩ pizarra rehe: LLM ha modelo ojeporavóva, ha prompt](screenshots/gn/board-assistant.png)
+
 ### Skills
 
 ![Skill mbosako'iha: Markdown asu gotyo, jehecha ypy ag̃aitegua akatúa gotyo](screenshots/gn/skill.png)

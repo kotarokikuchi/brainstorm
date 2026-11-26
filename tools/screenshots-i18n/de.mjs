@@ -19,7 +19,8 @@ export const STRINGS = {
   'engineering': 'entwicklung', 'security': 'sicherheit', 'writing': 'schreiben', 'v1 – first draft': 'v1 – erster Entwurf',
   'Work': 'Arbeit', 'Clients': 'Kunden', 'Personal': 'Privat', 'Prompt library': 'Prompt-Bibliothek',
   'Milestones': 'Meilensteine',
-  'Add an examples section and make the instructions more direct.': 'Füge einen Abschnitt mit Beispielen hinzu und formuliere die Anweisungen direkter.',  // request typed into the LLM assistant
+  'Add an examples section and make the instructions more direct.': 'Füge einen Abschnitt mit Beispielen hinzu und formuliere die Anweisungen direkter.',  // request typed into the LLM assistant,
+  'Draw the password recovery flow next to the sign-up.': "Zeichne den Ablauf zur Passwort-Wiederherstellung neben die Registrierung.",  // request typed into the LLM assistant of a board
 };
 
 // the "Code review" skill: [named version, current text]
