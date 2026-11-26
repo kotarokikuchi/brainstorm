@@ -799,12 +799,12 @@ class AuthTest(unittest.TestCase):
     def test_settings_need_login_and_same_origin(self):
         for method, path in (("GET", "/api/settings/llm"), ("PUT", "/api/settings/llm/openai"), ("DELETE", "/api/settings/llm/openai"),
                              ("GET", "/api/settings/backup"), ("PUT", "/api/settings/backup"), ("POST", "/api/backup/run"),
-                             ("GET", "/api/backup/list"), ("POST", "/api/backup/restore"), ("GET", "/api/llm"), ("POST", "/api/llm"), ("POST", "/api/llm/board")):
+                             ("GET", "/api/backup/list"), ("POST", "/api/backup/restore"), ("GET", "/api/llm"), ("POST", "/api/llm"), ("POST", "/api/llm/board"), ("POST", "/api/llm/map")):
             self.assertEqual(self.call(method, path, {"key": "k" * 20} if method != "GET" else None)[0], 401, path)
         c = self.cookie()
         evil = {"Origin": "http://evil.example"}
         for method, path in (("PUT", "/api/settings/llm/openai"), ("DELETE", "/api/settings/llm/openai"), ("PUT", "/api/settings/backup"),
-                             ("POST", "/api/backup/run"), ("POST", "/api/backup/restore"), ("POST", "/api/llm"), ("POST", "/api/llm/board")):
+                             ("POST", "/api/backup/run"), ("POST", "/api/backup/restore"), ("POST", "/api/llm"), ("POST", "/api/llm/board"), ("POST", "/api/llm/map")):
             self.assertEqual(self.call(method, path, {"key": "k" * 20}, cookie=c, headers=evil)[0], 403, path)
         self.assertIsNone(self.server.store.setting("llm"))
         self.assertEqual(self.call("PUT", "/api/settings/llm/openai", {"key": "k" * 20}, cookie=c)[0], 200)

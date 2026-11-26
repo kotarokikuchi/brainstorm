@@ -20,7 +20,8 @@ export const STRINGS = {
   'Work': 'Trabalho', 'Clients': 'Clientes', 'Personal': 'Pessoal', 'Prompt library': 'Biblioteca de prompts',
   'Phase 1': 'Fase 1', 'Milestones': 'Marcos',
   'Add an examples section and make the instructions more direct.': 'Acrescente uma seção de exemplos e deixe as instruções mais diretas.',  // request typed into the LLM assistant,
-  'Draw the password recovery flow next to the sign-up.': "Desenhe o fluxo de recuperação de senha ao lado do cadastro.",  // request typed into the LLM assistant of a board
+  'Draw the password recovery flow next to the sign-up.': "Desenhe o fluxo de recuperação de senha ao lado do cadastro.",  // request typed into the LLM assistant of a board,
+  'Add a branch with the launch risks and what to do about each one.': "Acrescente um ramo com os riscos do lançamento e o que fazer com cada um.",  // request typed into the LLM assistant of a map
 };
 
 // the "Code review" skill: [named version, current text]

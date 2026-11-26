@@ -28,6 +28,7 @@
 - **历史记录**：支持撤销和重做，另有版本历史，编辑期间每 2 分钟保存一份副本（保留最近 50 份），任何一份都可以恢复。
 - **复制和粘贴**：`Ctrl+C` / `Ctrl+X` / `Ctrl+V` 可在导图之间使用，也可与其他程序互通（分支会变成缩进列表，缩进列表会变成分支）。
 - **导出**：PNG、SVG、PDF 和 Markdown。
+- **向 LLM 提出请求**：导图上也有悬浮的标志，可以打开请求。主题的文字会一并发送（不含图片、附件、评论和链接），回答是一组操作：LLM 可以创建、重命名、设置样式、移动和删除主题，还可以把两个主题连接起来。涉及已有主题的回答会先询问确认，按一次 Ctrl+Z 即可全部撤销。
 
 三种布局可随时切换：思维导图、组织结构图和列表。
 
@@ -36,6 +37,10 @@
 大纲模式把同一张导图显示为可编辑的缩进列表：
 
 ![大纲模式](screenshots/zh-CN/outline.png)
+
+助手会根据请求搭建和调整导图：
+
+![针对思维导图向 LLM 提出的请求：所选的 LLM 和模型，以及提示词](screenshots/zh-CN/map-assistant.png)
 
 ### 白板
 
@@ -100,7 +105,7 @@
 
 ![LLM 设置：每个提供商一张卡片，默认提供商高亮显示](screenshots/zh-CN/settings-llm.png)
 
-可以保存 Anthropic、OpenAI、Google Gemini、DeepSeek、OpenRouter 或兼容 OpenAI 的服务器的 API 密钥，每个提供商可设置一个默认模型，并可指定一个默认提供商。密钥保存在服务器上（界面只显示末尾几位字符），由技能和白板的助手使用：助手把请求发送给默认提供商。Anthropic 内置了默认模型；其他提供商需要填写模型。
+可以保存 Anthropic、OpenAI、Google Gemini、DeepSeek、OpenRouter 或兼容 OpenAI 的服务器的 API 密钥，每个提供商可设置一个默认模型，并可指定一个默认提供商。密钥保存在服务器上（界面只显示末尾几位字符），由导图、白板和技能的助手使用：助手把请求发送给默认提供商。Anthropic 内置了默认模型；其他提供商需要填写模型。
 
 ### 登录和语言
 
@@ -166,7 +171,7 @@ cp -r data/attachments ~/brainstorm-backup-attachments
 
 归档文件包含数据库和附件，但**不包含** API 密钥、存储凭据、登录会话以及用户名/密码指纹。要恢复，请从列表中选择一个备份并确认：应用会先备份当前状态（因此可以撤销）；替换过程要么全部完成，要么什么都不改，不会让任何人退出登录，设置也会保留；恢复期间，写入操作会等待（返回 503），结束后已打开的标签页会重新加载。由更新版本的应用创建的备份会被拒绝。
 
-**配置 LLM** 用于保存技能和白板的助手使用的 API 密钥（Anthropic、OpenAI、Gemini、DeepSeek、OpenRouter 或兼容 OpenAI 的服务器）：密钥只保存在服务器上，界面只显示经过遮盖的末尾部分。发出请求时，技能的全部文本或白板形状的摘要会发送给默认提供商。
+**配置 LLM** 用于保存导图、白板和技能的助手使用的 API 密钥（Anthropic、OpenAI、Gemini、DeepSeek、OpenRouter 或兼容 OpenAI 的服务器）：密钥只保存在服务器上，界面只显示经过遮盖的末尾部分。发出请求时，导图各主题的文字、白板形状的摘要或技能的全部文本会发送给默认提供商。
 
 要把附件直接存放到外部磁盘，请使用 `BRAINSTORM_FILES=/path/to/disk`（使用 Docker 时，请参阅 `docker-compose.yml` 中的注释）。
 
@@ -191,6 +196,7 @@ python3 -m unittest test_app        # 服务器
 python3 -m unittest test_backup     # S3 客户端（SigV4），以及针对模拟 S3 的备份和恢复
 python3 -m unittest test_llm        # 向 LLM 发出的请求（针对模拟提供商）
 python3 -m unittest test_llm_board  # 白板助手从 LLM 接受的内容
+python3 -m unittest test_llm_map    # 导图助手从 LLM 接受的内容
 node --test tests/*.test.mjs        # 导图、白板、技能和文件夹的逻辑
 node tests/e2e.mjs                  # 在无头 Chrome 中进行端到端测试（约 1.5 分钟，五个部分并行）
 ```

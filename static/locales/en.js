@@ -393,9 +393,13 @@ export default {
   'ai.boardPlaceholder': 'What do you want to draw or change on this board?',  // empty request box, on a board
   'ai.boardHint': 'A summary of the shapes (position, size and text) goes with the request; images do not. The LLM can create, change and delete shapes. Ctrl+Z undoes it.',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': 'The answer changes {changed} and deletes {deleted} shapes that already exist. Apply it?',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': 'Nothing was applied.',  // the person refused that question
+  'ai.declined': 'Nothing was applied.',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': 'Shapes: {added} created, {changed} changed, {deleted} deleted',  // beside the logo: what the answer did to the board
   'ai.boardNamed': 'Board named: {title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': 'What do you want to create or change in this map?',  // empty request box, on a map
+  'ai.mapHint': 'The texts of the topics go with the request; images, attachments, comments and links do not. The LLM can create, change, move and delete topics. Ctrl+Z undoes it.',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': 'The answer changes {changed} and deletes {deleted} topics that already exist. Apply it?',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': 'Topics: {added} created, {changed} changed, {deleted} deleted',  // beside the logo: what the answer did to the map
   'ai.rejected': '{n} invalid operations discarded',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'The answer brought no valid drawing. Nothing was changed.',  // error: the answer had no usable drawing operation
   'ai.busy': 'A request to the LLM is already in progress. Wait for it to finish.',  // error: the server handles one request to the LLM at a time
@@ -409,7 +413,7 @@ export default {
   'topbar.settingsLlm': 'Configure LLM',
   'topbar.settingsBackup': 'Configure backup (Object Storage)',
   'settings.llm.title': 'Configure LLM',
-  'settings.llm.hint': 'API keys used by the assistants of the skills and of the boards, which call the LLM marked as default. They are stored only on the server: once saved, only the last characters are shown, and they never go into the backup.',
+  'settings.llm.hint': 'API keys used by the assistants of the maps, the boards and the skills, which call the LLM marked as default. They are stored only on the server: once saved, only the last characters are shown, and they never go into the backup.',
   'settings.llm.custom': 'Custom (OpenAI-compatible)',
   'settings.llm.key': 'API key',
   'settings.llm.keyPlaceholder': 'Paste the key',

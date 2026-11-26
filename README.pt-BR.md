@@ -38,6 +38,10 @@ setas navegam pelo mapa.
 - **Copiar e colar:** `Ctrl+C` / `Ctrl+X` / `Ctrl+V` funcionam entre mapas e com outros programas
   (um ramo vira uma lista indentada, e uma lista indentada vira um ramo).
 - **Exportar:** PNG, SVG, PDF e Markdown.
+- **Pedir à LLM:** o logo flutuante abre um pedido no mapa. Os textos dos tópicos vão junto (nunca
+  imagens, anexos, comentários ou links), e a resposta é uma lista de operações: a LLM pode criar,
+  renomear, estilizar, mover e apagar tópicos, e ligar dois deles. Uma resposta que mexe em tópicos
+  existentes pergunta antes, e um Ctrl+Z desfaz tudo.
 
 Três layouts, que podem ser trocados a qualquer momento — mapa, organograma e lista:
 
@@ -46,6 +50,10 @@ Três layouts, que podem ser trocados a qualquer momento — mapa, organograma e
 O modo outline mostra o mesmo mapa como uma lista indentada editável:
 
 ![Modo outline](screenshots/pt-BR/outline.png)
+
+O assistente monta e reorganiza o mapa a partir de um pedido:
+
+![Pedido à LLM sobre um mapa mental: a LLM e o modelo selecionados, e o prompt](screenshots/pt-BR/map-assistant.png)
 
 ### Quadros
 
@@ -140,9 +148,9 @@ estado atual e é tudo ou nada. Detalhes em
 
 Guarda chaves de API da Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter ou de um servidor
 compatível com OpenAI, com um modelo padrão por provedor e um provedor padrão. As chaves ficam no
-servidor — a tela mostra só os últimos caracteres — e são usadas pelos assistentes dos skills e dos
-quadros, que enviam os pedidos ao provedor padrão. A Anthropic tem um modelo padrão embutido; nos
-outros provedores é preciso informar o modelo.
+servidor — a tela mostra só os últimos caracteres — e são usadas pelos assistentes dos mapas, dos
+quadros e dos skills, que enviam os pedidos ao provedor padrão. A Anthropic tem um modelo padrão
+embutido; nos outros provedores é preciso informar o modelo.
 
 ### Login e idiomas
 
@@ -240,9 +248,10 @@ roda, as escritas esperam (respondem 503), e as abas abertas recarregam no final
 por uma versão mais nova do app é recusado.
 
 **Configurar LLM** guarda as chaves de API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter ou um
-servidor compatível com OpenAI) usadas pelos assistentes dos skills e dos quadros: elas ficam
-guardadas só no servidor, e a tela mostra apenas o final mascarado. Um pedido envia ao provedor
-padrão o texto inteiro do skill, ou um resumo das formas do quadro.
+servidor compatível com OpenAI) usadas pelos assistentes dos mapas, dos quadros e dos skills: elas
+ficam guardadas só no servidor, e a tela mostra apenas o final mascarado. Um pedido envia ao
+provedor padrão os textos dos tópicos do mapa, um resumo das formas do quadro ou o texto inteiro do
+skill.
 
 Para manter os anexos diretamente em um disco externo, use `BRAINSTORM_FILES=/path/to/disk` (com
 Docker, veja o comentário no `docker-compose.yml`).
@@ -275,6 +284,7 @@ python3 -m unittest test_app        # servidor
 python3 -m unittest test_backup     # cliente S3 (SigV4), backup e restauração contra um S3 falso
 python3 -m unittest test_llm        # pedidos à LLM, contra um provedor falso
 python3 -m unittest test_llm_board  # o que o assistente dos quadros aceita da LLM
+python3 -m unittest test_llm_map    # o que o assistente dos mapas aceita da LLM
 node --test tests/*.test.mjs        # lógica de mapas, quadros, skills e pastas
 node tests/e2e.mjs                  # ponta a ponta no Chrome headless (~1,5 min, cinco partes em paralelo)
 ```

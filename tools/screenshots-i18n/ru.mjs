@@ -22,7 +22,8 @@ export const STRINGS = {
   'Work': 'Работа', 'Clients': 'Клиенты', 'Personal': 'Личное', 'Prompt library': 'Библиотека промптов',
   'Phase 1': 'Этап 1', 'Milestones': 'Вехи',
   'Add an examples section and make the instructions more direct.': 'Добавь раздел с примерами и сделай инструкции более прямыми.',  // request typed into the LLM assistant,
-  'Draw the password recovery flow next to the sign-up.': "Нарисуй сценарий восстановления пароля рядом с регистрацией.",  // request typed into the LLM assistant of a board
+  'Draw the password recovery flow next to the sign-up.': "Нарисуй сценарий восстановления пароля рядом с регистрацией.",  // request typed into the LLM assistant of a board,
+  'Add a branch with the launch risks and what to do about each one.': "Добавь ветку с рисками запуска и тем, что делать с каждым из них.",  // request typed into the LLM assistant of a map
 };
 
 // the "Code review" skill: [named version, current text]

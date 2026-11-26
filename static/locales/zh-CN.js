@@ -393,9 +393,13 @@ export default {
   'ai.boardPlaceholder': '你想在这个白板上画什么或修改什么？',  // empty request box, on a board
   'ai.boardHint': '形状的摘要（位置、大小和文字）会随请求一起发送；图片不会发送。LLM 可以创建、修改和删除形状。Ctrl+Z 可撤销。',  // what is sent and what the LLM may do, on a board
   'ai.boardConfirm': '回答将修改 {changed} 个、删除 {deleted} 个已有的形状。要应用吗？',  // asked before applying an answer that touches existing shapes
-  'ai.boardDeclined': '未应用任何更改。',  // the person refused that question
+  'ai.declined': '未应用任何更改。',  // the person refused the question asked before applying (board or map)
   'ai.boardDone': '形状：新建 {added} 个，修改 {changed} 个，删除 {deleted} 个',  // beside the logo: what the answer did to the board
   'ai.boardNamed': '白板名称：{title}',  // beside the logo: an untitled board took the title of the drawing
+  'ai.mapPlaceholder': '你想在这张导图中创建或修改什么？',  // empty request box, on a map
+  'ai.mapHint': '主题的文字会随请求一起发送；图片、附件、评论和链接不会发送。LLM 可以创建、修改、移动和删除主题。Ctrl+Z 可撤销。',  // what is sent and what the LLM may do, on a map
+  'ai.mapConfirm': '回答将修改 {changed} 个、删除 {deleted} 个已有的主题。要应用吗？',  // asked before applying an answer that touches existing topics
+  'ai.mapDone': '主题：新建 {added} 个，修改 {changed} 个，删除 {deleted} 个',  // beside the logo: what the answer did to the map
   'ai.rejected': '已丢弃 {n} 个无效操作',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': '回答中没有有效的绘图，未做任何更改。',  // error: the answer had no usable drawing operation
   'ai.busy': '已有一个发给 LLM 的请求正在进行，请等待它完成。',  // error: the server handles one request to the LLM at a time
@@ -409,7 +413,7 @@ export default {
   'topbar.settingsLlm': '配置 LLM',
   'topbar.settingsBackup': '配置备份（Object Storage）',
   'settings.llm.title': '配置 LLM',
-  'settings.llm.hint': 'API 密钥由技能和白板的助手使用，助手会调用设为默认的 LLM。密钥只保存在服务器上：保存后仅显示末尾几位字符，也不会进入备份。',
+  'settings.llm.hint': 'API 密钥由导图、白板和技能的助手使用，助手会调用设为默认的 LLM。密钥只保存在服务器上：保存后仅显示末尾几位字符，也不会进入备份。',
   'settings.llm.custom': '自定义（兼容 OpenAI）',
   'settings.llm.key': 'API 密钥',
   'settings.llm.keyPlaceholder': '粘贴密钥',

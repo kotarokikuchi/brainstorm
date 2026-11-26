@@ -47,6 +47,10 @@ ykegua, ha tairenda hu'ykuéra rupive reku'e mapápe.
 - **Mbohasarã ha mboja:** `Ctrl+C` / `Ctrl+X` / `Ctrl+V` oiko mapa pa'ũme ha ambue tembiporu'i ndive
   (takãgui oiko tysýi sangría reheve, ha tysýi sangría rehevégui oiko takã).
 - **Guerahauka:** PNG, SVG, PDF ha Markdown.
+- **Ejerure LLM-pe:** logo ovevéva oipe'a peteĩ jerure mapa-pe. Oho hendive umi téma moñe'ẽrã
+  (araka'eve ta'ãnga, marandurenda, comentario térã enlace), ha ñembohovái ha'e peteĩ tysýi
+  tembiapo: LLM ikatu omoheñói, ombohéra jey, omoporã, omongu'e ha ombogue téma, ha ombojoaju mokõi.
+  Ñembohovái opokóva téma oĩmavare oporandu raẽ, ha peteĩ Ctrl+Z ombojevy opavave.
 
 Mbohapy diseño, emoambuekuaáva oimeraẽ árape — mapa mental, organigrama ha tysýi:
 
@@ -55,6 +59,10 @@ Mbohapy diseño, emoambuekuaáva oimeraẽ árape — mapa mental, organigrama h
 Esquema reko ohechauka upe mapa voi tysýi sangría rehevéicha, ha ikatu embosako'i:
 
 ![Esquema reko](screenshots/gn/outline.png)
+
+Pytyvõhára omopu'ã ha omohenda jey mapa peteĩ jerure rupive:
+
+![Jerure LLM-pe peteĩ mapa rehe: LLM ha modelo ojeporavóva, ha prompt](screenshots/gn/map-assistant.png)
 
 ### Pizarra
 
@@ -152,8 +160,8 @@ añoite: ñepyrũrã oñeñongatujey opa mba'e ag̃agua, ha ojejapopaite térã 
 Oñongatu API clave Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter térã mohendahavusu
 ojokupytýva OpenAI ndive peg̃uarã, peteĩ modelo ypygua proveedor ñavo ha peteĩ proveedor ypygua
 reheve. Umi clave opyta mohendahavusúpe — mba'erechaha ohechauka tai pahagua añoite — ha oiporu umi
-pytyvõhára skill ha pizarra pegua, omondóva ijerure proveedor ypyguápe. Anthropic oguereko peteĩ
-modelo ypygua; ambue proveedor-pe tekotevẽ ojehai modelo.
+pytyvõhára mapa, pizarra ha skill pegua, omondóva ijerure proveedor ypyguápe. Anthropic oguereko
+peteĩ modelo ypygua; ambue proveedor-pe tekotevẽ ojehai modelo.
 
 ### Jeike ha ñe'ẽ
 
@@ -249,9 +257,10 @@ oñemboguevi); ñemyengovia ojejapopaite térã ndojejapói mba'eve, nomosẽi a
 Ñongatujey tembiporu'i versión ipyahuvévagui noñemoneĩri.
 
 **LLM ñemboheko** oñongatu API clave (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter térã
-mohendahavusu ojokupytýva OpenAI ndive) oiporúva umi pytyvõhára skill ha pizarra pegua: oñeñongatu
-mohendahavusúpe añoite, ha mba'erechaha ohechauka ipaha añoite, ambue oñemokañy. Peteĩ jerure omondo
-proveedor ypyguápe skill moñe'ẽrã tuichakue, térã peteĩ ñemombyky pizarra ysaja rehegua.
+mohendahavusu ojokupytýva OpenAI ndive) oiporúva umi pytyvõhára mapa, pizarra ha skill pegua:
+oñeñongatu mohendahavusúpe añoite, ha mba'erechaha ohechauka ipaha añoite, ambue oñemokañy. Peteĩ
+jerure omondo proveedor ypyguápe mapa téma moñe'ẽrã, peteĩ ñemombyky pizarra ysaja rehegua, térã
+skill moñe'ẽrã tuichakue.
 
 Eñongatu hag̃ua moirũha disco okapeguápe voi, eiporu `BRAINSTORM_FILES=/path/to/disk` (Docker
 ndive, ehecha je'erei oĩva `docker-compose.yml`-pe).
@@ -283,6 +292,7 @@ python3 -m unittest test_app        # mohendahavusu
 python3 -m unittest test_backup     # cliente S3 (SigV4), ñongatujey ha ñembojevy peteĩ S3 gua'u ndive
 python3 -m unittest test_llm        # jerure LLM-pe, peteĩ proveedor gua'u ndive
 python3 -m unittest test_llm_board  # mba'épa pizarra pytyvõhára oguerohory LLM-gui
+python3 -m unittest test_llm_map    # mba'épa mapa pytyvõhára oguerohory LLM-gui
 node --test tests/*.test.mjs        # mapa, pizarra, skill ha ñongatuha lógica
 node tests/e2e.mjs                  # ñepyrũ guive paha peve Chrome headless-pe (~1,5 min, po pehẽngue oñondive)
 ```

@@ -161,7 +161,7 @@ class FormatTest(unittest.TestCase):
     def test_the_source_spells_invisible_characters_as_escapes(self):
         # a literal invisible character in this module would be unreadable, and an editor could drop it unnoticed
         import unicodedata
-        source = open(llm.__file__, encoding="utf-8").read()
+        source = Path(llm.__file__).read_text(encoding="utf-8")
         hidden = sorted({f"U+{ord(c):04X}" for c in source if c not in "\n\t" and (unicodedata.category(c) in ("Cc", "Cf", "Co", "Cs", "Zl", "Zp") or ord(c) > 0x2FFF)})
         self.assertEqual(hidden, [])
         for kept in ("👨\u200d👩\u200d👧", "🏳\ufe0f\u200d🌈", "👩🏽\u200d🚀", "❤\ufe0f", "©\ufe0f ‼\ufe0f ℹ\ufe0f ↔\ufe0f", "1\ufe0f\u20e3 #\ufe0f\u20e3",

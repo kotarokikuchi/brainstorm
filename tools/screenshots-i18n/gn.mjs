@@ -22,7 +22,8 @@ export const STRINGS = {
   'Work': "Mba'apo", 'Clients': 'Clientekuéra', 'Personal': 'Personal', 'Prompt library': 'Prompt aty',
   'Phase 1': 'Fase 1', 'Milestones': 'Hitos',
   'Add an examples section and make the instructions more direct.': 'Emoĩ peteĩ vore techapyrã rehegua ha emyesakã porãve umi instrucción.',  // request typed into the LLM assistant,
-  'Draw the password recovery flow next to the sign-up.': "Embosako'i ñe'ẽñemi jevy rape registro ykére.",  // request typed into the LLM assistant of a board
+  'Draw the password recovery flow next to the sign-up.': "Embosako'i ñe'ẽñemi jevy rape registro ykére.",  // request typed into the LLM assistant of a board,
+  'Add a branch with the launch risks and what to do about each one.': "Emoĩ peteĩ takã oguerekóva umi kyhyjerã ñemoñepyrũ rehegua ha mba'épa ojejapóta peteĩteĩ rehe.",  // request typed into the LLM assistant of a map
 };
 
 // the "Code review" skill: [named version, current text]
