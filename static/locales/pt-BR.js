@@ -54,7 +54,9 @@ export default {
   'list.newFolder': 'Nova pasta',  // button
   'list.newBoard': 'Novo quadro',  // button
   'list.newMap': 'Novo mapa',  // button
-  'list.searchPlaceholder': 'Buscar mapas, quadros, skills e pastas',  // placeholder of the search field
+  'list.searchPlaceholder': 'Buscar por nome',  // placeholder of the search field
+  'list.filterType': 'Tipo de documento',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': 'Todos os tipos',  // first option of that selector: no filter
   'list.sortBy': 'Ordenar',  // tooltip of the sort selector
   'list.sortRecent': 'Modificados recentemente',
   'list.sortOldest': 'Modificados há mais tempo',

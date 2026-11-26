@@ -54,7 +54,9 @@ export default {
   'list.newFolder': '新建文件夹',  // button
   'list.newBoard': '新建白板',  // button
   'list.newMap': '新建导图',  // button
-  'list.searchPlaceholder': '搜索导图、白板、技能和文件夹',  // placeholder of the search field
+  'list.searchPlaceholder': '按名称搜索',  // placeholder of the search field
+  'list.filterType': '文档类型',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': '全部类型',  // first option of that selector: no filter
   'list.sortBy': '排序',  // tooltip of the sort selector
   'list.sortRecent': '最近修改',
   'list.sortOldest': '最久未修改',

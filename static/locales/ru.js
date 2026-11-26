@@ -54,7 +54,9 @@ export default {
   'list.newFolder': 'Новая папка',  // button
   'list.newBoard': 'Новая доска',  // button
   'list.newMap': 'Новая карта',  // button
-  'list.searchPlaceholder': 'Поиск карт, досок, навыков и папок',  // placeholder of the search field
+  'list.searchPlaceholder': 'Поиск по названию',  // placeholder of the search field
+  'list.filterType': 'Тип документа',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': 'Все типы',  // first option of that selector: no filter
   'list.sortBy': 'Сортировка',  // tooltip of the sort selector
   'list.sortRecent': 'Недавно изменённые',
   'list.sortOldest': 'Давно изменённые',

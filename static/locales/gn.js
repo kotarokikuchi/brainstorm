@@ -55,7 +55,9 @@ export default {
   'list.newFolder': 'Ñongatuha pyahu',  // button
   'list.newBoard': 'Pizarra pyahu',  // button
   'list.newMap': 'Mapa pyahu',  // button
-  'list.searchPlaceholder': 'Eheka mapa, pizarra, skill ha ñongatuha',  // placeholder of the search field
+  'list.searchPlaceholder': 'Eheka téra rupive',  // placeholder of the search field
+  'list.filterType': 'Kuatia lája',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': 'Opaite lája',  // first option of that selector: no filter
   'list.sortBy': 'Mohenda',  // tooltip of the sort selector
   'list.sortRecent': 'Ñemoambue ipyahuvéva',
   'list.sortOldest': 'Ñemoambue itujavéva',

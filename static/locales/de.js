@@ -54,7 +54,9 @@ export default {
   'list.newFolder': 'Neuer Ordner',  // button
   'list.newBoard': 'Neues Board',  // button
   'list.newMap': 'Neue Mindmap',  // button
-  'list.searchPlaceholder': 'Mindmaps, Boards, Skills und Ordner durchsuchen',  // placeholder of the search field
+  'list.searchPlaceholder': 'Nach Namen suchen',  // placeholder of the search field
+  'list.filterType': 'Dokumenttyp',  // tooltip of the selector that filters the list by type of document
+  'list.allTypes': 'Alle Typen',  // first option of that selector: no filter
   'list.sortBy': 'Sortieren',  // tooltip of the sort selector
   'list.sortRecent': 'Zuletzt geändert',
   'list.sortOldest': 'Am längsten unverändert',

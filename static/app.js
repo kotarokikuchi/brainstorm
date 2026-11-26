@@ -238,10 +238,11 @@ async function saveTree(change) {
 
 // ---------- Map list ----------
 // sort order (remembered in this browser) and search (across all folders, by name)
-const searchInput = $('#search'), sortSelect = $('#sort');
+const searchInput = $('#search'), sortSelect = $('#sort'), kindSelect = $('#kind');
 try { sortSelect.value = localStorage.getItem('brainstorm:sort') || 'recent'; } catch { /* no storage */ }
 if (!sortSelect.value) sortSelect.value = 'recent';
 sortSelect.onchange = () => { try { localStorage.setItem('brainstorm:sort', sortSelect.value); } catch { /* same */ } renderList(); sortSelect.blur(); };
+kindSelect.onchange = () => { renderList(); kindSelect.blur(); };  // filter by type of document, in the folder that is open
 searchInput.addEventListener('input', () => renderList());
 searchInput.addEventListener('keydown', (e) => { if (e.key === 'Escape') { searchInput.value = ''; renderList(); } });
 let listData = { items: [], trash: [] };
@@ -287,10 +288,12 @@ function renderList() {
   };
   // searching or listing only maps/boards: items from all folders, with each one's location;
   // otherwise, the contents of the open folder
-  const ofKind = listKind ? items.filter(it => (it.type ?? 'map') === listKind) : items;
+  kindSelect.parentElement.hidden = !!listKind;  // the list of one kind is already filtered
+  const kind = listKind || kindSelect.value;
+  const ofKind = kind ? items.filter(it => (it.type ?? 'map') === kind) : items;
   const found = query ? searchItems(tree, ofKind, query)
     : listKind ? { folders: [], docs: ofKind }
-    : { folders: childFolders(tree, listFolder, lang), docs: items.filter(it => folderOf(tree, it.id) === listFolder) };
+    : { folders: childFolders(tree, listFolder, lang), docs: ofKind.filter(it => folderOf(tree, it.id) === listFolder) };
   if (listKind) found.folders = [];
   const sorted = sortItems(found, sortSelect.value, lang);
   const where = (folderId) => {
@@ -335,7 +338,7 @@ function renderList() {
   const trashShown = query ? searchItems(tree, trash, query).docs : trash;
   $('#empty').hidden = subfolders.length + docs.length > 0 || (!!query && trashShown.length > 0);
   $('#empty').textContent = query ? t('list.searchNoResults', { query })
-    : listKind === 'board' ? t('list.noBoards') : listKind === 'skill' ? t('list.noSkills') : listKind === 'map' ? t('list.noMaps')
+    : kind === 'board' ? t('list.noBoards') : kind === 'skill' ? t('list.noSkills') : kind === 'map' ? t('list.noMaps') : kind === 'note' ? t('notes.empty')
     : listFolder ? t('list.emptyFolder') : t('list.empty');
   // trash only at Home; when searching, it shows up (open) with whatever matches the search, from any folder
   $('#trash').hidden = !trashShown.length || ((!!listFolder || !!listKind) && !query);
