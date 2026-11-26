@@ -4,7 +4,7 @@ import { t, fmtDateTime } from './i18n.js';
 import { History, FILE_ID } from './model.js';
 import {
   NOTE_COLORS, NOTE_ITEMS, newItem, normalizeNote, noteColor, toList, toText, progress, noteMarkdown,
-  sortNotes, moveNote, filterNotes, allTags, stamp, stampDate, isStamp, isDue, remindPresets, dueReminders,
+  sortNotes, moveNote, filterNotes, highlight, allTags, stamp, stampDate, isStamp, isDue, remindPresets, dueReminders,
 } from './note-model.js';
 
 let deps = null;    // {api, scheduleSave, flushSave, setStatus, resetSave, create, loadTree, order, saveOrder}
@@ -45,6 +45,9 @@ function remindBadge(remind) {
   return b;
 }
 
+// the text as nodes, with what the search found inside <mark>
+const marked = (text) => highlight(text, $('#notes-search').value).map(([piece, found]) => (found ? el('mark', { textContent: piece }) : piece));
+
 function card(c) {
   const box = el('article', { className: 'note-card', tabIndex: 0, draggable: true });
   box.dataset.id = c.id;
@@ -53,19 +56,29 @@ function card(c) {
   const pin = el('button', { className: 'icon note-card-pin' + (c.pinned ? ' on' : ''), title: c.pinned ? t('note.unpin') : t('note.pin') }, icon('pin'));
   pin.dataset.pin = c.id;
   box.append(pin);
-  if (c.title) box.append(el('strong', { textContent: c.title }));
+  if (c.title) box.append(el('strong', {}, ...marked(c.title)));
   if (c.mode === 'list') {
     const shown = c.items.slice(0, 8);
     box.append(el('ul', {}, ...shown.map((i) => {
       const check = el('input', { type: 'checkbox', checked: i.done });
       check.dataset.item = i.id;
-      return el('li', { className: i.done ? 'done' : '' }, el('label', {}, check, el('span', { textContent: i.text })));
+      return el('li', { className: i.done ? 'done' : '' }, el('label', {}, check, el('span', {}, ...marked(i.text))));
     })));
     if (c.count > shown.length) box.append(el('small', { textContent: t('notes.moreItems', { n: c.count - shown.length }) }));
-  } else if (c.text) box.append(el('p', { textContent: c.text }));
-  const foot = el('footer', {}, ...(isStamp(c.remind) ? [remindBadge(c.remind)] : []), ...(c.tags ?? []).map(tag => el('span', { className: 'tag', textContent: tag })));
+  } else if (c.text) box.append(el('p', {}, ...marked(c.text)));
+  const foot = el('footer', {}, ...(isStamp(c.remind) ? [remindBadge(c.remind)] : []), ...(c.tags ?? []).map(tag => el('span', { className: 'tag' }, ...marked(tag))));
   if (foot.children.length) box.append(foot);
   return box;
+}
+
+// columns filled across, one note in each in turn: the order reads from left to right, and each column packs its notes
+const COLUMN = 240, GAP = 14;
+const columnsOf = (wall) => Math.max(1, Math.floor((wall.clientWidth + GAP) / (COLUMN + GAP)));
+function fill(wall, list) {
+  const cols = Array.from({ length: columnsOf(wall) }, () => el('div', { className: 'notes-col' }));
+  list.forEach((c, i) => cols[i % cols.length].append(card(c)));
+  wall.dataset.cols = cols.length;
+  wall.replaceChildren(...cols);
 }
 
 function renderWall() {
@@ -77,8 +90,8 @@ function renderWall() {
   }));
   const shown = sortNotes(filterNotes(cards, $('#notes-search').value, wallTag), deps.order());
   const pinned = shown.filter(c => c.pinned), others = shown.filter(c => !c.pinned);
-  $('#notes-pinned').replaceChildren(...pinned.map(card));
-  $('#notes-others').replaceChildren(...others.map(card));
+  fill($('#notes-pinned'), pinned);
+  fill($('#notes-others'), others);
   $('#notes-pinned-title').hidden = !pinned.length;
   $('#notes-others-title').hidden = !pinned.length || !others.length;
   $('#notes-empty').hidden = shown.length > 0;
@@ -330,7 +343,13 @@ function bind() {
 }
 
 let dragged = null;  // id of the note being dragged on the wall
+const dropBar = el('div', { id: 'notes-drop', hidden: true });  // shows where the dragged note will land
 function bindWall() {
+  document.body.append(dropBar);
+  // the number of columns follows the width of the window
+  window.addEventListener('resize', () => {
+    if (document.body.dataset.view === 'notes' && String(columnsOf($('#notes-others'))) !== $('#notes-others').dataset.cols) renderWall();
+  });
   $('#notes-search').addEventListener('input', renderWall);
   const walls = [$('#notes-pinned'), $('#notes-others')];
   for (const wall of walls) {
@@ -349,8 +368,9 @@ function bindWall() {
     // ponytail: mouse drag only (HTML drag and drop); a touch screen needs pointer events
     const target = (e) => {
       const box = e.target.closest('.note-card');
-      return dragged && box && box.dataset.id !== dragged && [...wall.children].some(c => c.dataset.id === dragged) ? box : null;
+      return dragged && box && box.dataset.id !== dragged && wall.querySelector('.note-card.dragging') ? box : null;
     };
+    const order = () => sortNotes(cards, deps.order()).map(c => c.id);
     wall.addEventListener('dragstart', (e) => {
       const box = e.target.closest('.note-card');
       if (!box) return;
@@ -361,21 +381,23 @@ function bindWall() {
     });
     wall.addEventListener('dragover', (e) => {
       const box = target(e);
-      for (const c of wall.querySelectorAll('.drop')) if (c !== box) c.classList.remove('drop');
+      dropBar.hidden = !box;
       if (!box) return;
       e.preventDefault();
-      box.classList.add('drop');
+      // a vertical bar on the side where the note lands: after the target when it comes from before it, else before
+      const ids = order(), after = ids.indexOf(dragged) < ids.indexOf(box.dataset.id), r = box.getBoundingClientRect();
+      Object.assign(dropBar.style, { left: `${after ? r.right + 5 : r.left - 9}px`, top: `${r.top}px`, height: `${r.height}px` });
     });
     wall.addEventListener('drop', async (e) => {
       const box = target(e), id = dragged;
       if (!box) return;
       e.preventDefault();
-      const ids = moveNote(sortNotes(cards, deps.order()).map(c => c.id), id, box.dataset.id);
-      if (await deps.saveOrder(ids)) renderWall();
+      if (await deps.saveOrder(moveNote(order(), id, box.dataset.id))) renderWall();
     });
     wall.addEventListener('dragend', () => {
       dragged = null;
-      for (const c of wall.querySelectorAll('.dragging, .drop')) c.classList.remove('dragging', 'drop');
+      dropBar.hidden = true;
+      for (const c of wall.querySelectorAll('.dragging')) c.classList.remove('dragging');
     });
   }
   $('#notes-new').onclick = () => deps.create();

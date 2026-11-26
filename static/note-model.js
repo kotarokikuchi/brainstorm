@@ -75,6 +75,31 @@ export function filterNotes(cards, query = '', tag = null) {
   });
 }
 
+// the text cut in pieces, [piece, found], where found marks what the search matched (same folding as the filter).
+// Each folded character remembers where it came from, so "usuarios" marks "usuários" in the original text.
+export function highlight(text, query = '') {
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  text = String(text ?? '');
+  if (!words.length || !text) return [[text, false]];
+  let folded = '';
+  const at = [];  // at[i]: position in the text of the i-th folded character
+  let pos = 0;
+  for (const ch of text) {
+    for (const f of fold(ch)) { folded += f; at.push(pos); }
+    pos += ch.length;
+  }
+  at.push(text.length);
+  const hit = new Array(text.length).fill(false);
+  for (const w of words) {
+    for (let i = folded.indexOf(w); i >= 0; i = folded.indexOf(w, i + 1)) hit.fill(true, at[i], at[i + w.length]);
+  }
+  const out = [];
+  for (let i = 0, start = 0; i <= text.length; i++) {
+    if (i === text.length || hit[i] !== hit[start]) { if (i > start) out.push([text.slice(start, i), hit[start]]); start = i; }
+  }
+  return out;
+}
+
 export const allTags = (cards) => [...new Set(cards.flatMap(c => c.tags ?? []))].sort((a, b) => a.localeCompare(b));
 
 // ---- reminders: a local date and time to the minute, "2026-12-01T08:00" (what <input type="datetime-local"> gives) ----

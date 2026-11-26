@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  newNote, newItem, normalizeNote, noteColor, toList, toText, progress, noteMarkdown, sortNotes, moveNote, filterNotes, allTags,
+  newNote, newItem, normalizeNote, noteColor, toList, toText, progress, noteMarkdown, sortNotes, moveNote, filterNotes, highlight, allTags,
   stamp, isStamp, isDue, remindPresets, dueReminders, NOTE_COLORS,
 } from '../static/note-model.js';
 
@@ -87,4 +87,14 @@ test('the wall keeps the order the notes were arranged in', () => {
   const same = ['a', 'b'];
   assert.equal(moveNote(same, 'a', 'a'), same);
   assert.equal(moveNote(same, 'a', 'x'), same, 'an unknown target changes nothing');
+});
+
+test('highlight: what the search found, in the original text', () => {
+  assert.deepEqual(highlight('Entrevista com usuários', 'usuarios'), [['Entrevista com ', false], ['usuários', true]]);
+  assert.deepEqual(highlight('O Dólar e o dólar', 'dólar o'), [['O', true], [' ', false], ['Dólar', true], [' e ', false], ['o', true], [' ', false], ['dólar', true]]);
+  assert.deepEqual(highlight('aaa', 'aa'), [['aaa', true]], 'overlapping matches join');
+  assert.deepEqual(highlight('cafe\u0301 bom', 'cafe'), [['cafe\u0301', true], [' bom', false]], 'a combining accent stays with its letter');
+  assert.deepEqual(highlight('nada', ''), [['nada', false]]);
+  assert.deepEqual(highlight('', 'x'), [['', false]]);
+  assert.equal(highlight('😀 nota', 'nota').map(p => p[0]).join(''), '😀 nota');
 });
