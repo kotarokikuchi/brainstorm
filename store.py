@@ -18,6 +18,7 @@ from pathlib import Path
 HISTORY_MAX = 50  # versions kept per document
 ID_RE = re.compile(r"[a-z0-9-]{1,64}")  # document and folder id (always used with fullmatch)
 MAX_FOLDERS = 2000
+MAX_ORDER = 5000  # ids in the order of the wall of notes
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS docs (
@@ -146,12 +147,17 @@ def valid_doc(body):
             and isinstance(body["root"].get("text", ""), str))
 
 
-# folders: {version, folders: [{id, name, parent}], place: {document id: folder id}}
+# folders: {version, folders: [{id, name, parent}], place: {document id: folder id}, order: [note ids]}
+# order is optional: the order the notes were arranged in on their wall
 # (kept outside the documents: moving does not touch the version of a map open in another tab)
 def valid_folders(body):
     if not (isinstance(body, dict) and isinstance(body.get("version"), int)
             and isinstance(body.get("folders"), list) and len(body["folders"]) <= MAX_FOLDERS
             and isinstance(body.get("place"), dict)):
+        return False
+    order = body.get("order", [])
+    if not (isinstance(order, list) and len(order) <= MAX_ORDER
+            and all(isinstance(i, str) and ID_RE.fullmatch(i) for i in order)):
         return False
     parents = {}
     for f in body["folders"]:

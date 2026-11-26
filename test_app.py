@@ -651,6 +651,13 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.req("PUT", "/api/maps/abc", raw=ok)[0], 200)
         self.assertEqual(self.req("GET", "/api/maps/abc")[1]["root"]["text"], "\U0001f680")
 
+    def test_folders_keep_the_order_of_the_notes(self):
+        tree = {"version": 0, "folders": [], "place": {}, "order": ["n2", "n1"]}
+        self.assertEqual(self.req("PUT", "/api/folders", tree)[0], 200)
+        self.assertEqual(self.req("GET", "/api/folders")[1]["order"], ["n2", "n1"])
+        for bad in ("n1", [1], ["../x"], ["a"] * 5001):
+            self.assertEqual(self.req("PUT", "/api/folders", {**tree, "version": 1, "order": bad})[0], 400, repr(bad)[:40])
+
     def test_folder_validation_limits(self):
         folder = lambda i, parent: {"id": f"f{i}", "name": "p", "parent": parent}
         tree = lambda folders, place=None: {"version": 0, "folders": folders, "place": place or {}}
