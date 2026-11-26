@@ -2427,15 +2427,21 @@ let firstNames = null;  // the text a new map starts with, in every language of 
 const centreNames = async () => (firstNames ??= ['Central topic', ...(await Promise.all(
   LANGS.map(({ code }) => import(`./locales/${code}.js`).then(m => m.default['doc.centralTopic'], () => null)))).filter(Boolean)]);
 
-function askAboutMap() {
-  const doc = map;
+// topicId: the request is about that topic alone (button in the bar of the selected topic). Only its branch is sent,
+// so the model can name nothing outside it; the titles above it go along for context.
+function askAboutMap(topicId = null) {
+  const doc = map, topic = topicId && findNode(map.root, topicId)?.node;
   if (!doc) return;
   let ids = [], did = null;
   openAssistant({
-    placeholder: t('ai.mapPlaceholder'),
-    hint: t('ai.mapHint'),
+    placeholder: topic ? t('ai.nodePlaceholder') : t('ai.mapPlaceholder'),
+    hint: topic ? t('ai.nodeHint', { topic: topic.text.slice(0, 60) }) : t('ai.mapHint'),
     path: '/api/llm/map',
-    body: (prompt) => { const sum = aiSummary(map); ids = sum.ids; return { prompt, map: sum.tree }; },
+    body: (prompt) => {
+      const sum = aiSummary(map, undefined, topic?.id);
+      ids = sum.ids;
+      return { prompt, map: sum.tree, ...(sum.path ? { path: sum.path } : {}) };
+    },
     valid: (data) => Array.isArray(data?.operations),
     alive: () => map === doc,
     start: () => { $('#map-ai-usage').hidden = true; },
@@ -2463,7 +2469,8 @@ function askAboutMap() {
     },
   });
 }
-$('#map-ai-btn').onclick = askAboutMap;
+$('#map-ai-btn').onclick = () => askAboutMap();
+$('#ai-node-btn').onclick = () => askAboutMap(selected);
 $('#map-ai-usage').onclick = (e) => { e.currentTarget.hidden = true; };
 
 // ---------- Presentation ----------

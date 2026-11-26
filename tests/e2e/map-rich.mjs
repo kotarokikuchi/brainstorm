@@ -545,6 +545,27 @@ await ev(`document.querySelector('#map-ai-btn').click()`); await sleep(600);
 await aiSend('qualquer coisa'); await sleep(2500);
 assert.equal((await aiBox()).error, 'A resposta não trouxe nenhum desenho válido. Nada foi alterado.', 'an answer that is not a set of operations changes nothing');
 await ev(`document.querySelector('#ai-cancel').click()`);
+// the same request from the bar of a selected topic: only that topic and its branch are sent, and nothing else can change
+await clickNode('Descoberta'); await sleep(900);
+assert.equal(await ev(`document.querySelector('#ai-node-btn').offsetParent !== null`), true, 'the bar of a selected topic has the assistant');
+await ev(`document.querySelector('#ai-node-btn').click()`); await sleep(600);
+assert.match(await ev(`document.querySelector('#ai-hint').textContent`), /^O pedido vale só para "Descoberta" e o que está abaixo dele\./, 'the request says which topic it is about');
+fake.says(JSON.stringify({ operations: [
+  { op: 'add', parent: 't1', text: 'Roteiro', name: 'n1' },
+  { op: 'add', parent: 'n1', text: 'Perguntas' },
+  { op: 'update', id: 't2', text: 'Conversas' },
+  { op: 'delete', id: 't1' },
+  { op: 'delete', id: 't3' },
+] }));
+dlg.accept = true;
+const asked = fake.seen.length;
+await aiSend('detalhe este tópico'); await sleep(4000);
+const branchAsk = fake.seen[asked].body.messages;
+assert.ok(branchAsk[0].content.includes('"t1" is that topic, not the centre of the map'), 'the model is told the request is about one topic');
+assert.ok(/<map-([0-9a-f]{16})>\n\{"above": \["Mapa central"\], "topic": \{"id": "t1", "text": "Descoberta", "children": \[\{"id": "t2", "text": "Entrevistas"\}\]\}\}\n<\/map-\1>/.test(branchAsk[1].content), `only the branch goes, with the titles above it: ${branchAsk[1].content.slice(0, 300)}`);
+assert.equal(dlg.last, 'A resposta altera 1 e apaga 0 tópicos que já existem. Aplicar?');
+assert.deepEqual(outline((await aiMap()).root), ['Mapa central', ['Descoberta', ['Conversas'], ['Roteiro', ['Perguntas']]]], 'the topic keeps its place and only its branch changed');
+assert.equal(await aiNote(), 'Tópicos: 2 criados, 1 alterados, 0 apagados · 2 operações inválidas descartadas', 'the topic asked about cannot be deleted by the answer');
 await fake.drop();
 
 finish();

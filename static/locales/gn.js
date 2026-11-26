@@ -123,6 +123,7 @@ export default {
   'map.toolbar.text': 'Moñe\'ẽrã mbohekoha',
   'map.toolbar.image': 'Ta\'ãnga',
   'map.toolbar.icons': 'Ta\'ãngachu\'i',
+  'map.toolbar.ai': 'Ejerure LLM-pe ko téma rehe',  // tooltip of the logo in the bar of a selected topic
   'map.toolbar.group': 'Emoheñói aty (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Moirũha',
   'map.toolbar.comments': 'Je\'erei (Alt+Shift+C)',
@@ -401,6 +402,8 @@ export default {
   'ai.mapHint': 'Umi téma moñe\'ẽrã oho jerure ndive; ta\'ãnga, marandurenda, comentario ha enlace ndohói. LLM ikatu omoheñói, omoambue, omongu\'e ha ombogue téma. Ctrl+Z ombojevy.',  // what is sent and what the LLM may do, on a map
   'ai.mapConfirm': 'Ñembohovái omoambue {changed} ha ombogue {deleted} téma oĩmava. Ejapóta?',  // asked before applying an answer that touches existing topics
   'ai.mapDone': 'Téma: {added} oñemoheñói, {changed} oñemoambue, {deleted} oñembogue',  // beside the logo: what the answer did to the map
+  'ai.nodePlaceholder': 'Mba\'épa rejapose ko téma rehe?',  // empty request box, asked about one topic
+  'ai.nodeHint': 'Jerure ovale "{topic}" ha iguýpe oĩvape g̃uarã añoite. Oho hendive ko takã moñe\'ẽrã ha umi título yvategua; ta\'ãnga, marandurenda, comentario ha enlace ndohói. Ctrl+Z ombojevy.',  // what is sent and what may change when the request is about one topic; {topic}: its text
   'ai.rejected': '{n} tembiapo ndoikóiva oñemombo',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'Ñembohovái ndoguerúi ta\'ãnga oikóva. Noñemoambuéi mba\'eve.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Oĩma peteĩ jerure LLM-pe oikóva. Eha\'arõ opa peve.',  // error: the server handles one request to the LLM at a time

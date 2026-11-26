@@ -122,6 +122,7 @@ export default {
   'map.toolbar.text': 'Estilo do texto',
   'map.toolbar.image': 'Imagem',
   'map.toolbar.icons': 'Ícones',
+  'map.toolbar.ai': 'Pedir à LLM sobre este tópico',  // tooltip of the logo in the bar of a selected topic
   'map.toolbar.group': 'Agrupar em um contorno (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Anexos',
   'map.toolbar.comments': 'Comentários (Alt+Shift+C)',
@@ -400,6 +401,8 @@ export default {
   'ai.mapHint': 'Os textos dos tópicos vão junto com o pedido; imagens, anexos, comentários e links não vão. A LLM pode criar, alterar, mover e apagar tópicos. Ctrl+Z desfaz.',  // what is sent and what the LLM may do, on a map
   'ai.mapConfirm': 'A resposta altera {changed} e apaga {deleted} tópicos que já existem. Aplicar?',  // asked before applying an answer that touches existing topics
   'ai.mapDone': 'Tópicos: {added} criados, {changed} alterados, {deleted} apagados',  // beside the logo: what the answer did to the map
+  'ai.nodePlaceholder': 'O que você quer fazer com este tópico?',  // empty request box, asked about one topic
+  'ai.nodeHint': 'O pedido vale só para "{topic}" e o que está abaixo dele. Os textos desse ramo e os títulos acima dele vão junto; imagens, anexos, comentários e links não vão. Ctrl+Z desfaz.',  // what is sent and what may change when the request is about one topic; {topic}: its text
   'ai.rejected': '{n} operações inválidas descartadas',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'A resposta não trouxe nenhum desenho válido. Nada foi alterado.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Já há um pedido à LLM em andamento. Aguarde ele terminar.',  // error: the server handles one request to the LLM at a time

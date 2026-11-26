@@ -122,6 +122,7 @@ export default {
   'map.toolbar.text': 'Textstil',
   'map.toolbar.image': 'Bild',
   'map.toolbar.icons': 'Symbole',
+  'map.toolbar.ai': 'Das LLM zu diesem Thema fragen',  // tooltip of the logo in the bar of a selected topic
   'map.toolbar.group': 'In einem Rahmen gruppieren (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Anhänge',
   'map.toolbar.comments': 'Kommentare (Alt+Shift+C)',
@@ -400,6 +401,8 @@ export default {
   'ai.mapHint': 'Die Texte der Themen werden mit der Anfrage gesendet; Bilder, Anhänge, Kommentare und Links nicht. Das LLM kann Themen erstellen, ändern, verschieben und löschen. Strg+Z macht es rückgängig.',  // what is sent and what the LLM may do, on a map
   'ai.mapConfirm': 'Die Antwort ändert {changed} und löscht {deleted} vorhandene Themen. Anwenden?',  // asked before applying an answer that touches existing topics
   'ai.mapDone': 'Themen: {added} erstellt, {changed} geändert, {deleted} gelöscht',  // beside the logo: what the answer did to the map
+  'ai.nodePlaceholder': 'Was möchtest du mit diesem Thema tun?',  // empty request box, asked about one topic
+  'ai.nodeHint': 'Die Anfrage gilt nur für „{topic}“ und was darunter liegt. Die Texte dieses Zweigs und die Titel darüber werden mitgesendet; Bilder, Anhänge, Kommentare und Links nicht. Strg+Z macht es rückgängig.',  // what is sent and what may change when the request is about one topic; {topic}: its text
   'ai.rejected': '{n} ungültige Operationen verworfen',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'Die Antwort enthielt keine gültige Zeichnung. Es wurde nichts geändert.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Es läuft bereits eine Anfrage an das LLM. Warte, bis sie fertig ist.',  // error: the server handles one request to the LLM at a time

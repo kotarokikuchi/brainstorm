@@ -122,6 +122,7 @@ export default {
   'map.toolbar.text': 'Estilo del texto',
   'map.toolbar.image': 'Imagen',
   'map.toolbar.icons': 'Iconos',
+  'map.toolbar.ai': 'Pedir al LLM sobre este tema',  // tooltip of the logo in the bar of a selected topic
   'map.toolbar.group': 'Agrupar en un contorno (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Adjuntos',
   'map.toolbar.comments': 'Comentarios (Alt+Shift+C)',
@@ -400,6 +401,8 @@ export default {
   'ai.mapHint': 'Los textos de los temas se envían con la petición; las imágenes, adjuntos, comentarios y enlaces no. El LLM puede crear, cambiar, mover y borrar temas. Ctrl+Z lo deshace.',  // what is sent and what the LLM may do, on a map
   'ai.mapConfirm': 'La respuesta cambia {changed} y borra {deleted} temas que ya existen. ¿Aplicarla?',  // asked before applying an answer that touches existing topics
   'ai.mapDone': 'Temas: {added} creados, {changed} cambiados, {deleted} borrados',  // beside the logo: what the answer did to the map
+  'ai.nodePlaceholder': '¿Qué quieres hacer con este tema?',  // empty request box, asked about one topic
+  'ai.nodeHint': 'La petición solo vale para "{topic}" y lo que está debajo. Con ella se envían los textos de esa rama y los títulos por encima; las imágenes, adjuntos, comentarios y enlaces no. Ctrl+Z lo deshace.',  // what is sent and what may change when the request is about one topic; {topic}: its text
   'ai.rejected': '{n} operaciones no válidas descartadas',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'La respuesta no trajo ningún dibujo válido. No se cambió nada.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Ya hay una petición al LLM en curso. Espera a que termine.',  // error: the server handles one request to the LLM at a time

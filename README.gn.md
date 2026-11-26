@@ -50,7 +50,8 @@ ykegua, ha tairenda hu'ykuéra rupive reku'e mapápe.
 - **Ejerure LLM-pe:** logo ovevéva oipe'a peteĩ jerure mapa-pe. Oho hendive umi téma moñe'ẽrã
   (araka'eve ta'ãnga, marandurenda, comentario térã enlace), ha ñembohovái ha'e peteĩ tysýi
   tembiapo: LLM ikatu omoheñói, ombohéra jey, omoporã, omongu'e ha ombogue téma, ha ombojoaju mokõi.
-  Ñembohovái opokóva téma oĩmavare oporandu raẽ, ha peteĩ Ctrl+Z ombojevy opavave.
+  Ñembohovái opokóva téma oĩmavare oporandu raẽ, ha peteĩ Ctrl+Z ombojevy opavave. Upe jerure avei,
+  ojepe'áva peteĩ téma ojeporavóva barra guive, ovale upe téma ha hakãme g̃uarã añoite.
 
 Mbohapy diseño, emoambuekuaáva oimeraẽ árape — mapa mental, organigrama ha tysýi:
 

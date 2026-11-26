@@ -41,7 +41,8 @@ setas navegam pelo mapa.
 - **Pedir à LLM:** o logo flutuante abre um pedido no mapa. Os textos dos tópicos vão junto (nunca
   imagens, anexos, comentários ou links), e a resposta é uma lista de operações: a LLM pode criar,
   renomear, estilizar, mover e apagar tópicos, e ligar dois deles. Uma resposta que mexe em tópicos
-  existentes pergunta antes, e um Ctrl+Z desfaz tudo.
+  existentes pergunta antes, e um Ctrl+Z desfaz tudo. O mesmo pedido, aberto pela barra de um tópico
+  selecionado, vale só para aquele tópico e o ramo dele.
 
 Três layouts, que podem ser trocados a qualquer momento — mapa, organograma e lista:
 

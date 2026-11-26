@@ -122,6 +122,7 @@ export default {
   'map.toolbar.text': '文本样式',
   'map.toolbar.image': '图片',
   'map.toolbar.icons': '图标',
+  'map.toolbar.ai': '就此主题向 LLM 提出请求',  // tooltip of the logo in the bar of a selected topic
   'map.toolbar.group': '用边框编组 (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': '附件',
   'map.toolbar.comments': '评论 (Alt+Shift+C)',
@@ -400,6 +401,8 @@ export default {
   'ai.mapHint': '主题的文字会随请求一起发送；图片、附件、评论和链接不会发送。LLM 可以创建、修改、移动和删除主题。Ctrl+Z 可撤销。',  // what is sent and what the LLM may do, on a map
   'ai.mapConfirm': '回答将修改 {changed} 个、删除 {deleted} 个已有的主题。要应用吗？',  // asked before applying an answer that touches existing topics
   'ai.mapDone': '主题：新建 {added} 个，修改 {changed} 个，删除 {deleted} 个',  // beside the logo: what the answer did to the map
+  'ai.nodePlaceholder': '你想对这个主题做什么？',  // empty request box, asked about one topic
+  'ai.nodeHint': '请求只作用于“{topic}”及其下方的内容。该分支的文字和上方各级标题会一并发送；图片、附件、评论和链接不会发送。Ctrl+Z 可撤销。',  // what is sent and what may change when the request is about one topic; {topic}: its text
   'ai.rejected': '已丢弃 {n} 个无效操作',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': '回答中没有有效的绘图，未做任何更改。',  // error: the answer had no usable drawing operation
   'ai.busy': '已有一个发给 LLM 的请求正在进行，请等待它完成。',  // error: the server handles one request to the LLM at a time

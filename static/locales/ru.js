@@ -122,6 +122,7 @@ export default {
   'map.toolbar.text': 'Стиль текста',
   'map.toolbar.image': 'Изображение',
   'map.toolbar.icons': 'Значки',
+  'map.toolbar.ai': 'Спросить LLM об этой теме',  // tooltip of the logo in the bar of a selected topic
   'map.toolbar.group': 'Объединить в группу (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Вложения',
   'map.toolbar.comments': 'Комментарии (Alt+Shift+C)',
@@ -400,6 +401,8 @@ export default {
   'ai.mapHint': 'Вместе с запросом отправляются тексты тем; изображения, вложения, комментарии и ссылки не отправляются. LLM может создавать, изменять, перемещать и удалять темы. Ctrl+Z отменяет.',  // what is sent and what the LLM may do, on a map
   'ai.mapConfirm': 'Ответ изменяет существующих тем: {changed}, удаляет: {deleted}. Применить?',  // asked before applying an answer that touches existing topics
   'ai.mapDone': 'Темы: создано {added}, изменено {changed}, удалено {deleted}',  // beside the logo: what the answer did to the map
+  'ai.nodePlaceholder': 'Что вы хотите сделать с этой темой?',  // empty request box, asked about one topic
+  'ai.nodeHint': 'Запрос относится только к теме «{topic}» и тому, что находится под ней. Вместе с ним отправляются тексты этой ветки и заголовки над ней; изображения, вложения, комментарии и ссылки не отправляются. Ctrl+Z отменяет.',  // what is sent and what may change when the request is about one topic; {topic}: its text
   'ai.rejected': 'Отброшено недопустимых операций: {n}',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'В ответе нет допустимого рисунка. Ничего не изменено.',  // error: the answer had no usable drawing operation
   'ai.busy': 'Запрос к LLM уже выполняется. Дождитесь его завершения.',  // error: the server handles one request to the LLM at a time

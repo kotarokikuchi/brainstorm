@@ -46,6 +46,15 @@ SYSTEM = (
 )
 
 
+# A request about one topic: the model is shown only that topic and its branch, so it can name nothing else
+BRANCH = (
+    'This request is about one topic of a larger map. "t1" is that topic, not the centre of the map: it can be '
+    'updated, but never moved or deleted. The map you receive is {"above": [...], "topic": {...}}: "above" lists '
+    "the titles from the centre of the map down to the parent of the topic, for context only, and \"topic\" is the "
+    "branch you work on. Everything you add goes under t1 or under its descendants."
+)
+
+
 def _line(v, limit):
     """(text on one line without hidden characters, cut at the limit; characters removed), or (None, 0)."""
     if not isinstance(v, str):
@@ -81,9 +90,18 @@ def context(tree):
         return None
 
 
-def message(ctx, prompt, tag=None):
+def above(path):
+    """The titles above the topic of a request about one topic, cleaned; None when malformed."""
+    if not isinstance(path, list) or len(path) > MAX_DEPTH or not all(isinstance(p, str) for p in path):
+        return None
+    return [_line(p, TEXT_SENT)[0] for p in path]
+
+
+def message(ctx, prompt, tag=None, path=None):
     # the id is new on every request: a topic of the map cannot close its tag and pose as the request
     tag = tag or secrets.token_hex(8)
+    if path is not None:  # a request about one topic: its branch, and the titles above it for context
+        ctx = {"above": path, "topic": ctx}
     return (f"The tags below end in the id {tag}.\n\n<map-{tag}>\n{json.dumps(ctx, ensure_ascii=False)}\n</map-{tag}>\n\n"
             f"<request-{tag}>\n{prompt}\n</request-{tag}>")
 
