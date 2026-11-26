@@ -118,6 +118,11 @@ await shot('list');
 
 await go('#/map/launch', 1800);
 await shot('map');
+// the assistant of the maps: the same request, with a prompt typed in
+await ev(`document.querySelector('#map-ai-btn').click()`); await sleep(800);
+await ev(`document.querySelector('#ai-prompt').value = ${JSON.stringify(tr('Add a branch with the launch risks and what to do about each one.'))}`);
+await shot('map-assistant');
+await ev(`document.querySelector('#ai-cancel').click()`); await sleep(300);
 await ev(`document.querySelector('#outline-btn').click()`); await sleep(600);
 await shot('outline');
 await ev(`document.querySelector('#outline-btn').click()`); await sleep(300);

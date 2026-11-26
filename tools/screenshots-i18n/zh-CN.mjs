@@ -22,7 +22,8 @@ export const STRINGS = {
   'Work': '工作', 'Clients': '客户', 'Personal': '个人', 'Prompt library': '提示词库',
   'Phase 1': '第一阶段', 'Milestones': '里程碑',
   'Add an examples section and make the instructions more direct.': '增加一个示例部分，并让操作说明更直接。',  // request typed into the LLM assistant,
-  'Draw the password recovery flow next to the sign-up.': "在注册流程旁边画出找回密码的流程。",  // request typed into the LLM assistant of a board
+  'Draw the password recovery flow next to the sign-up.': "在注册流程旁边画出找回密码的流程。",  // request typed into the LLM assistant of a board,
+  'Add a branch with the launch risks and what to do about each one.': "添加一个分支，列出发布的风险以及每项风险的应对办法。",  // request typed into the LLM assistant of a map
 };
 
 // the "Code review" skill: [named version, current text]

@@ -40,6 +40,11 @@ frère, et les touches fléchées permettent de se déplacer.
 - **Copier-coller :** `Ctrl+C` / `Ctrl+X` / `Ctrl+V` fonctionnent entre les cartes et avec d'autres
   programmes (une branche devient une liste indentée, et une liste indentée devient une branche).
 - **Export :** PNG, SVG, PDF et Markdown.
+- **Demander au LLM :** le logo flottant ouvre une demande sur une carte. Les textes des sujets sont
+  envoyés avec elle (jamais les images, pièces jointes, commentaires ni liens), et la réponse est
+  une liste d'opérations : le LLM peut créer, renommer, mettre en forme, déplacer et supprimer des
+  sujets, et en relier deux. Une réponse qui touche à des sujets existants demande d'abord
+  confirmation, et un seul Ctrl+Z annule le tout.
 
 Trois dispositions, interchangeables à tout moment — carte mentale, organigramme et liste :
 
@@ -48,6 +53,10 @@ Trois dispositions, interchangeables à tout moment — carte mentale, organigra
 Le mode plan affiche la même carte sous la forme d'une liste indentée modifiable :
 
 ![Mode plan](screenshots/fr/outline.png)
+
+L'assistant construit et réorganise la carte à partir d'une demande :
+
+![Demande au LLM sur une carte mentale : le LLM et le modèle sélectionnés, et le prompt](screenshots/fr/map-assistant.png)
 
 ### Tableaux
 
@@ -151,8 +160,9 @@ automatique vers Wasabi](#sauvegarde-automatique-vers-wasabi-ou-un-autre-s3).
 Stocke les clés API d'Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter ou d'un serveur
 compatible OpenAI, avec un modèle par défaut pour chaque fournisseur et un fournisseur par défaut.
 Les clés restent sur le serveur — l'écran n'en affiche que les derniers caractères — et servent aux
-assistants des skills et des tableaux, qui envoient leurs demandes au fournisseur par défaut.
-Anthropic a un modèle par défaut intégré ; pour les autres fournisseurs, il faut indiquer le modèle.
+assistants des cartes, des tableaux et des skills, qui envoient leurs demandes au fournisseur par
+défaut. Anthropic a un modèle par défaut intégré ; pour les autres fournisseurs, il faut indiquer le
+modèle.
 
 ### Connexion et langues
 
@@ -258,10 +268,10 @@ attente (elles répondent 503), et les onglets ouverts se rechargent à la fin. 
 d'une version plus récente de l'application est refusée.
 
 **Configurer les LLM** regroupe les clés API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter ou un
-serveur compatible OpenAI) utilisées par les assistants des skills et des tableaux : elles sont
-stockées uniquement sur le serveur, et l'écran n'en affiche que la fin, le reste étant masqué. Une
-demande envoie au fournisseur par défaut le texte entier du skill, ou un résumé des formes du
-tableau.
+serveur compatible OpenAI) utilisées par les assistants des cartes, des tableaux et des skills :
+elles sont stockées uniquement sur le serveur, et l'écran n'en affiche que la fin, le reste étant
+masqué. Une demande envoie au fournisseur par défaut les textes des sujets de la carte, un résumé
+des formes du tableau ou le texte entier du skill.
 
 Pour conserver les pièces jointes directement sur un disque externe, utilisez
 `BRAINSTORM_FILES=/path/to/disk` (avec Docker, voir le commentaire dans `docker-compose.yml`).
@@ -294,6 +304,7 @@ python3 -m unittest test_app        # serveur
 python3 -m unittest test_backup     # client S3 (SigV4), sauvegarde et restauration sur un faux S3
 python3 -m unittest test_llm        # demandes au LLM, sur un faux fournisseur
 python3 -m unittest test_llm_board  # ce que l'assistant des tableaux accepte du LLM
+python3 -m unittest test_llm_map    # ce que l'assistant des cartes accepte du LLM
 node --test tests/*.test.mjs        # logique des cartes, tableaux, skills et dossiers
 node tests/e2e.mjs                  # de bout en bout dans Chrome headless (~1,5 min, cinq parties en parallèle)
 ```

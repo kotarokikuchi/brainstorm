@@ -38,6 +38,10 @@ move around.
 - **Copy and paste:** `Ctrl+C` / `Ctrl+X` / `Ctrl+V` work between maps and with other programs
   (a branch becomes an indented list, and an indented list becomes a branch).
 - **Export:** PNG, SVG, PDF and Markdown.
+- **Ask the LLM:** the floating logo opens a request on a map. The texts of the topics go with it
+  (never images, attachments, comments or links), and the answer is a list of operations: the LLM
+  can create, rename, restyle, move and delete topics, and link two of them. An answer that touches
+  existing topics asks first, and one Ctrl+Z undoes it all.
 
 Three layouts, switchable at any time — mind map, org chart and list:
 
@@ -46,6 +50,10 @@ Three layouts, switchable at any time — mind map, org chart and list:
 The outline mode shows the same map as an editable indented list:
 
 ![Outline mode](screenshots/outline.png)
+
+The assistant builds and reshapes the map from a request:
+
+![Request to the LLM over a mind map: the selected LLM and model, and the prompt](screenshots/map-assistant.png)
 
 ### Boards
 
@@ -138,8 +146,8 @@ first and is all or nothing. Details in [Automatic backup to Wasabi](#automatic-
 
 Stores API keys for Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter or an OpenAI-compatible
 server, with a default model per provider and one default provider. The keys stay on the server —
-the screen only shows their last characters — and are used by the assistants of the skills and of
-the boards, which send their requests to the default provider. Anthropic has a built-in default
+the screen only shows their last characters — and are used by the assistants of the maps, the boards
+and the skills, which send their requests to the default provider. Anthropic has a built-in default
 model; the other providers need the model typed in.
 
 ### Login and languages
@@ -234,9 +242,10 @@ all or nothing, signs nobody out and keeps the settings; while it runs, writes w
 503), and open tabs reload at the end. A backup from a newer version of the app is refused.
 
 **Configure LLM** holds the API keys (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter or an
-OpenAI-compatible server) used by the assistants of the skills and of the boards: they are stored
-only on the server, and the screen shows just the masked ending. A request sends the whole text of
-the skill, or a summary of the shapes of the board, to the default provider.
+OpenAI-compatible server) used by the assistants of the maps, the boards and the skills: they are
+stored only on the server, and the screen shows just the masked ending. A request sends to the
+default provider the texts of the topics of the map, a summary of the shapes of the board, or the
+whole text of the skill.
 
 To keep attachments directly on an external disk, use `BRAINSTORM_FILES=/path/to/disk` (with
 Docker, see the comment in `docker-compose.yml`).
@@ -268,6 +277,7 @@ python3 -m unittest test_app        # server
 python3 -m unittest test_backup     # S3 client (SigV4), backup and restore against a fake S3
 python3 -m unittest test_llm        # LLM requests, against a fake provider
 python3 -m unittest test_llm_board  # what the board assistant accepts from the LLM
+python3 -m unittest test_llm_map    # what the map assistant accepts from the LLM
 node --test tests/*.test.mjs        # logic for maps, boards, skills and folders
 node tests/e2e.mjs                  # end to end in headless Chrome (~1.5 min, five parts side by side)
 ```

@@ -40,6 +40,11 @@ Ein Mindmap-Editor, der sich ganz über die Tastatur bedienen lässt: `Tab` füg
 - **Kopieren und Einfügen:** `Ctrl+C` / `Ctrl+X` / `Ctrl+V` funktionieren zwischen Mindmaps und mit
   anderen Programmen (ein Zweig wird zur eingerückten Liste, eine eingerückte Liste zum Zweig).
 - **Export:** PNG, SVG, PDF und Markdown.
+- **Das LLM fragen:** Das schwebende Logo öffnet eine Anfrage auf der Mindmap. Die Texte der Themen
+  werden mitgesendet (niemals Bilder, Anhänge, Kommentare oder Links), und die Antwort ist eine
+  Liste von Operationen: Das LLM kann Themen erstellen, umbenennen, gestalten, verschieben und
+  löschen sowie zwei davon verbinden. Eine Antwort, die vorhandene Themen berührt, fragt vorher
+  nach, und ein Strg+Z macht alles rückgängig.
 
 Drei Layouts, zwischen denen du jederzeit wechseln kannst – Mindmap, Organigramm und Liste:
 
@@ -48,6 +53,10 @@ Drei Layouts, zwischen denen du jederzeit wechseln kannst – Mindmap, Organigra
 Der Gliederungsmodus zeigt dieselbe Mindmap als bearbeitbare, eingerückte Liste:
 
 ![Gliederungsmodus](screenshots/de/outline.png)
+
+Der Assistent baut und ordnet die Mindmap auf Anfrage:
+
+![Anfrage an das LLM zu einer Mindmap: das gewählte LLM und Modell sowie der Prompt](screenshots/de/map-assistant.png)
 
 ### Boards
 
@@ -148,9 +157,9 @@ vorher den aktuellen Stand und gelingt ganz oder gar nicht. Details unter
 Speichert API-Schlüssel für Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter oder einen
 OpenAI-kompatiblen Server, mit einem Standardmodell pro Anbieter und einem Standardanbieter. Die
 Schlüssel bleiben auf dem Server – die Oberfläche zeigt nur ihre letzten Zeichen – und werden von
-den Assistenten der Skills und der Boards verwendet, die ihre Anfragen an den Standardanbieter
-schicken. Für Anthropic ist ein Standardmodell eingebaut; bei den anderen Anbietern muss das Modell
-eingetragen werden.
+den Assistenten der Mindmaps, der Boards und der Skills verwendet, die ihre Anfragen an den
+Standardanbieter schicken. Für Anthropic ist ein Standardmodell eingebaut; bei den anderen Anbietern
+muss das Modell eingetragen werden.
 
 ### Anmeldung und Sprachen
 
@@ -253,10 +262,10 @@ Schreibzugriffe (sie werden mit 503 beantwortet), und offene Tabs laden am Ende 
 einer neueren Version der App wird abgelehnt.
 
 **LLM einrichten** verwaltet die API-Schlüssel (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter oder
-ein OpenAI-kompatibler Server), die die Assistenten der Skills und der Boards verwenden: Sie werden
-nur auf dem Server gespeichert, und die Oberfläche zeigt lediglich das maskierte Ende. Eine Anfrage
-sendet den gesamten Text des Skills oder eine Zusammenfassung der Formen des Boards an den
-Standardanbieter.
+ein OpenAI-kompatibler Server), die die Assistenten der Mindmaps, der Boards und der Skills
+verwenden: Sie werden nur auf dem Server gespeichert, und die Oberfläche zeigt lediglich das
+maskierte Ende. Eine Anfrage sendet die Texte der Themen der Mindmap, eine Zusammenfassung der
+Formen des Boards oder den gesamten Text des Skills an den Standardanbieter.
 
 Um Anhänge direkt auf einem externen Datenträger abzulegen, verwende
 `BRAINSTORM_FILES=/path/to/disk` (mit Docker: siehe den Kommentar in `docker-compose.yml`).
@@ -288,6 +297,7 @@ python3 -m unittest test_app        # Server
 python3 -m unittest test_backup     # S3-Client (SigV4), Backup und Wiederherstellung mit Fake-S3
 python3 -m unittest test_llm        # LLM-Anfragen gegen einen Fake-Anbieter
 python3 -m unittest test_llm_board  # was der Board-Assistent vom LLM annimmt
+python3 -m unittest test_llm_map    # was der Mindmap-Assistent vom LLM annimmt
 node --test tests/*.test.mjs        # Logik für Mindmaps, Boards, Skills und Ordner
 node tests/e2e.mjs                  # End-to-End in Headless Chrome (ca. 1,5 Min., fünf Teile parallel)
 ```

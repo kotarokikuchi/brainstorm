@@ -22,7 +22,8 @@ export const STRINGS = {
   'Work': '仕事', 'Clients': 'クライアント', 'Personal': '個人', 'Prompt library': 'プロンプト集',
   'Phase 1': 'フェーズ 1', 'Milestones': 'マイルストーン',
   'Add an examples section and make the instructions more direct.': '例のセクションを追加して、手順をもっと簡潔にしてください。',  // request typed into the LLM assistant,
-  'Draw the password recovery flow next to the sign-up.': "登録フローの横に、パスワード再設定のフローを描いてください。",  // request typed into the LLM assistant of a board
+  'Draw the password recovery flow next to the sign-up.': "登録フローの横に、パスワード再設定のフローを描いてください。",  // request typed into the LLM assistant of a board,
+  'Add a branch with the launch risks and what to do about each one.': "ローンチのリスクと、それぞれへの対応をまとめた枝を追加してください。",  // request typed into the LLM assistant of a map
 };
 
 // the "Code review" skill: [named version, current text]

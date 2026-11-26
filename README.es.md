@@ -40,6 +40,10 @@ y las flechas te mueven por el mapa.
   (una rama se convierte en una lista con sangría, y una lista con sangría se convierte en una
   rama).
 - **Exportar:** PNG, SVG, PDF y Markdown.
+- **Pedir al LLM:** el logo flotante abre una petición en el mapa. Con ella se envían los textos de
+  los temas (nunca imágenes, adjuntos, comentarios ni enlaces), y la respuesta es una lista de
+  operaciones: el LLM puede crear, renombrar, dar estilo, mover y borrar temas, y enlazar dos de
+  ellos. Una respuesta que toca temas existentes pregunta antes, y un Ctrl+Z lo deshace todo.
 
 Tres diseños entre los que puedes cambiar en cualquier momento (mapa, organigrama y lista):
 
@@ -48,6 +52,10 @@ Tres diseños entre los que puedes cambiar en cualquier momento (mapa, organigra
 El modo esquema muestra el mismo mapa como una lista con sangría editable:
 
 ![Modo esquema](screenshots/es/outline.png)
+
+El asistente construye y reorganiza el mapa a partir de una petición:
+
+![Petición al LLM sobre un mapa mental: el LLM y el modelo seleccionados, y el prompt](screenshots/es/map-assistant.png)
 
 ### Pizarras
 
@@ -147,9 +155,9 @@ requiere dos clics, hace antes una copia del estado actual y es todo o nada. Má
 Guarda claves de API de Anthropic, OpenAI, Google Gemini, DeepSeek, OpenRouter o un servidor
 compatible con OpenAI, con un modelo predeterminado por proveedor y un proveedor predeterminado. Las
 claves se quedan en el servidor (la pantalla solo muestra sus últimos caracteres) y las usan los
-asistentes de los skills y de las pizarras, que envían sus peticiones al proveedor predeterminado.
-Anthropic tiene un modelo predeterminado incorporado; en los demás proveedores hay que indicar el
-modelo.
+asistentes de los mapas, de las pizarras y de los skills, que envían sus peticiones al proveedor
+predeterminado. Anthropic tiene un modelo predeterminado incorporado; en los demás proveedores hay
+que indicar el modelo.
 
 ### Inicio de sesión e idiomas
 
@@ -251,10 +259,10 @@ pestañas abiertas se recargan. Una copia procedente de una versión más recien
 rechaza.
 
 **Configurar LLM** guarda las claves de API (Anthropic, OpenAI, Gemini, DeepSeek, OpenRouter o un
-servidor compatible con OpenAI) que usan los asistentes de los skills y de las pizarras: se
-almacenan solo en el servidor, y la pantalla muestra únicamente el final, enmascarado. Una petición
-envía al proveedor predeterminado el texto completo del skill, o un resumen de las formas de la
-pizarra.
+servidor compatible con OpenAI) que usan los asistentes de los mapas, de las pizarras y de los
+skills: se almacenan solo en el servidor, y la pantalla muestra únicamente el final, enmascarado.
+Una petición envía al proveedor predeterminado los textos de los temas del mapa, un resumen de las
+formas de la pizarra o el texto completo del skill.
 
 Para guardar los adjuntos directamente en un disco externo, usa `BRAINSTORM_FILES=/path/to/disk`
 (con Docker, consulta el comentario en `docker-compose.yml`).
@@ -288,6 +296,7 @@ python3 -m unittest test_app        # servidor
 python3 -m unittest test_backup     # cliente S3 (SigV4), copia de seguridad y restauración contra un S3 falso
 python3 -m unittest test_llm        # peticiones al LLM, contra un proveedor falso
 python3 -m unittest test_llm_board  # lo que el asistente de las pizarras acepta del LLM
+python3 -m unittest test_llm_map    # lo que el asistente de los mapas acepta del LLM
 node --test tests/*.test.mjs        # lógica de mapas, pizarras, skills y carpetas
 node tests/e2e.mjs                  # de extremo a extremo en Chrome headless (~1,5 min, cinco partes en paralelo)
 ```
