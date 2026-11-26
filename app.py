@@ -16,6 +16,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 import llm
+import llm_board
 from backup import NAME_RE, Backup, BackupError, Busy, NotConfigured, clean_config, hint, text_ok
 from s3 import S3Error
 from store import ID_RE, Store, load_json, migrate_legacy, valid_doc, valid_folders
@@ -220,8 +221,8 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/folders" and method in ("GET", "PUT"):
             self._folders(method)
             return True
-        if path == "/api/llm" and method in ("GET", "POST"):
-            self._ask_llm(method)
+        if path in ("/api/llm", "/api/llm/board") and method in ("GET", "POST"):
+            self._ask_llm(method, board=path.endswith("/board"))
             return True
         if path == "/api/maps" and method == "GET":
             self._send(200, self.server.store.list_docs())
@@ -514,8 +515,9 @@ class Handler(SimpleHTTPRequestHandler):
             store.set_setting("llm", llm)
         self._send(*((204, None) if body is None else (200, llm_view(pid, llm["providers"][pid], llm.get("default")))))
 
-    def _ask_llm(self, method):
-        # the skill assistant: the document and a request go to the default LLM; its key never leaves the server
+    def _ask_llm(self, method, board=False):
+        # the assistants: a request goes to the default LLM with the skill, or with a description of the board.
+        # The key never leaves the server, and what comes back is cleaned (skill) or rebuilt field by field (board)
         settings = self.server.store.setting("llm") or {}
         pid = settings.get("default")
         cfg = settings.get("providers", {}).get(pid, {})
@@ -527,21 +529,34 @@ class Handler(SimpleHTTPRequestHandler):
         responded, body = self._json(MAX_BODY)
         if responded:
             return
-        prompt, content = (body.get(k) for k in ("prompt", "content")) if isinstance(body, dict) else (None, None)
-        if not (isinstance(prompt, str) and isinstance(content, str) and prompt.strip()
-                and len(prompt) <= MAX_LLM_PROMPT and len(content) <= MAX_LLM_CONTENT):
+        body = body if isinstance(body, dict) else {}
+        prompt, content = body.get("prompt"), body.get("content")
+        ctx = llm_board.context(body.get("board")) if board else None
+        if not (isinstance(prompt, str) and prompt.strip() and len(prompt) <= MAX_LLM_PROMPT) or \
+                (ctx is None if board else not (isinstance(content, str) and len(content) <= MAX_LLM_CONTENT)):
             self._send(400, {"error": "invalid request"})
             return
         if not pid:
             self._send(409, {"error": "not-configured", "detail": ""})
             return
+        if not self.server.llm_lock.acquire(blocking=False):  # one request at a time: a burst cannot run up the bill
+            self._send(429, {"error": "busy", "detail": ""})
+            return
         try:
-            text, usage = llm.complete(pid, cfg, llm.SKILL_SYSTEM, llm.skill_message(content, prompt))
+            if board:
+                text, usage = llm.complete(pid, cfg, llm_board.SYSTEM, llm_board.message(ctx, prompt))
+                ops, rejected, removed = llm_board.operations(text, len(ctx["elements"]))
+                result = {"operations": ops, "rejected": rejected}
+            else:
+                text, usage = llm.complete(pid, cfg, llm.SKILL_SYSTEM, llm.skill_message(content, prompt))
+                text, removed = llm.clean(llm.unfence(text))
+                result = {"text": text}
         except llm.LLMError as e:
             self._send({"no-model": 409, "network": 504}.get(e.code, 502), {"error": e.code, "detail": e.detail})
             return
-        text, removed = llm.clean(llm.unfence(text))
-        self._send(200, {"text": text, "provider": pid, "model": llm.model_of(pid, cfg), "usage": usage, "removed": removed})
+        finally:
+            self.server.llm_lock.release()
+        self._send(200, {**result, "provider": pid, "model": llm.model_of(pid, cfg), "usage": usage, "removed": removed})
 
     def _send(self, status, payload, headers=None):
         data = b"" if payload is None else json.dumps(payload, ensure_ascii=False).encode()
@@ -585,6 +600,7 @@ def make_server(data_dir: Path, port: int, host: str = "127.0.0.1", files_dir: P
         store.reset_sessions_if_auth_changed(*auth)  # user/password changed: everyone has to log in again
     server.login_delay, server.login_fails, server.login_lock = 1.0, [], threading.Lock()
     server.settings_lock = threading.Lock()
+    server.llm_lock = threading.Lock()
     server.backup = Backup(store)  # the schedule only starts in main() (tests never back up on their own)
     server.data_dir = data_dir
     server.static_dir = ROOT / "static"
