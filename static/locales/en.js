@@ -122,6 +122,7 @@ export default {
   'map.toolbar.text': 'Text style',
   'map.toolbar.image': 'Image',
   'map.toolbar.icons': 'Icons',
+  'map.toolbar.ai': 'Ask the LLM about this topic',  // tooltip of the logo in the bar of a selected topic
   'map.toolbar.group': 'Group in a border (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': 'Attachments',
   'map.toolbar.comments': 'Comments (Alt+Shift+C)',
@@ -400,6 +401,8 @@ export default {
   'ai.mapHint': 'The texts of the topics go with the request; images, attachments, comments and links do not. The LLM can create, change, move and delete topics. Ctrl+Z undoes it.',  // what is sent and what the LLM may do, on a map
   'ai.mapConfirm': 'The answer changes {changed} and deletes {deleted} topics that already exist. Apply it?',  // asked before applying an answer that touches existing topics
   'ai.mapDone': 'Topics: {added} created, {changed} changed, {deleted} deleted',  // beside the logo: what the answer did to the map
+  'ai.nodePlaceholder': 'What do you want to do with this topic?',  // empty request box, asked about one topic
+  'ai.nodeHint': 'The request applies only to "{topic}" and what is under it. The texts of that branch and the titles above it go with the request; images, attachments, comments and links do not. Ctrl+Z undoes it.',  // what is sent and what may change when the request is about one topic; {topic}: its text
   'ai.rejected': '{n} invalid operations discarded',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': 'The answer brought no valid drawing. Nothing was changed.',  // error: the answer had no usable drawing operation
   'ai.busy': 'A request to the LLM is already in progress. Wait for it to finish.',  // error: the server handles one request to the LLM at a time

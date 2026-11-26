@@ -122,6 +122,7 @@ export default {
   'map.toolbar.text': 'テキストのスタイル',
   'map.toolbar.image': '画像',
   'map.toolbar.icons': 'アイコン',
+  'map.toolbar.ai': 'このトピックについて LLM に依頼',  // tooltip of the logo in the bar of a selected topic
   'map.toolbar.group': '枠で囲んでグループ化 (Ctrl+G)',  // tooltip: with several topics selected, puts one border around them
   'map.toolbar.attachments': '添付ファイル',
   'map.toolbar.comments': 'コメント (Alt+Shift+C)',
@@ -400,6 +401,8 @@ export default {
   'ai.mapHint': 'トピックのテキストが依頼と一緒に送信されます。画像、添付ファイル、コメント、リンクは送信されません。LLM はトピックの作成・変更・移動・削除ができます。Ctrl+Z で元に戻せます。',  // what is sent and what the LLM may do, on a map
   'ai.mapConfirm': '回答は既存のトピックを {changed} 個変更し、{deleted} 個削除します。適用しますか？',  // asked before applying an answer that touches existing topics
   'ai.mapDone': 'トピック: 作成 {added}、変更 {changed}、削除 {deleted}',  // beside the logo: what the answer did to the map
+  'ai.nodePlaceholder': 'このトピックをどうしたいか入力してください',  // empty request box, asked about one topic
+  'ai.nodeHint': '依頼は「{topic}」とその下にあるものだけが対象です。この枝のテキストと上位のタイトルが一緒に送信されます。画像、添付ファイル、コメント、リンクは送信されません。Ctrl+Z で元に戻せます。',  // what is sent and what may change when the request is about one topic; {topic}: its text
   'ai.rejected': '無効な操作を {n} 件破棄しました',  // beside the logo: operations of the answer the server refused
   'ai.noDrawing': '回答に有効な描画が含まれていません。何も変更されていません。',  // error: the answer had no usable drawing operation
   'ai.busy': 'LLM への依頼がすでに進行中です。完了するまでお待ちください。',  // error: the server handles one request to the LLM at a time

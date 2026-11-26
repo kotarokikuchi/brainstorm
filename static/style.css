@@ -111,6 +111,7 @@ button.icon:hover, button.icon.active { background: #e8eefe; }
 button.icon svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .history-btns { display: flex; gap: 2px; }
 #toolbar { transform: translate(-50%, calc(-100% - 14px)); }
+#ai-node-btn .logo { display: block; width: 20px; height: 20px; }  /* the logo of the assistant, asked about this topic alone */
 #style-pop { flex-direction: column; align-items: stretch; width: 280px; padding: 12px; gap: 2px; }
 #style-pop[hidden], #style-pop [data-panel][hidden] { display: none; }
 #style-pop p { margin: 8px 0 6px; font-size: 12px; color: var(--muted); }

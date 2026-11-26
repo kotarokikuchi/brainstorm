@@ -746,15 +746,23 @@ const AI_SHAPES = new Set(['underline', 'rect', 'rounded', 'pill', 'cloud']);
 const AI_TOPICS = 1500, AI_SENT_DEPTH = 55, AI_DEPTH = 40, AI_TEXT = 300, AI_LABEL = 80, AI_ICONS = 3;
 
 // What is sent: the texts of the tree and nothing else. tree goes in the request; ids stays here.
-export function aiSummary(map, max = AI_TOPICS) {
-  const ids = [];
+// With fromId, the request is about that topic alone: the tree is its branch (the topic becomes t1, so the model can
+// name nothing outside it) and path brings the titles above it, from the centre down, for context.
+export function aiSummary(map, max = AI_TOPICS, fromId = null) {
+  const ids = [], path = [];
+  let start = map.root;
+  if (fromId && fromId !== map.root.id) {
+    const trail = (n) => (n.id === fromId ? [n] : n.children.map(trail).find(Boolean)?.concat(n));
+    const found = trail(map.root);  // [topic, parent, ..., centre]
+    if (found) { start = found[0]; path.push(...found.slice(1).reverse().map(n => String(n.text ?? '').slice(0, AI_TEXT))); }
+  }
   const walk = (n, depth) => {
     ids.push(n.id);
     const item = { text: String(n.text ?? '').slice(0, AI_TEXT), children: [] };
     if (depth < AI_SENT_DEPTH) for (const c of n.children) { if (ids.length >= max) break; item.children.push(walk(c, depth + 1)); }
     return item;
   };
-  return { tree: walk(map.root, 0), ids };
+  return start === map.root ? { tree: walk(start, 0), ids } : { tree: walk(start, 0), ids, path };
 }
 
 // the topic the model called t1, t2..., if it was sent and still exists: {node, parent, depth} or null
@@ -773,7 +781,9 @@ export function aiChanges(map, ops, ids, placeholders = []) {
   for (const op of ops) {
     const hit = ['update', 'move', 'delete'].includes(op?.op) ? aiTopic(map, op.id, ids) : null;
     if (!hit) continue;
-    if (op.op === 'delete') { if (hit.parent) all(hit.node); continue; }
+    const anchor = !hit.parent || hit.node.id === ids[0];  // the centre, or the topic a request about one topic is anchored to
+    if (anchor && op.op !== 'update') continue;
+    if (op.op === 'delete') { all(hit.node); continue; }
     const naming = op.op === 'update' && !hit.parent && placeholders.includes(hit.node.text);
     if (!naming) changed.add(hit.node.id);
   }
@@ -813,10 +823,10 @@ export function aiApply(map, ops, ids, icons = []) {
       changed.add(n.id);
     } else if (op?.op === 'move') {
       const n = aiTopic(map, op.id, ids)?.node, parent = ref(op.parent);
-      if (n && parent && moveNode(map, n.id, parent.id, Number.isInteger(op.index) ? op.index : parent.children.length)) changed.add(n.id);
+      if (n && n.id !== ids[0] && parent && moveNode(map, n.id, parent.id, Number.isInteger(op.index) ? op.index : parent.children.length)) changed.add(n.id);
     } else if (op?.op === 'delete') {
       const hit = aiTopic(map, op.id, ids);
-      if (!hit?.parent) continue;  // never the centre
+      if (!hit?.parent || hit.node.id === ids[0]) continue;  // never the centre, nor the topic the request is anchored to
       (function count(n) { deleted++; n.children.forEach(count); })(hit.node);
       removeNode(map, hit.node.id);
     } else if (op?.op === 'link') {

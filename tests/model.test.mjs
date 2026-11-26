@@ -844,3 +844,22 @@ test('aiChanges says how much of what exists an answer touches', () => {
   assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'New', color: '#ff0000' }], ids, ['Central topic']), { changed: 1, deleted: 0 }, 'a centre somebody named is asked about, whatever changes');
   assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't2', text: 'x' }], ids, ['Research']), { changed: 1, deleted: 0 }, 'only the centre has a placeholder name');
 });
+
+test('a request about one topic sends its branch and reaches nothing else', () => {
+  const { m, research, interviews, product } = aiMap();
+  const five = addChild(m, interviews.id); five.text = 'Five users';
+  const { tree, ids, path } = aiSummary(m, 1500, interviews.id);
+  assert.deepEqual([tree, ids, path], [{ text: 'Interviews', children: [{ text: 'Five users', children: [] }] }, [interviews.id, five.id], ['Plan', 'Research']]);
+  assert.equal(aiSummary(m, 1500, m.root.id).path, undefined, 'asked from the centre, it is the whole map');
+  assert.equal(aiSummary(m, 1500, 'missing').ids.length, 5, 'an unknown topic falls back to the whole map');
+  // in the branch t1 is Interviews and t2 is Five users: Research and Product have no name the model could use
+  const before = [research.text, product.text];
+  assert.deepEqual(aiChanges(m, [{ op: 'delete', id: 't1' }, { op: 'move', id: 't1', parent: 't2' }, { op: 'update', id: 't1', text: 'Talks' }, { op: 'delete', id: 't2' }], ids), { changed: 1, deleted: 1 });
+  const did = aiApply(m, [
+    { op: 'delete', id: 't1' }, { op: 'move', id: 't1', parent: 't2' }, { op: 'update', id: 't3', text: 'x' }, { op: 'delete', id: 't4' },
+    { op: 'update', id: 't1', text: 'Talks' }, { op: 'add', parent: 't1', text: 'Script', name: 'n1' }, { op: 'add', parent: 'n1', text: 'Questions' }, { op: 'delete', id: 't2' },
+  ], ids);
+  assert.deepEqual([did.added, did.changed, did.deleted], [2, 1, 1]);
+  assert.deepEqual(texts(m.root), ['Plan', ['Research', ['Talks', ['Script', ['Questions']]]], ['Product']], 'the topic stays where it was; only its branch changed');
+  assert.deepEqual([research.text, product.text], before);
+});
