@@ -141,12 +141,18 @@ class FormatTest(unittest.TestCase):
         self.assertEqual(llm.clean("a\u200bb\u200cc\u200dd\ufeffe\u00adf\u2060g\u200eh\u200f"), ("abcdefgh", 8))
         # variation selectors can spell bytes: none survives except one U+FE0F after a visible character
         self.assertEqual(llm.clean("a\ufe01\ufe02" + chr(0xE0101) + chr(0xE01EF)), ("a", 4))
-        self.assertEqual(llm.clean("x\ufe0f\ufe0f\ufe0f \ufe0fy"), ("x\ufe0f y", 3))
+        self.assertEqual(llm.clean("x\ufe0f\ufe0f\ufe0f \ufe0fy"), ("x y", 4))
+        self.assertEqual(llm.clean("h\ufe0fi 5\ufe0f ❤\ufe0f\ufe0f"), ("hi 5 ❤\ufe0f", 3), "emoji style only once, after a symbol or in a keycap")
         # joiners only between two characters outside ASCII, and never in a row
         self.assertEqual(llm.clean("\u200da b\u200d\u200dc 日\u200d\u200d本"), ("a bc 日本", 5))
         self.assertEqual(llm.clean("\ue000\uf8ff" + chr(0xF0000) + "\ufff9z\u3164"), ("z", 5), "private use, annotation marks and fillers")
         self.assertEqual(llm.clean("a\u2028b\u2029c"), ("a\nb\nc", 0), "odd line breaks become plain ones")
-        for kept in ("👨\u200d👩\u200d👧", "🏳\ufe0f\u200d🌈", "❤\ufe0f", "1\ufe0f\u20e3", "می\u200cخواهم", "क्\u200dष", "e\u0301 ñ 한국어 עברית"):
+        # a joiner between any two characters outside ASCII was a channel: now only emoji sequences and joining scripts
+        self.assertEqual(llm.clean("日\u200d本 é\u200cñ 한\u200d국 a\ufe0f\u200d😀"), ("日本 éñ 한국 a😀", 5))
+        self.assertEqual(llm.clean("\u2800x\ufffey" + chr(0x1D173) + chr(0xE0001)), ("xy", 4), "Braille blank, non-characters, musical and tag format marks")
+        self.assertEqual(llm.clean("\u0600\u06dd"), ("\u0600\u06dd", 0), "format characters that do show are kept")
+        for kept in ("👨\u200d👩\u200d👧", "🏳\ufe0f\u200d🌈", "👩🏽\u200d🚀", "❤\ufe0f", "©\ufe0f ‼\ufe0f ℹ\ufe0f ↔\ufe0f", "1\ufe0f\u20e3 #\ufe0f\u20e3",
+                     "می\u200cخواهم", "क्\u200dष", "e\u0301 ñ 한국어 עברית", "tab\there"):
             self.assertEqual(llm.clean(kept), (kept, 0), kept)
 
     def test_the_key_never_shows_in_an_error(self):

@@ -3,6 +3,7 @@ import http.client
 import json
 import re
 import secrets
+import unicodedata
 import urllib.error
 import urllib.request
 from urllib.parse import quote
@@ -40,40 +41,56 @@ def skill_message(content, prompt, tag=None):
 # What an answer must not bring into a skill, which another LLM will read: text that does not show on screen.
 _TAGS = "".maketrans({c: chr(0xE0000 + ord(c)) for c in "abcdefghijklmnopqrstuvwxyz"})
 # the only legitimate use of Unicode tag characters: the flags of England, Scotland and Wales, letter by letter
-_FLAGS = "|".join("\U0001F3F4" + region.translate(_TAGS) + "\U000E007F" for region in ("gbeng", "gbsct", "gbwls"))
-_HIDDEN = re.compile(
-    f"({_FLAGS})|["
-    "\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f"      # control characters (tab and line break stay)
-    "\ud800-\udfff"                            # lone surrogates: they do not encode to UTF-8
-    "­͏؜ᅟᅠ឴឵᠋-᠏ㅤﾠ"  # soft hyphen, fillers and joiners with no width
-    "​‎‏‪-‮⁠-⁯﻿"  # zero width space, direction marks, overrides and isolates
-    "︀-︎￰-￻"               # variation selectors (U+FE0F is judged below) and annotation marks
-    "-\U000F0000-\U0010FFFF"       # private use: no agreed meaning, nothing to show
-    "\U0001D173-\U0001D17A\U000E0000-\U000E0FFF"  # musical format marks, tag characters, more variation selectors
-    "]")
-# Three invisible characters have real uses, so they stay only where that use is plausible:
-# U+FE0F (emoji style) right after a visible character, once; the zero width joiner and non-joiner only between
-# two characters outside ASCII (emoji sequences, Persian, Indic scripts). Anywhere else they could only carry bits.
-_MISPLACED = re.compile(
-    "(?<![^\\s️‌‍])️"
-    "|[‌‍](?![^\x00-\x7f\\s‌‍️])"
-    "|(?<![^\x00-\x7f\\s‌‍])[‌‍]")
+_FLAGS = re.compile("(" + "|".join("\U0001F3F4" + region.translate(_TAGS) + "\U000E007F" for region in ("gbeng", "gbsct", "gbwls")) + ")")
+# format characters (category Cf) that do show: Arabic and Syriac number and verse marks, Kaithi number signs
+_VISIBLE_FORMAT = frozenset("؀؁؂؃؄؅۝܏࢐࢑࣢\U000110bd\U000110cd")
+# invisible characters outside the control, format, surrogate and private use categories: blank fillers, the Braille
+# blank, joiners with no width, variation selectors (U+FE0F is judged apart) and code points that are not characters
+_BLANK = re.compile("[͏ᅟᅠ឴឵᠋-᠍᠏⠀ㅤﾠ︀-︎￰-￸￾￿\U000E0100-\U000E01EF]")
+_KEYCAP = "0123456789#*"
+
+
+def _symbol(c):
+    # what an emoji style selector may follow: a symbol, or one of the punctuation marks that have an emoji form
+    return unicodedata.category(c) in ("So", "Sm", "Sk") or c in "‼⁉ℹ〰〽"
+
+
+def _joining(c):
+    # letters and marks of the scripts that use the zero width joiners: Arabic, Syriac and the Indic scripts
+    return (("؀" <= c <= "ࣿ" or "ऀ" <= c <= "෿" or "ﭐ" <= c <= "﷿" or "ﹰ" <= c <= "ﻼ")
+            and unicodedata.category(c)[0] in "LM")
+
+
+def _keep(c, prev, nxt):
+    if c < "\x7f":
+        return c >= " " or c in "\t\n"
+    if c == "️":  # emoji style: once, after a symbol, or inside a keycap (digit, selector, U+20E3)
+        return bool(prev) and (_symbol(prev) or (prev in _KEYCAP and nxt == "⃣"))
+    if c == "‍" and prev and nxt and (prev == "️" or unicodedata.category(prev) in ("So", "Sk")) and unicodedata.category(nxt) == "So":
+        return True  # emoji sequence
+    if c in "‌‍":  # shaping control, only inside the scripts that have it
+        return bool(prev) and bool(nxt) and _joining(prev) and _joining(nxt)
+    if unicodedata.category(c) in ("Cc", "Cf", "Cs", "Co"):  # control, format, lone surrogate, private use
+        return c in _VISIBLE_FORMAT
+    return not _BLANK.match(c)
 
 
 def clean(text):
     """(the answer without hidden characters and with plain line breaks, how many characters were removed)"""
-    removed = 0
-
-    def drop(m):
-        nonlocal removed
-        if m.group(1):
-            return m.group(1)
-        removed += 1
-        return ""
     for odd in ("\r\n", "\r", " ", " "):
         text = text.replace(odd, "\n")
-    text, misplaced = _MISPLACED.subn("", _HIDDEN.sub(drop, text))
-    return text, removed + misplaced
+    out, removed = [], 0
+    for k, part in enumerate(_FLAGS.split(text)):
+        if k % 2:  # one of the three flags: kept whole
+            out.append(part)
+            continue
+        for i, c in enumerate(part):
+            # the character before is the one that stayed; the one after is judged as it came
+            if _keep(c, out[-1][-1:] if out else "", part[i + 1:i + 2]):
+                out.append(c)
+            else:
+                removed += 1
+    return "".join(out), removed
 
 
 class LLMError(Exception):
