@@ -504,6 +504,10 @@ body:not([data-view="list"]) .top-menus { padding-right: 12px; border-right: 1px
 .ai-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-top: 16px; }
 #ai-busy { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; font-size: 14px; color: var(--muted); }
 #ai-busy[hidden], #ai-error[hidden], #ai-setup[hidden] { display: none; }
+/* while the LLM works (or with no LLM to ask) Send cannot be pressed, and it has to look like it */
+#ai button:disabled { opacity: .45; cursor: not-allowed; }
+#ai button:disabled:hover { border-color: var(--accent); }
+#ai-prompt:disabled { background: #f6f5fb; color: var(--muted); }
 .spinner { width: 16px; height: 16px; box-sizing: border-box; border: 2px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 #skill-versions { width: 300px; flex: none; overflow: auto; border-left: 1px solid var(--line); padding: 8px; background: #fbfbfe; }
