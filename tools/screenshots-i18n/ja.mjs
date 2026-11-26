@@ -21,6 +21,7 @@ export const STRINGS = {
   'review': 'レビュー', 'engineering': 'エンジニアリング', 'security': 'セキュリティ', 'writing': 'ライティング', 'v1 – first draft': 'v1 – 最初の下書き',
   'Work': '仕事', 'Clients': 'クライアント', 'Personal': '個人', 'Prompt library': 'プロンプト集',
   'Phase 1': 'フェーズ 1', 'Milestones': 'マイルストーン',
+  'Add an examples section and make the instructions more direct.': '例のセクションを追加して、手順をもっと簡潔にしてください。',  // request typed into the LLM assistant
 };
 
 // the "Code review" skill: [named version, current text]

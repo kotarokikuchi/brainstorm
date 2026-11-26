@@ -21,6 +21,7 @@ export const STRINGS = {
   'review': '审查', 'engineering': '研发', 'security': '安全', 'writing': '写作', 'v1 – first draft': 'v1 – 初稿',
   'Work': '工作', 'Clients': '客户', 'Personal': '个人', 'Prompt library': '提示词库',
   'Phase 1': '第一阶段', 'Milestones': '里程碑',
+  'Add an examples section and make the instructions more direct.': '增加一个示例部分，并让操作说明更直接。',  // request typed into the LLM assistant
 };
 
 // the "Code review" skill: [named version, current text]

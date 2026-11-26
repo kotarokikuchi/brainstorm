@@ -21,6 +21,7 @@ export const STRINGS = {
   'review': 'jehechajey', 'engineering': 'ingeniería', 'security': 'tekorosã', 'writing': 'jehai', 'v1 – first draft': 'v1 – borrador peteĩha',
   'Work': "Mba'apo", 'Clients': 'Clientekuéra', 'Personal': 'Personal', 'Prompt library': 'Prompt aty',
   'Phase 1': 'Fase 1', 'Milestones': 'Hitos',
+  'Add an examples section and make the instructions more direct.': 'Emoĩ peteĩ vore techapyrã rehegua ha emyesakã porãve umi instrucción.',  // request typed into the LLM assistant
 };
 
 // the "Code review" skill: [named version, current text]

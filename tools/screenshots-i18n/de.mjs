@@ -19,6 +19,7 @@ export const STRINGS = {
   'engineering': 'entwicklung', 'security': 'sicherheit', 'writing': 'schreiben', 'v1 – first draft': 'v1 – erster Entwurf',
   'Work': 'Arbeit', 'Clients': 'Kunden', 'Personal': 'Privat', 'Prompt library': 'Prompt-Bibliothek',
   'Milestones': 'Meilensteine',
+  'Add an examples section and make the instructions more direct.': 'Füge einen Abschnitt mit Beispielen hinzu und formuliere die Anweisungen direkter.',  // request typed into the LLM assistant
 };
 
 // the "Code review" skill: [named version, current text]

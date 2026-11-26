@@ -95,6 +95,10 @@ procedimiento aty nde mba'éva.
 - **Versionkuéra:** tembiasakue ijeheguíva ári, "Ñongatu versión" oñongatu peteĩ versión hérava
   araka'eve noñemboguéiva.
 
+Pytyvõhára omondo skill ha nde jerure LLM ypyguápe, ha ñembohovái oiko moñe'ẽrãrõ:
+
+![Jerure LLM-pe peteĩ skill rehe: LLM ha modelo ojeporavóva, ha prompt](screenshots/gn/skill-assistant.png)
+
 Oimeraẽ versión ikatu oñembojoja moñe'ẽrã ag̃agua ndive, peteĩteĩ línea, ha oñembojevy (moñe'ẽrã
 ag̃agua oho raẽ tembiasakuépe):
 

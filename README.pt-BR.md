@@ -83,6 +83,10 @@ de prompts e procedimentos.
 - **Versões:** além do histórico automático, "Salvar versão" guarda uma versão nomeada que nunca é
   descartada.
 
+O assistente envia o skill e o seu pedido à LLM padrão, e a resposta vira o texto:
+
+![Pedido à LLM sobre um skill: a LLM e o modelo selecionados, e o prompt](screenshots/pt-BR/skill-assistant.png)
+
 Qualquer versão pode ser comparada com o texto atual, linha a linha, e restaurada (antes, o texto
 atual vai para o histórico):
 
