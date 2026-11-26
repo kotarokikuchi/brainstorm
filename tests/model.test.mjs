@@ -838,5 +838,9 @@ test('aiChanges says how much of what exists an answer touches', () => {
   assert.deepEqual(aiChanges(m, [{ op: 'add', parent: 't1', text: 'x' }, { op: 'link', from: 't2', to: 't4' }], ids), { changed: 0, deleted: 0 }, 'adding asks nothing');
   assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'New name' }], ids, ['Plan']), { changed: 0, deleted: 0 }, 'naming a centre that still has a placeholder name');
   assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'New name' }], ids, ['Central topic']), { changed: 1, deleted: 0 }, 'a centre somebody named');
-  assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'New', color: '#ff0000' }], ids, ['Plan']), { changed: 1, deleted: 0 });
+  // a model asked to build a map names the centre and often styles it in the same breath: still no question
+  assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'Sushi restaurant', color: '#ff0000', shape: 'cloud', icons: ['🍣'] }], ids, ['Plan']), { changed: 0, deleted: 0 });
+  assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', color: '#ff0000' }], ids, ['Plan']), { changed: 0, deleted: 0 }, 'styling a centre nobody named yet');
+  assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't1', text: 'New', color: '#ff0000' }], ids, ['Central topic']), { changed: 1, deleted: 0 }, 'a centre somebody named is asked about, whatever changes');
+  assert.deepEqual(aiChanges(m, [{ op: 'update', id: 't2', text: 'x' }], ids, ['Research']), { changed: 1, deleted: 0 }, 'only the centre has a placeholder name');
 });

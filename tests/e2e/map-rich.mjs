@@ -501,7 +501,7 @@ assert.deepEqual(await ev(`(() => { const b = document.querySelector('#map-ai-bt
 await ev(`document.querySelector('#map-ai-btn').click()`); await sleep(600);
 assert.deepEqual(await aiBox(), { open: true, llm: 'Usando Personalizado (compatível com OpenAI) · fake-1', hint: 'Os textos dos tópicos', busy: false, error: '' }, 'the request shows the selected LLM and what a map sends');
 fake.says(JSON.stringify({ operations: [
-  { op: 'update', id: 't1', text: 'Lançamento' },
+  { op: 'update', id: 't1', text: 'Lançamento', shape: 'rounded', icons: ['🎯'] },
   { op: 'add', parent: 't1', text: 'Riscos', name: 'n1', color: '#e5383b', shape: 'cloud', icons: ['⚠️', '🦄'] },
   { op: 'add', parent: 'n1', text: 'Orçamento' },
   { op: 'add', parent: 't3', text: 'Cinco usuários\u202e' },
