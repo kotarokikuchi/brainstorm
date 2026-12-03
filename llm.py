@@ -1,12 +1,13 @@
 """One request to the LLM chosen in the settings: instructions and a text in, a text out. Standard library only."""
 import http.client
+import ipaddress
 import json
 import re
 import secrets
 import unicodedata
 import urllib.error
 import urllib.request
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 TIMEOUT = 300  # seconds: a long document can take minutes to come back
 MAX_TOKENS = 16000  # Anthropic asks for a ceiling; enough for a long skill and still inside one plain HTTP answer
@@ -113,6 +114,26 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
 _open = urllib.request.build_opener(_NoRedirect).open
 
 
+LOCAL_NAMES = (".localhost", ".local", ".internal", ".lan", ".home.arpa")
+
+
+def address_ok(url):
+    """Where a key may travel: https anywhere; plain http, which anyone on the way can read, only to this machine
+    or to a private network (a model served at home, or by the host of the container)."""
+    parts = urlsplit(url)
+    try:
+        host, _ = (parts.hostname or "").lower(), parts.port  # a port that is not a number raises here
+    except ValueError:
+        return False
+    if parts.scheme != "http":
+        return parts.scheme == "https" and bool(host)
+    try:
+        ip = ipaddress.ip_address(host)
+        return ip.is_loopback or ip.is_private
+    except ValueError:  # a name: one label (localhost, a container), or one that only resolves inside a network
+        return bool(host) and ("." not in host or host.endswith(LOCAL_NAMES))
+
+
 def model_of(pid, cfg):
     return cfg.get("model") or DEFAULT_MODELS.get(pid, "")
 
@@ -133,6 +154,8 @@ def build(pid, cfg, system, user):
     base = OPENAI_BASE.get(pid) or cfg.get("baseUrl", "").rstrip("/")
     if not base:
         raise LLMError("provider", "the custom provider has no base URL")
+    if not address_ok(base):  # an address saved before this rule existed
+        raise LLMError("provider", "plain http is only accepted for local addresses: use https")
     return (base + "/chat/completions", {"Authorization": f"Bearer {cfg['key']}"},
             {"model": model, "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
 

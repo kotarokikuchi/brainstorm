@@ -468,6 +468,7 @@ export default {
   'settings.saved': 'Saved.',
   'settings.remove': 'Remove',
   'settings.error': 'Error: {detail}',
+  'settings.keyRequired': 'Type the key again: it was saved for the previous address and is not sent to a new one.',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': 'A backup or restore is already running.',
   'settings.backup.title': 'Object Storage backup',
   'settings.backup.hint': 'Automatic backup to Wasabi (or another S3-compatible storage): maps, boards, skills and attachments in a single .tar.gz file. API keys and storage keys are not included.',

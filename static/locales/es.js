@@ -468,6 +468,7 @@ export default {
   'settings.saved': 'Guardado.',
   'settings.remove': 'Quitar',
   'settings.error': 'Error: {detail}',
+  'settings.keyRequired': 'Escribe la clave de nuevo: se guardó para la dirección anterior y no se envía a una dirección nueva.',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': 'Ya hay una copia de seguridad o una restauración en curso.',
   'settings.backup.title': 'Copia de seguridad en Object Storage',
   'settings.backup.hint': 'Copia de seguridad automática en Wasabi (u otro almacenamiento compatible con S3): mapas, pizarras, skills y adjuntos en un único archivo .tar.gz. Las claves de API y las del almacenamiento no se incluyen.',

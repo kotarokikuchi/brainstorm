@@ -468,6 +468,7 @@ export default {
   'settings.saved': 'Salvo.',
   'settings.remove': 'Remover',
   'settings.error': 'Erro: {detail}',
+  'settings.keyRequired': 'Digite a chave de novo: ela foi salva para o endereço anterior e não é enviada a um endereço novo.',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': 'Já há um backup ou uma restauração em andamento.',
   'settings.backup.title': 'Backup no Object Storage',
   'settings.backup.hint': 'Backup automático para o Wasabi (ou outro S3 compatível): mapas, quadros, skills e anexos num único arquivo .tar.gz. As chaves de API e as do storage não vão no backup.',

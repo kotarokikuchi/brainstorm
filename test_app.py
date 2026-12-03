@@ -6,6 +6,7 @@ import json
 import os
 import socket
 import sqlite3
+import stat
 import tempfile
 import threading
 import time
@@ -156,6 +157,43 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.upload("../x", "a.png", b"x")[0], 400)
         self.assertEqual(self.req("GET", "/api/maps/abc/files/..%2F..%2Fapp.py")[0], 400)
         self.assertEqual(self.req("GET", "/api/maps/abc/files/" + "0" * 32 + ".png")[0], 404)
+
+    def test_upload_cut_short_is_not_stored(self):
+        self.make_map()
+        # ten bytes announced, five sent, and the client stops: no answer, and half a file is not kept as a whole one
+        with socket.create_connection(("127.0.0.1", self.server.server_address[1]), timeout=5) as s:
+            s.sendall(b"POST /api/maps/abc/files HTTP/1.1\r\nHost: 127.0.0.1\r\nX-Filename: a.bin\r\nContent-Length: 10\r\n\r\n12345")
+            s.shutdown(socket.SHUT_WR)
+            answer = b""
+            while chunk := s.recv(65536):
+                answer += chunk
+        self.assertEqual(answer, b"")
+        folder = self.server.store.files("abc")
+        self.assertEqual(list(folder.iterdir()) if folder.exists() else [], [])
+        self.assertEqual(self.upload("abc", "a.bin", b"1234567890")[0], 201, "a whole upload still gets in")
+
+    def test_post_to_a_document_is_404(self):
+        self.make_map()
+        self.assertEqual(self.req("POST", "/api/maps/abc", {})[0], 404)
+        self.assertEqual(self.req("POST", "/api/maps/nope", {})[0], 404)
+
+    def test_nul_in_the_address_is_400(self):
+        for path in ("/%00", "/app.js%00.png", "/locales/en.js%00"):
+            self.assertEqual(self.req("GET", path)[0], 400, path)
+        self.assertEqual(self.raw_get("/app.js")[0], 200)
+
+    @unittest.skipIf(os.name == "nt", "POSIX file modes")
+    def test_the_data_folder_is_for_its_owner_only(self):
+        # documents, LLM keys and the storage secret are in the database: other accounts of the machine do not read it
+        folder = self.data / "open"
+        folder.mkdir(mode=0o755)
+        Store(folder / "brainstorm.db", folder / "attachments")  # as an older version left it: readable by all
+        os.chmod(folder / "brainstorm.db", 0o644)
+        server = make_server(folder, 0)
+        server.server_close()
+        mode = lambda p: stat.S_IMODE(p.stat().st_mode)
+        self.assertEqual(mode(folder), 0o700)
+        self.assertEqual([mode(p) for p in folder.glob("brainstorm.db*")], [0o600] * len(list(folder.glob("brainstorm.db*"))))
 
     def test_upload_too_large_is_413(self):
         self.make_map()
@@ -507,11 +545,38 @@ class ApiTest(unittest.TestCase):
         for body in ({"key": ""}, {"key": "x" * 501}, {"key": 5}, {"key": "a\nb"}, {"model": "m" * 201},
                      {"baseUrl": "ftp://x"}, {"baseUrl": "javascript:alert(1)"}, {"baseUrl": "http://" + "x" * 500}, []):
             self.assertEqual(self.req("PUT", "/api/settings/llm/custom", body)[0], 400, body)
+        # plain http carries the key in the clear: only to this machine or to a private network
+        for url in ("http://example.com/v1", "http://8.8.8.8/v1", "http://localhost@example.com/v1", "http://api.example.com:11434", "http://x:port/v1"):
+            self.assertEqual(self.req("PUT", "/api/settings/llm/custom", {"baseUrl": url})[0], 400, url)
+        for url in ("https://example.com/v1", "http://192.168.1.10:11434/v1", "http://host.docker.internal:11434/v1", "http://ollama:11434/v1",
+                    "http://127.0.0.1:8080/v1", "http://[::1]:8080/v1", "http://mac.local/v1"):
+            self.assertEqual(self.req("PUT", "/api/settings/llm/custom", {"baseUrl": url})[0], 200, url)
+        self.req("PUT", "/api/settings/llm/custom", {"baseUrl": ""})
         self.assertEqual(self.req("PUT", "/api/settings/llm/nope", {"key": "k"})[0], 404)
         self.assertEqual(self.req("DELETE", "/api/settings/llm/nope")[0], 404)
         self.assertEqual(self.req("PUT", "/api/settings/llm/custom", {"key": "k" * 20, "baseUrl": "http://localhost:11434/v1"})[1]["baseUrl"],
                          "http://localhost:11434/v1")
         self.assertEqual(self.req("PUT", "/api/settings/llm/openai", {"key": "short"})[1]["keyHint"], "…", "a short key does not show its tail")
+
+    def test_a_new_llm_address_needs_the_key_again(self):
+        # the saved key was typed for one address: whoever changes the address alone does not get the key sent there
+        put = lambda body: self.req("PUT", "/api/settings/llm/custom", body)
+        key = "sk-custom-segredo-1234"
+        stored = lambda: self.server.store.setting("llm")["providers"]["custom"]
+        self.assertEqual(put({"key": key, "model": "m", "baseUrl": "https://real.example/v1"})[0], 200)
+        for url in ("https://evil.example/v1", "https://real.example:8443/v1", "http://localhost:11434/v1", "https://real.example.evil.example/v1"):
+            self.assertEqual(put({"baseUrl": url}), (400, {"error": "key-required"}), url)
+            self.assertEqual(put({"baseUrl": url, "model": "m2"}), (400, {"error": "key-required"}), url)
+        self.assertEqual(stored(), {"key": key, "model": "m", "baseUrl": "https://real.example/v1"}, "nothing was saved")
+        # the same address (another path, the model): the key stays
+        self.assertEqual(put({"baseUrl": "https://REAL.example/v2/", "model": "m2"})[0], 200)
+        self.assertEqual(stored()["key"], key)
+        # a new address with its own key
+        self.assertEqual(put({"baseUrl": "https://other.example/v1", "key": "sk-other-key-5678"})[1]["keyHint"], "…5678")
+        # no address at all sends the key nowhere; the next address needs the key like any other
+        self.assertEqual(put({"baseUrl": ""})[0], 200)
+        self.assertEqual(put({"baseUrl": "https://evil.example/v1"})[0], 400)
+        self.assertEqual(stored()["baseUrl"], "")
 
     # ---- Settings: backup ----
     BACKUP = {"endpoint": "https://s3.eu-central-2.wasabisys.com", "region": "eu-central-2", "bucket": "meu-bucket",
@@ -531,6 +596,17 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.server.backup.config()["secretKey"], "segredo-do-storage-x9Z1")
         self.assertEqual(self.req("PUT", "/api/settings/backup", {**self.BACKUP, "endpoint": "http://s3.wasabisys.com"})[0], 400, "https only")
         self.assertEqual(self.req("PUT", "/api/settings/backup", raw=b"nope")[0], 400)
+
+    def test_a_new_backup_endpoint_needs_the_secret_again(self):
+        # the next backup would take every document to the new address, signed with the secret typed for the old one
+        self.assertEqual(self.req("PUT", "/api/settings/backup", self.BACKUP)[0], 200)
+        keep = {k: v for k, v in self.BACKUP.items() if k != "secretKey"}
+        for endpoint in ("https://s3.evil.example", "https://s3.eu-central-2.wasabisys.com:8443", "https://s3.eu-central-2.wasabisys.com.evil.example"):
+            self.assertEqual(self.req("PUT", "/api/settings/backup", {**keep, "endpoint": endpoint}), (400, {"error": "key-required"}), endpoint)
+        self.assertEqual(self.server.backup.config()["endpoint"], self.BACKUP["endpoint"], "nothing was saved")
+        self.assertEqual(self.req("PUT", "/api/settings/backup", {**keep, "bucket": "outro-bucket", "endpoint": self.BACKUP["endpoint"] + "/"})[0], 200)
+        status, view = self.req("PUT", "/api/settings/backup", {**keep, "endpoint": "https://s3.other.example", "secretKey": "outro-segredo-7Q2w"})
+        self.assertEqual((status, view["endpoint"], view["secretHint"]), (200, "https://s3.other.example", "…7Q2w"))
 
     def test_backup_without_storage_is_400(self):
         self.assertEqual(self.req("POST", "/api/backup/run")[0], 400)
@@ -895,6 +971,42 @@ class AuthTest(unittest.TestCase):
             conn.close()
         self.assertEqual(codes, [401] * 10 + [429])
         self.assertEqual(self.server.login_fails.__class__, list, "single count: it does not grow with the addresses")
+
+    def cookies_of_login(self, cookie=None, password="s3gredo ç"):
+        # (status, {cookie name: "name=value"}): every Set-Cookie of the answer, which a dict of headers does not keep
+        conn = http.client.HTTPConnection("127.0.0.1", self.server.server_address[1])
+        conn.request("POST", "/api/login", json.dumps({"user": "ana", "password": password}), {"Cookie": cookie} if cookie else {})
+        r = conn.getresponse()
+        r.read()
+        conn.close()
+        return r.status, {c.split("=")[0]: c.split(";")[0] for c in r.headers.get_all("Set-Cookie") or []}
+
+    def test_a_known_browser_is_not_locked_out_by_others(self):
+        status, cookies = self.cookies_of_login()
+        self.assertEqual((status, sorted(cookies)), (200, ["brainstorm_device", "brainstorm_session"]))
+        device = cookies["brainstorm_device"]
+        self.assertEqual(self.call("GET", "/api/maps", cookie=device)[0], 401, "the device cookie opens nothing")
+        for _ in range(10):
+            self.login(password="errada")
+        self.assertEqual(self.login()[0], 429, "a browser never seen before waits")
+        self.assertEqual(self.cookies_of_login("brainstorm_device=inventado")[0], 429, "an invented device is nobody")
+        status, cookies = self.cookies_of_login(device)
+        self.assertEqual((status, sorted(cookies)), (200, ["brainstorm_session"]), "the known browser gets in, and keeps its device")
+        self.assertEqual(self.call("GET", "/api/maps", cookie=cookies["brainstorm_session"])[0], 200)
+        self.assertEqual(self.login()[0], 429, "and that did not unlock the others")
+        # the device has the same limit of its own: it is not a way to guess faster
+        codes = [self.cookies_of_login(device, "errada")[0] for _ in range(11)]
+        self.assertEqual(codes, [401] * 10 + [429])
+        self.assertEqual(self.cookies_of_login(device)[0], 429)
+
+    def test_changing_the_password_forgets_the_known_browsers(self):
+        device = self.cookies_of_login()[1]["brainstorm_device"].split("=")[1]
+        self.assertTrue(self.server.store.device_ok(device))
+        self.assertFalse(self.server.store.session_ok(device), "a device is not a session")
+        self.stop()
+        self.server = make_server(self.data, 0, auth=("ana", "senha nova"))
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        self.assertFalse(self.server.store.device_ok(device))
 
     def test_other_malformed_cookies_do_not_log_out(self):
         c = self.cookie()

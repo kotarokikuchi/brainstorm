@@ -468,6 +468,7 @@ export default {
   'settings.saved': '已保存。',
   'settings.remove': '移除',
   'settings.error': '错误：{detail}',
+  'settings.keyRequired': '请重新输入密钥：它是为之前的地址保存的，不会发送到新地址。',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': '已有备份或恢复正在进行。',
   'settings.backup.title': 'Object Storage 备份',
   'settings.backup.hint': '自动备份到 Wasabi（或其他兼容 S3 的存储）：导图、白板、技能和附件打包为一个 .tar.gz 文件。API 密钥和存储密钥不包含在内。',

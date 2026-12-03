@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS history (
 );
 CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS sessions (
-    token_hash TEXT PRIMARY KEY,       -- sha256 of the cookie (the cookie itself is never stored)
+    token_hash TEXT PRIMARY KEY,       -- sha256 of the cookie (the cookie itself is never stored); "device:" + sha256 = a known device
     expires    REAL NOT NULL
 );
 -- settings holding secrets (LLM keys, backup storage): never included in the backup
@@ -348,6 +348,20 @@ class Store:
     def session_ok(self, token):
         with self._db() as db:
             row = db.execute("SELECT expires FROM sessions WHERE token_hash = ?", (self._hash(token),)).fetchone()
+        return bool(row) and row["expires"] > time.time()
+
+    # known devices: browsers that have logged in before (their login attempts are counted apart). They share the
+    # table of the sessions, under a prefix no session hash can have, so they also end when the password changes
+    # and stay out of the backup
+    def create_device(self, ttl):
+        token = secrets.token_urlsafe(32)
+        with self._db() as db:
+            db.execute("INSERT INTO sessions VALUES (?, ?)", ("device:" + self._hash(token), time.time() + ttl))
+        return token
+
+    def device_ok(self, token):
+        with self._db() as db:
+            row = db.execute("SELECT expires FROM sessions WHERE token_hash = ?", ("device:" + self._hash(token),)).fetchone()
         return bool(row) and row["expires"] > time.time()
 
     def reset_sessions_if_auth_changed(self, user, password):

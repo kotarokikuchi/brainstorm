@@ -21,7 +21,9 @@ async function call(method, path, body) {
     return { ok: false, status: 0, data: null };  // network down: never rejects
   }
 }
-const errorText = (r) => (r.status === 409 ? t('settings.busy') : t('settings.error', { detail: r.data?.error ?? (r.status ? `HTTP ${r.status}` : 'network error') }));
+// key-required: the address changed and the saved key was not typed again (it is never sent to a new address)
+const errorText = (r) => (r.status === 409 ? t('settings.busy') : r.data?.error === 'key-required' ? t('settings.keyRequired')
+  : t('settings.error', { detail: r.data?.error ?? (r.status ? `HTTP ${r.status}` : 'network error') }));
 function say(el, text, error = false) {
   el.textContent = text;
   el.classList.toggle('error', error);
@@ -156,7 +158,7 @@ $('#backup-form').addEventListener('submit', async (e) => {
     keep: Number($('#backup-keep').value), enabled: $('#backup-enabled').checked, ...(secret ? { secretKey: secret } : {}),
   };
   const r = await call('PUT', '/api/settings/backup', body);
-  if (!r.ok) { say($('#backup-msg'), r.status === 400 ? t('settings.backup.invalid') : errorText(r), true); return; }
+  if (!r.ok) { say($('#backup-msg'), r.status === 400 && r.data?.error !== 'key-required' ? t('settings.backup.invalid') : errorText(r), true); return; }
   showBackup(r.data);
   say($('#backup-msg'), t('settings.backup.saved'));
   loadList();

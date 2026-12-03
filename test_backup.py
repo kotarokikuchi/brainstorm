@@ -410,7 +410,7 @@ class BackupTest(unittest.TestCase):
                 tar.addfile(info, io.BytesIO(data) if data else None)
         self.fake.objects["bs/" + name] = (buf.getvalue(), "2020-01-01T00:00:00.000Z")
 
-    def valid_db(self, schema="1", docs=()):
+    def valid_db(self, schema="1", docs=(), folders=None, history=()):
         path = self.tmp / f"src-{schema}-{len(docs)}.db"
         path.unlink(missing_ok=True)
         Store(path, self.tmp / "x")
@@ -418,6 +418,10 @@ class BackupTest(unittest.TestCase):
             db.execute("UPDATE meta SET value = ? WHERE key = 'schema'", (schema,))
             for doc_id, body in docs:
                 db.execute("INSERT INTO docs VALUES (?, 'map', 't', 1, 0, NULL, ?)", (doc_id, body))
+            if folders is not None:
+                db.execute("INSERT INTO meta VALUES ('folders', ?)", (folders,))
+            for doc_id, body in history:
+                db.execute("INSERT INTO history (doc_id, version, saved, body) VALUES (?, 1, 0, ?)", (doc_id, body))
         return path.read_bytes()
 
     def test_bad_archives_are_refused_and_nothing_changes(self):
@@ -438,6 +442,15 @@ class BackupTest(unittest.TestCase):
             "bad doc id": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(docs=[("../settings", json.dumps({**doc("x"), "version": 1}))]))],
             "bad doc body": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(docs=[("ok", '{"version": 1, "root": 5}')]))],
             "doc body not json": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(docs=[("ok", "{")]))],
+            "folders with a loop": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(
+                folders='{"version": 1, "folders": [{"id": "a", "name": "A", "parent": "a"}], "place": {}}'))],
+            "document in a folder that does not exist": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(
+                folders='{"version": 1, "folders": [], "place": {"ok": "gone"}}'))],
+            "folders that are not a tree": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(folders="[1, 2]"))],
+            "folders not json": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(folders="{"))],
+            "history under a bad id": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(history=[("../x", json.dumps(doc("x")))]))],
+            "history that is not an object": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(history=[("ok", "[1]")]))],
+            "history not json": [(tarfile.TarInfo("brainstorm.db"), self.valid_db(history=[("ok", "{")]))],
         }
         for i, (label, members) in enumerate(cases.items()):
             name = f"brainstorm-2020-01-01-{i:06d}.tar.gz"

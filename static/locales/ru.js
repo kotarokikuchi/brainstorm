@@ -468,6 +468,7 @@ export default {
   'settings.saved': 'Сохранено.',
   'settings.remove': 'Удалить',
   'settings.error': 'Ошибка: {detail}',
+  'settings.keyRequired': 'Введите ключ ещё раз: он был сохранён для прежнего адреса и не отправляется на новый.',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': 'Резервное копирование или восстановление уже выполняется.',
   'settings.backup.title': 'Резервное копирование в Object Storage',
   'settings.backup.hint': 'Автоматическое резервное копирование в Wasabi (или другое S3-совместимое хранилище): карты, доски, навыки и вложения в одном файле .tar.gz. API-ключи и ключи хранилища в копию не входят.',

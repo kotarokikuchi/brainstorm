@@ -1,5 +1,6 @@
 # Brainstorm: only Python's standard library, no dependencies to install
-FROM python:3.13-slim
+# pinned by digest: the image only changes when this line does (Dependabot proposes the update)
+FROM python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
 
 ENV BRAINSTORM_HOST=0.0.0.0 \
     BRAINSTORM_DATA=/data \
