@@ -5,7 +5,7 @@ export default {
   // ---- Common (same text in several places) ----
   'common.undo': '元に戻す (Ctrl+Z)',  // button tooltip
   'common.redo': 'やり直す (Ctrl+Shift+Z)',  // button tooltip
-  'footer.rights': 'Kikuchi Software - 全著作権所有 - 2026',  // foot of the list, the settings and the login page
+  'footer.rights': 'Kikuchi Software - MIT ライセンス - 2026',  // foot of the list, the settings and the login page
   'common.close': '閉じる',  // tooltip of the × button
   'common.save': '保存',  // button
   'common.delete': '削除',  // button (folder, document, topic, board element)

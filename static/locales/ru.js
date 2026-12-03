@@ -5,7 +5,7 @@ export default {
   // ---- Common (same text in several places) ----
   'common.undo': 'Отменить (Ctrl+Z)',  // button tooltip
   'common.redo': 'Повторить (Ctrl+Shift+Z)',  // button tooltip
-  'footer.rights': 'Kikuchi Software - все права защищены - 2026',  // foot of the list, the settings and the login page
+  'footer.rights': 'Kikuchi Software - лицензия MIT - 2026',  // foot of the list, the settings and the login page
   'common.close': 'Закрыть',  // tooltip of the × button
   'common.save': 'Сохранить',  // button
   'common.delete': 'Удалить',  // button (folder, document, topic, board element)

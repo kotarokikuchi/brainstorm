@@ -9,7 +9,7 @@ assert.equal(await ev(`location.pathname`), '/login.html', 'without a login, goe
 if (await ev(`navigator.language`) !== 'pt-BR') { await ev(`localStorage.setItem('brainstorm:lang', 'pt-BR')`); await cmd('Page.navigate', { url: BASE + '/login.html' }); await sleep(1200); }
 assert.deepEqual(await ev(`[document.documentElement.lang, document.querySelector('#lang').value, document.querySelector('#lang').options.length, document.title]`),
   ['pt-BR', 'pt-BR', 9, 'Entrar · Brainstorm'], 'login page loads the texts and the language selector without a session');
-assert.equal(await ev(`document.querySelector('.page-footer').textContent`), 'Kikuchi Software - todos os direitos reservados - 2026', 'the login page shows the footer');
+assert.equal(await ev(`document.querySelector('.page-footer').textContent`), 'Kikuchi Software - licença MIT - 2026', 'the login page shows the footer');
 const submitLogin = (u, p) => ev(`(() => { document.querySelector('#login-user').value = '${u}'; document.querySelector('#login-password').value = '${p}'; document.querySelector('#login-form').requestSubmit(); })()`);
 await submitLogin('e2e', 'errada'); await sleep(1600);
 assert.equal(await ev(`document.querySelector('#login-error').hidden ? '' : document.querySelector('#login-error').textContent`), 'Usuário ou senha incorretos.', 'wrong password warns');

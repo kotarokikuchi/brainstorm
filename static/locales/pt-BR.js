@@ -5,7 +5,7 @@ export default {
   // ---- Common (same text in several places) ----
   'common.undo': 'Desfazer (Ctrl+Z)',  // button tooltip
   'common.redo': 'Refazer (Ctrl+Shift+Z)',  // button tooltip
-  'footer.rights': 'Kikuchi Software - todos os direitos reservados - 2026',  // foot of the list, the settings and the login page
+  'footer.rights': 'Kikuchi Software - licença MIT - 2026',  // foot of the list, the settings and the login page
   'common.close': 'Fechar',  // tooltip of the × button
   'common.save': 'Salvar',  // button
   'common.delete': 'Apagar',  // button (folder, document, topic, board element)

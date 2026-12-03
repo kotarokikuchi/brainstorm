@@ -6,7 +6,7 @@ await login();
 
 // foot of the page: room under the last item, and whose software this is
 assert.deepEqual(await ev(`(() => { const f = document.querySelector('#list-view .page-footer'), c = getComputedStyle(f); return [f.textContent, c.paddingTop, c.paddingBottom, f.getBoundingClientRect().top >= document.querySelector('#maps').getBoundingClientRect().bottom]; })()`),
-  ['Kikuchi Software - todos os direitos reservados - 2026', '48px', '32px', true], 'the list ends with spacing and the footer');
+  ['Kikuchi Software - licença MIT - 2026', '48px', '32px', true], 'the list ends with spacing and the footer');
 
 // folders: create, enter, subfolder, a new document is created in the folder, going back lands in the folder, rename, delete (contents move up)
 const tree = async () => (await fetch(BASE + '/api/folders')).json();

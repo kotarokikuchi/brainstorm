@@ -6,7 +6,7 @@ export default {
   // ---- Common (same text in several places) ----
   'common.undo': 'Mboguevi (Ctrl+Z)',  // button tooltip
   'common.redo': 'Japojey (Ctrl+Shift+Z)',  // button tooltip
-  'footer.rights': 'Kikuchi Software - opaite derécho oñeñongatu - 2026',  // foot of the list, the settings and the login page
+  'footer.rights': 'Kikuchi Software - licencia MIT - 2026',  // foot of the list, the settings and the login page
   'common.close': 'Mboty',  // tooltip of the × button
   'common.save': 'Ñongatu',  // button
   'common.delete': 'Mboguete',  // button (folder, document, topic, board element)
