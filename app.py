@@ -10,6 +10,7 @@ import sys
 import threading
 import time
 import uuid
+from contextlib import suppress
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -35,6 +36,11 @@ FILE_RE = re.compile(r"[a-f0-9]{32}(\.[a-z0-9]{1,10})?")
 SESSION_COOKIE = "brainstorm_session"
 SESSION_RE = re.compile(rf"(?:^|;)\s*{SESSION_COOKIE}=([A-Za-z0-9_-]+)\s*(?:;|$)")
 SESSION_TTL = 30 * 86400
+# a browser that has logged in before keeps this cookie: its attempts are counted apart, so wrong passwords typed
+# by somebody else do not lock it out. It opens nothing by itself
+DEVICE_COOKIE = "brainstorm_device"
+DEVICE_RE = re.compile(rf"(?:^|;)\s*{DEVICE_COOKIE}=([A-Za-z0-9_-]+)\s*(?:;|$)")
+DEVICE_TTL = 365 * 86400
 PUBLIC = {"/login.html", "/login.js", "/style.css", "/i18n.js", "/favicon.svg"}  # plus /fonts/ and /locales/ (look and texts of the login page)
 PUBLIC_DIRS = ("/fonts/", "/locales/")
 # the one from .env.example (and the one it shipped with before v1.7.2): the app refuses to start with them
@@ -67,14 +73,21 @@ class Handler(SimpleHTTPRequestHandler):
         super().end_headers()
 
     def do_GET(self):
-        if self._foreign_host() or self._gate("GET") or self._api("GET"):
+        if self._foreign_host() or self._bad_path() or self._gate("GET") or self._api("GET"):
             return
         super().do_GET()
 
     def do_HEAD(self):
-        if self._foreign_host() or self._gate("HEAD"):
+        if self._foreign_host() or self._bad_path() or self._gate("HEAD"):
             return
         super().do_HEAD()
+
+    def _bad_path(self):
+        # a NUL in the address is no file: answered here, before the file system raises on it
+        if "\0" not in unquote(self.path):
+            return False
+        self._send(400, {"error": "invalid path"})
+        return True
 
     def list_directory(self, path):
         self.send_error(404)  # no directory listing
@@ -133,11 +146,19 @@ class Handler(SimpleHTTPRequestHandler):
         now = time.time()
         # the attempt is reserved (counted as a failure) before checking the password, under the same lock as
         # the check: simultaneous attempts cannot get past the limit; a correct login resets the count. A single
-        # global count (the app has one user): per address, a local process could switch 127.x.y.z on every attempt
+        # global count (the app has one user): per address, a local process could switch 127.x.y.z on every attempt.
+        # The exception is a browser that has logged in before (device cookie): it has a count of its own, with
+        # the same limit, so somebody else's wrong passwords cannot keep the owner out
+        m = DEVICE_RE.search(self.headers.get("Cookie") or "")
+        device = m[1] if m and self.server.store.device_ok(m[1]) else None
         with self.server.login_lock:
-            fails = [t for t in self.server.login_fails if now - t < LOGIN_WINDOW]
+            fails = [t for t in (self.server.device_fails.get(device, []) if device else self.server.login_fails) if now - t < LOGIN_WINDOW]
             locked = len(fails) >= LOGIN_MAX_FAILS
-            self.server.login_fails = fails if locked else fails + [now]
+            fails = fails if locked else fails + [now]
+            if device:
+                self.server.device_fails[device] = fails
+            else:
+                self.server.login_fails = fails
         if locked:
             self._send(429, {"error": "too many attempts"}, {"Retry-After": str(int(LOGIN_WINDOW - (now - fails[0])) + 1)})
             return
@@ -157,10 +178,16 @@ class Handler(SimpleHTTPRequestHandler):
             self._send(401, {"error": "invalid credentials"})
             return
         with self.server.login_lock:
-            self.server.login_fails = []
+            if device:
+                self.server.device_fails.pop(device, None)
+            else:
+                self.server.login_fails = []
         token = self.server.store.create_session(SESSION_TTL)
         # HttpOnly: JavaScript cannot read it; SameSite=Strict: other sites do not send the cookie
-        self._send(200, {"ok": True}, {"Set-Cookie": f"{SESSION_COOKIE}={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={SESSION_TTL}"})
+        cookies = [f"{SESSION_COOKIE}={token}; Path=/; HttpOnly; SameSite=Strict; Max-Age={SESSION_TTL}"]
+        if not device:  # first login of this browser: from now on it is a known device
+            cookies.append(f"{DEVICE_COOKIE}={self.server.store.create_device(DEVICE_TTL)}; Path=/; HttpOnly; SameSite=Strict; Max-Age={DEVICE_TTL}")
+        self._send(200, {"ok": True}, {"Set-Cookie": cookies})
 
     def _logout(self):
         token = self._token()
@@ -251,6 +278,8 @@ class Handler(SimpleHTTPRequestHandler):
             self._send(*((204, None) if store.delete(map_id) else (404, {"error": "not found"})))
         elif method == "PUT":
             self._put(map_id)
+        else:
+            self._send(404, {"error": "not found"})
         return True
 
     def _put(self, map_id):
@@ -355,8 +384,12 @@ class Handler(SimpleHTTPRequestHandler):
             if not re.fullmatch(r"\.[a-z0-9]{1,10}", ext):
                 ext = ""
             file_id = uuid.uuid4().hex + ext
+            data = self.rfile.read(length)
+            if len(data) != length:  # the client went away halfway: half a file is not stored, and nobody waits for an answer
+                self.close_connection = True
+                return
             folder.mkdir(parents=True, exist_ok=True)
-            (folder / file_id).write_bytes(self.rfile.read(length))
+            (folder / file_id).write_bytes(data)
             kind = INLINE.get(ext) or mimetypes.guess_type(name)[0] or "application/octet-stream"
             self._send(201, {"id": file_id, "name": name, "size": length, "type": kind})
             return
@@ -462,6 +495,12 @@ class Handler(SimpleHTTPRequestHandler):
                 self._send(400, {"error": "invalid backup settings"})
                 return
             with self.server.settings_lock:
+                current = backup.config()
+                # the stored secret belongs to the address it was typed for: a new one has to bring its own,
+                # or the next backup would take every document to wherever the address now points
+                if "secretKey" not in cfg and current["secretKey"] and cfg["endpoint"] and origin(cfg["endpoint"]) != origin(current["endpoint"]):
+                    self._send(400, {"error": "key-required"})
+                    return
                 backup.save_config(cfg)
         self._send(200, backup.view())
 
@@ -507,6 +546,11 @@ class Handler(SimpleHTTPRequestHandler):
                     llm.pop("default")
             else:
                 current = llm["providers"].setdefault(pid, {})
+                # the stored key belongs to the address it was typed for: sent to a new one, it would be handed over
+                if body.get("baseUrl", "").strip() and "key" not in body and current.get("key") \
+                        and origin(body["baseUrl"].strip()) != origin(current.get("baseUrl", "")):
+                    self._send(400, {"error": "key-required"})
+                    return
                 current.update({k: v.strip() for k, v in body.items() if k in ("key", "model", "baseUrl")})
                 if body.get("default"):
                     if not current.get("key"):
@@ -574,7 +618,8 @@ class Handler(SimpleHTTPRequestHandler):
         data = b"" if payload is None else json.dumps(payload, ensure_ascii=False).encode()
         self.send_response(status)
         for k, v in (headers or {}).items():
-            self.send_header(k, v)
+            for one in v if isinstance(v, list) else [v]:
+                self.send_header(k, one)
         if payload is not None:
             self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(data)))
@@ -590,7 +635,14 @@ def valid_llm(body):
             and ("model" not in body or text_ok(body["model"], 200))
             and ("default" not in body or body["default"] is True)  # the default only changes by choosing another one
             and ("baseUrl" not in body or (text_ok(body["baseUrl"], 500)
-                                           and (body["baseUrl"] == "" or re.match(r"https?://[^\s/]", body["baseUrl"])))))
+                                           and (body["baseUrl"].strip() == "" or (re.match(r"https?://[^\s/]", body["baseUrl"].strip())
+                                                                                  and llm.address_ok(body["baseUrl"].strip()))))))
+
+
+def origin(url):
+    # scheme, host and port of an address: what decides where a key travels to
+    parts = urlsplit(url)
+    return parts.scheme.lower(), parts.netloc.lower()
 
 
 def llm_view(pid, p, default=None):
@@ -603,6 +655,13 @@ def make_server(data_dir: Path, port: int, host: str = "127.0.0.1", files_dir: P
     # database in <data>/brainstorm.db; attachments in <data>/attachments (or files_dir)
     data_dir.mkdir(parents=True, exist_ok=True)
     store = Store(data_dir / "brainstorm.db", files_dir or data_dir / "attachments")
+    # documents, keys and the storage secret are in there: only the owner of the folder reads it (SQLite gives
+    # the -wal and -shm files the mode of the database). An attachments folder chosen elsewhere is left as it is
+    with suppress(OSError):
+        os.chmod(data_dir, 0o700)
+    for suffix in ("", "-wal", "-shm"):
+        with suppress(OSError):
+            os.chmod(f"{store.db_path}{suffix}", 0o600)
     if migrated := migrate_legacy(store, data_dir):
         print(f"{migrated} documents from the old format imported into the database (backup in {data_dir}/legacy-*)", flush=True)
     server = ThreadingHTTPServer((host, port), partial(Handler, directory=str(ROOT / "static")))
@@ -611,6 +670,7 @@ def make_server(data_dir: Path, port: int, host: str = "127.0.0.1", files_dir: P
     if auth:
         store.reset_sessions_if_auth_changed(*auth)  # user/password changed: everyone has to log in again
     server.login_delay, server.login_fails, server.login_lock = 1.0, [], threading.Lock()
+    server.device_fails = {}  # attempts of each known device (see DEVICE_COOKIE)
     server.settings_lock = threading.Lock()
     server.llm_lock = threading.Lock()
     server.backup = Backup(store)  # the schedule only starts in main() (tests never back up on their own)
@@ -664,6 +724,7 @@ def loopback(host):
 
 
 def main():
+    os.umask(0o077)  # whatever the app creates (database, attachments, temporary copies) is for its owner only
     load_env(ROOT / ".env")
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     # BRAINSTORM_HOST/BRAINSTORM_DATA: in Docker, listens on 0.0.0.0 inside the container and stores in /data

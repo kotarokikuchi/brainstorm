@@ -36,6 +36,20 @@ class FormatTest(unittest.TestCase):
         self.assertEqual(llm.build("custom", {"key": "K", "model": "m", "baseUrl": "http://localhost:11434/v1/"}, "S", "U")[0],
                          "http://localhost:11434/v1/chat/completions")
 
+    def test_plain_http_only_goes_to_local_addresses(self):
+        for url in ("https://example.com/v1", "https://8.8.8.8", "http://localhost:11434/v1", "http://127.0.0.1:8080", "http://[::1]/v1",
+                    "http://192.168.0.7:1234/v1", "http://10.0.0.5/v1", "http://ollama:11434", "http://host.docker.internal:11434/v1",
+                    "http://nas.local/v1", "http://llm.lan/v1", "HTTP://LOCALHOST/v1"):
+            self.assertTrue(llm.address_ok(url), url)
+        for url in ("http://example.com/v1", "http://8.8.8.8/v1", "http://localhost@example.com/v1", "http://localhost.example.com/v1",
+                    "http://example.com:11434", "http://x:port/v1", "http:///v1", "https:///v1", "ftp://localhost/v1", "localhost:11434", ""):
+            self.assertFalse(llm.address_ok(url), url)
+        # an address saved before the rule existed is refused when it is used, with the key still unsent
+        with self.assertRaises(llm.LLMError) as e:
+            llm.build("custom", {"key": "K", "model": "m", "baseUrl": "http://example.com/v1"}, "S", "U")
+        self.assertEqual(e.exception.code, "provider")
+        self.assertIn("https", e.exception.detail)
+
     def test_gemini_request(self):
         url, headers, body = llm.build("gemini", {"key": "G", "model": "gemini/x y"}, "SYS", "USER")
         self.assertEqual(url, "https://generativelanguage.googleapis.com/v1beta/models/gemini%2Fx%20y:generateContent")

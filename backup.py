@@ -19,7 +19,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 from s3 import S3, S3Error
-from store import ID_RE, SCHEMA_VERSION, load_json, migrate, valid_doc
+from store import ID_RE, SCHEMA_VERSION, load_json, migrate, valid_doc, valid_folders
 
 NAME_RE = re.compile(r"brainstorm-\d{4}-\d{2}-\d{2}-\d{6}\.tar\.gz")
 INTERVALS = (6, 12, 24, 168)  # hours
@@ -320,6 +320,15 @@ class Backup:
                 with db:
                     migrate(db)  # old backup: create the missing columns, as when opening the database
                 if not all(doc_ok(*r) for r in db.execute("SELECT id, body FROM docs")):
+                    raise BackupError("invalid archive")
+                # the rule of PUT /api/folders: a tree with a loop, or a document in a folder that does not exist,
+                # is not one the page can draw
+                tree = db.execute("SELECT value FROM meta WHERE key = 'folders'").fetchone()
+                if tree and not valid_folders(load_json(tree[0])):
+                    raise BackupError("invalid archive")
+                # a version of the history is opened by the page as well: at least a JSON object, under a valid id
+                if not all(isinstance(i, str) and ID_RE.fullmatch(i) and isinstance(load_json(b), dict)
+                           for i, b in db.execute("SELECT doc_id, body FROM history")):
                     raise BackupError("invalid archive")
         except sqlite3.DatabaseError:
             raise BackupError("invalid archive") from None
