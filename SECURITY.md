@@ -33,8 +33,8 @@ folder, not encrypted. The app keeps that folder and the database readable by th
 Whoever can read your files as you, or as root, can read them.
 
 **Keys.** The API never returns a key or a secret, only its last characters. A key is sent only to
-the address it was saved for: changing the address of a provider, or the endpoint of the backup,
-asks for the key again. Plain `http://` addresses are accepted only for this machine or a private
+the place it was saved for: changing the address of a provider, or the endpoint or the bucket of
+the backup, asks for the key again. Plain `http://` addresses are accepted only for this machine or a private
 network.
 
 **Backups are not encrypted by the app.** The archive sent to the bucket holds every document and

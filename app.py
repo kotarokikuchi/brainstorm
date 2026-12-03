@@ -496,9 +496,11 @@ class Handler(SimpleHTTPRequestHandler):
                 return
             with self.server.settings_lock:
                 current = backup.config()
-                # the stored secret belongs to the address it was typed for: a new one has to bring its own,
-                # or the next backup would take every document to wherever the address now points
-                if "secretKey" not in cfg and current["secretKey"] and cfg["endpoint"] and origin(cfg["endpoint"]) != origin(current["endpoint"]):
+                # the stored secret belongs to the place it was typed for, address and bucket: a new one has to
+                # bring its own, or the next backup would take every document to wherever the settings now point
+                # (a bucket of somebody else at the same provider is as far away as another address)
+                moved = origin(cfg["endpoint"]) != origin(current["endpoint"]) or cfg["bucket"] != current["bucket"]
+                if "secretKey" not in cfg and current["secretKey"] and cfg["endpoint"] and moved:
                     self._send(400, {"error": "key-required"})
                     return
                 backup.save_config(cfg)
@@ -726,6 +728,8 @@ def loopback(host):
 def main():
     os.umask(0o077)  # whatever the app creates (database, attachments, temporary copies) is for its owner only
     load_env(ROOT / ".env")
+    with suppress(OSError):  # the password is in there: other accounts of the machine do not read it
+        os.chmod(ROOT / ".env", 0o600)
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
     # BRAINSTORM_HOST/BRAINSTORM_DATA: in Docker, listens on 0.0.0.0 inside the container and stores in /data
     # BRAINSTORM_FILES: attachments folder (e.g. an external disk); default <data>/attachments

@@ -115,6 +115,7 @@ _open = urllib.request.build_opener(_NoRedirect).open
 
 
 LOCAL_NAMES = (".localhost", ".local", ".internal", ".lan", ".home.arpa")
+_LABEL = re.compile(r"[a-z]([a-z0-9-]*[a-z0-9])?\Z")  # one label that is a name: "134744072" and "0x08080808" are 8.8.8.8
 
 
 def address_ok(url):
@@ -131,7 +132,7 @@ def address_ok(url):
         ip = ipaddress.ip_address(host)
         return ip.is_loopback or ip.is_private
     except ValueError:  # a name: one label (localhost, a container), or one that only resolves inside a network
-        return bool(host) and ("." not in host or host.endswith(LOCAL_NAMES))
+        return bool(_LABEL.match(host)) or ("." in host and host.endswith(LOCAL_NAMES))
 
 
 def model_of(pid, cfg):
