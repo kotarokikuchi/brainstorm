@@ -469,6 +469,7 @@ export default {
   'settings.saved': 'Ñongatupyre.',
   'settings.remove': 'Mboguete',
   'settings.error': 'Jejavy: {detail}',
+  'settings.keyRequired': 'Ehai jey pe clave: oñeñongatu dirección tuja peg̃uarã ha noñemondói dirección pyahúpe.',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': 'Oikóma hína peteĩ ñongatujey térã ñembojevy.',
   'settings.backup.title': 'Ñongatujey (backup) Object Storage-pe',
   'settings.backup.hint': 'Ñongatujey (backup) ijeheguíva Wasabi-pe (térã ambue servicio ojokupytýva S3 ndive): mapa, pizarra, skill ha moirũha peteĩ marandurenda .tar.gz-pe añoite. API clave ha Object Storage clave ndoikéi.',

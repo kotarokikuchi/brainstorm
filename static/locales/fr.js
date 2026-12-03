@@ -468,6 +468,7 @@ export default {
   'settings.saved': 'Enregistré.',
   'settings.remove': 'Supprimer',
   'settings.error': 'Erreur : {detail}',
+  'settings.keyRequired': 'Saisissez la clé à nouveau : elle a été enregistrée pour l’adresse précédente et n’est pas envoyée à une nouvelle adresse.',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': 'Une sauvegarde ou une restauration est déjà en cours.',
   'settings.backup.title': 'Sauvegarde sur Object Storage',
   'settings.backup.hint': 'Sauvegarde automatique vers Wasabi (ou un autre stockage compatible S3) : cartes, tableaux, skills et pièces jointes dans un seul fichier .tar.gz. Les clés API et les clés du stockage n’y figurent pas.',

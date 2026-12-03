@@ -468,6 +468,7 @@ export default {
   'settings.saved': '保存しました。',
   'settings.remove': '削除',
   'settings.error': 'エラー: {detail}',
+  'settings.keyRequired': 'キーをもう一度入力してください。保存されているキーは以前のアドレス用で、新しいアドレスには送信されません。',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': 'バックアップまたは復元がすでに実行中です。',
   'settings.backup.title': 'オブジェクトストレージへのバックアップ',
   'settings.backup.hint': 'Wasabi（または S3 互換ストレージ）へ自動でバックアップします。マップ、ボード、スキル、添付ファイルを 1 つの .tar.gz にまとめます。API キーとストレージのキーは含まれません。',

@@ -468,6 +468,7 @@ export default {
   'settings.saved': 'Gespeichert.',
   'settings.remove': 'Entfernen',
   'settings.error': 'Fehler: {detail}',
+  'settings.keyRequired': 'Gib den Schlüssel erneut ein: Er wurde für die vorherige Adresse gespeichert und wird nicht an eine neue Adresse gesendet.',  // a new address for a provider or for the backup, sent without its key
   'settings.busy': 'Es läuft bereits ein Backup oder eine Wiederherstellung.',
   'settings.backup.title': 'Backup im Object Storage',
   'settings.backup.hint': 'Automatisches Backup zu Wasabi (oder einem anderen S3-kompatiblen Speicher): Mindmaps, Boards, Skills und Anhänge in einer einzigen .tar.gz-Datei. API- und Speicherschlüssel sind nicht enthalten.',
