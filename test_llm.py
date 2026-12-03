@@ -44,6 +44,10 @@ class FormatTest(unittest.TestCase):
         for url in ("http://example.com/v1", "http://8.8.8.8/v1", "http://localhost@example.com/v1", "http://localhost.example.com/v1",
                     "http://example.com:11434", "http://x:port/v1", "http:///v1", "https:///v1", "ftp://localhost/v1", "localhost:11434", ""):
             self.assertFalse(llm.address_ok(url), url)
+        # a bare number is an address written another way (134744072 and 0x08080808 are 8.8.8.8), not a local name
+        for url in ("http://134744072/v1", "http://0x08080808/v1", "http://0/v1", "http://017700000001/v1", "http://0x7f.1/v1", "http://-x/v1", "http://x-/v1"):
+            self.assertFalse(llm.address_ok(url), url)
+        self.assertTrue(llm.address_ok("https://134744072/v1"), "over https the key is not in the clear, whatever the host")
         # an address saved before the rule existed is refused when it is used, with the key still unsent
         with self.assertRaises(llm.LLMError) as e:
             llm.build("custom", {"key": "K", "model": "m", "baseUrl": "http://example.com/v1"}, "S", "U")

@@ -4,6 +4,7 @@ import http.client
 import io
 import json
 import os
+import shutil
 import socket
 import sqlite3
 import stat
@@ -603,8 +604,16 @@ class ApiTest(unittest.TestCase):
         keep = {k: v for k, v in self.BACKUP.items() if k != "secretKey"}
         for endpoint in ("https://s3.evil.example", "https://s3.eu-central-2.wasabisys.com:8443", "https://s3.eu-central-2.wasabisys.com.evil.example"):
             self.assertEqual(self.req("PUT", "/api/settings/backup", {**keep, "endpoint": endpoint}), (400, {"error": "key-required"}), endpoint)
-        self.assertEqual(self.server.backup.config()["endpoint"], self.BACKUP["endpoint"], "nothing was saved")
-        self.assertEqual(self.req("PUT", "/api/settings/backup", {**keep, "bucket": "outro-bucket", "endpoint": self.BACKUP["endpoint"] + "/"})[0], 200)
+        # another bucket at the same address is another place: it may belong to somebody else
+        self.assertEqual(self.req("PUT", "/api/settings/backup", {**keep, "bucket": "outro-bucket"}), (400, {"error": "key-required"}))
+        self.assertEqual((self.server.backup.config()["endpoint"], self.server.backup.config()["bucket"]),
+                         (self.BACKUP["endpoint"], self.BACKUP["bucket"]), "nothing was saved")
+        # the same place: the prefix, the schedule and a slash at the end of the address keep the secret
+        status, view = self.req("PUT", "/api/settings/backup", {**keep, "prefix": "outro/", "keep": 3, "enabled": False, "endpoint": self.BACKUP["endpoint"] + "/"})
+        self.assertEqual((status, view["prefix"], view["secretHint"]), (200, "outro/", "…x9Z1"))
+        status, view = self.req("PUT", "/api/settings/backup", {**keep, "bucket": "outro-bucket", "secretKey": "segredo-do-outro-bucket-4Kp8"})
+        self.assertEqual((status, view["bucket"], view["secretHint"]), (200, "outro-bucket", "…4Kp8"))
+        keep = {**keep, "bucket": "outro-bucket"}
         status, view = self.req("PUT", "/api/settings/backup", {**keep, "endpoint": "https://s3.other.example", "secretKey": "outro-segredo-7Q2w"})
         self.assertEqual((status, view["endpoint"], view["secretHint"]), (200, "https://s3.other.example", "…7Q2w"))
 
@@ -761,9 +770,46 @@ class ApiTest(unittest.TestCase):
         self.assertEqual(self.req("GET", "/api/maps/abc")[1]["id"], "abc")
         self.assertEqual(self.req("GET", "/api/maps/abc/history/1")[1]["id"], "abc")
 
+    def test_a_document_the_page_cannot_walk_is_refused(self):
+        # the page walks these without looking first: a topic that is not an object, or has no list under it,
+        # would be saved and then never open
+        topic = lambda **extra: {"id": "t", "text": "t", "children": [], **extra}
+        root = lambda *kids, **extra: {"version": 0, "root": {"id": "r", "text": "r", "children": list(kids)}, **extra}
+        bad = {
+            "children not a list": {"version": 0, "root": {"text": "r", "children": "no"}},
+            "no children at all": {"version": 0, "root": {"text": "r"}},
+            "a topic that is a number": root(5), "a topic that is null": root(None),
+            "a topic with no list under it": root({"id": "t", "text": "t"}),
+            "a text that is a number": root(topic(text=5)),
+            "deep down": root(topic(children=[topic(children=[topic(children="x")])])),
+            "icons": root(topic(icons="x")), "an icon": root(topic(icons=["x"])), "comments": root(topic(comments=5)),
+            "attachments": root(topic(attachments={})), "image": root(topic(image="x")),
+            "links": root(links="x"), "a link": root(links=[None]), "groups": root(groups=[5]), "the topics of a group": root(groups=[{"nodes": "x"}]),
+            "an element of a board": {"version": 0, "type": "board", "title": "b", "elements": [{"type": "text"}, 5]},
+        }
+        for label, body in bad.items():
+            self.assertEqual(self.req("PUT", "/api/maps/bad", body), (400, {"error": "invalid map"}), label)
+        self.assertEqual(self.req("GET", "/api/maps/bad")[0], 404)
+        good = root(topic(icons=[{"ch": "✅", "side": "left"}], comments=[{"id": "c", "text": "x"}], attachments=[{"id": "a"}], image={"id": "i"}, children=[topic()]),
+                    links=[{"id": "k", "from": "t", "to": "r"}], groups=[{"id": "g", "nodes": ["t"]}, {"id": "h"}])
+        self.assertEqual(self.req("PUT", "/api/maps/good", good)[0], 200)
+        self.assertEqual(self.req("PUT", "/api/maps/board", {"version": 0, "type": "board", "elements": [{}, {"type": 5}]})[0], 200)
+        # the depth is the client's choice: the page draws a branch by calling itself once per level
+        def chain(levels):
+            deep = cur = topic()
+            for _ in range(levels - 1):
+                cur["children"] = [topic()]
+                cur = cur["children"][0]
+            return {"version": 0, "root": deep}
+        self.assertEqual(self.req("PUT", "/api/maps/deep", chain(200))[0], 200)
+        for levels in (201, 10_000):
+            self.assertEqual(self.req("PUT", "/api/maps/deeper", chain(levels))[0], 400, levels)
+
     def test_history_survives_a_malformed_version(self):
         self.server.history_interval = 0
-        self.req("PUT", "/api/maps/abc", {"version": 0, "root": {"text": "a", "children": ["x"]}})
+        self.make_map()
+        with self.server.store._db() as db:  # as a version saved before the server checked the whole tree
+            db.execute("UPDATE docs SET body = ? WHERE id = 'abc'", (json.dumps({"version": 1, "id": "abc", "root": {"text": "a", "children": ["x"]}}),))
         self.assertEqual(self.put_text(1, "b")[0], 200)
         self.assertEqual(self.put_text(2, "c")[0], 200)
         status, hist = self.req("GET", "/api/maps/abc/history")
@@ -1049,8 +1095,12 @@ class MainTest(unittest.TestCase):
         clean = {k: v for k, v in os.environ.items() if not k.startswith("BRAINSTORM_")}
         server = mock.Mock(**{"serve_forever.side_effect": KeyboardInterrupt})
         out, old = self.Out(), os.umask(0o022)
+        self.root = Path(tempfile.mkdtemp())  # stands for the folder of the app: main() must not touch the real .env
+        self.addCleanup(shutil.rmtree, self.root, True)
+        (self.root / ".env").write_text("# empty\n")
+        os.chmod(self.root / ".env", 0o644)
         try:
-            with mock.patch.dict(os.environ, {**clean, **env}, clear=True), mock.patch("sys.argv", ["app.py", "0"]), \
+            with mock.patch.dict(os.environ, {**clean, **env}, clear=True), mock.patch("sys.argv", ["app.py", "0"]), mock.patch("app.ROOT", self.root), \
                     mock.patch("app.load_env"), mock.patch("app.watch"), mock.patch("app.make_server", return_value=server), \
                     contextlib.redirect_stdout(out):
                 app.main()
@@ -1071,6 +1121,15 @@ class MainTest(unittest.TestCase):
         self.assertIsNone(self.main(BRAINSTORM_HOST="0.0.0.0", BRAINSTORM_ALLOW_NO_LOGIN="1")[0])
         self.assertIsNotNone(self.main(BRAINSTORM_HOST="0.0.0.0", BRAINSTORM_ALLOW_NO_LOGIN="sim")[0], "only 1 allows it")
         self.assertIsNone(self.main(BRAINSTORM_HOST="0.0.0.0", BRAINSTORM_USER="ana", BRAINSTORM_PASSWORD="s3gredo ç")[0])
+
+    @unittest.skipIf(os.name == "nt", "POSIX file modes")
+    def test_what_the_app_creates_and_its_env_file_are_for_the_owner_only(self):
+        refused, umask, _ = self.main()
+        self.assertIsNone(refused)
+        self.assertEqual(umask, 0o077, "database, attachments and temporary copies are created for the owner only")
+        self.assertEqual(stat.S_IMODE((self.root / ".env").stat().st_mode), 0o600, "the password is in there")
+        (self.root / ".env").unlink()
+        self.assertIsNone(self.main()[0], "no .env at all is fine")
 
     def test_example_password_is_refused(self):
         refused, _, _ = self.main(BRAINSTORM_USER="ana", BRAINSTORM_PASSWORD="change-this-password")

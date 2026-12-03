@@ -19,6 +19,7 @@ HISTORY_MAX = 50  # versions kept per document
 ID_RE = re.compile(r"[a-z0-9-]{1,64}")  # document and folder id (always used with fullmatch)
 MAX_FOLDERS = 2000
 MAX_ORDER = 5000  # ids in the order of the wall of notes
+MAX_DEPTH = 200   # levels of a map: the page draws a branch by calling itself once per level
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS docs (
@@ -131,6 +132,30 @@ def note_card(body):
             "count": len(items), "image": body.get("image"), "remind": body.get("remind")}
 
 
+def _lists_of_objects(node, keys):
+    return all(isinstance(node.get(k, []), list) and all(isinstance(i, dict) for i in node.get(k, [])) for k in keys)
+
+
+# a map: what the page walks without looking first. Every topic is an object with a text and a list of topics
+# under it (the list is always there, even empty), and its icons, comments and attachments are lists of objects;
+# so are the links and the groups of the map, and a group lists its topics. Colours, shapes and addresses are not checked here: the page reads
+# each of them through its own filter. Walked with a list, not by recursion, and only so deep: the depth is
+# the client's choice
+def valid_map(body):
+    if not (isinstance(body.get("root"), dict) and _lists_of_objects(body, ("links", "groups"))
+            and all(isinstance(g.get("nodes", []), list) for g in body.get("groups", []))):
+        return False
+    todo = [(body["root"], 1)]
+    while todo:
+        node, depth = todo.pop()
+        if not (isinstance(node, dict) and isinstance(node.get("text", ""), str) and isinstance(node.get("children"), list)
+                and depth <= MAX_DEPTH and _lists_of_objects(node, ("children", "icons", "comments", "attachments"))
+                and isinstance(node.get("image") or {}, dict)):
+            return False
+        todo.extend((child, depth + 1) for child in node["children"])
+    return True
+
+
 # documents: mind map ({root}), drawing board ({type: "board", title, elements}),
 # skill ({type: "skill", title, tags, content}) or note ({type: "note", title, text | items, ...})
 def valid_doc(body):
@@ -142,9 +167,9 @@ def valid_doc(body):
         return (isinstance(body.get("title"), str) and len(body["title"]) <= 200
                 and valid_tags(body.get("tags")) and isinstance(body.get("content"), str))
     if body.get("type", "map") == "board":
-        return isinstance(body.get("elements"), list) and isinstance(body.get("title", ""), str)
-    return (body.get("type", "map") == "map" and isinstance(body.get("root"), dict)
-            and isinstance(body["root"].get("text", ""), str))
+        return (isinstance(body.get("elements"), list) and all(isinstance(e, dict) for e in body["elements"])
+                and isinstance(body.get("title", ""), str))
+    return body.get("type", "map") == "map" and valid_map(body)
 
 
 # folders: {version, folders: [{id, name, parent}], place: {document id: folder id}, order: [note ids]}
