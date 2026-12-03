@@ -225,4 +225,4 @@ Node 测试需要 Node 22 或更高版本；`e2e` 还要求 `google-chrome` 在 
 
 ## 许可证
 
-专有软件：保留所有权利，详见 [LICENSE](LICENSE)。图标（[Tabler Icons](static/LICENSE-tabler-icons.txt)，MIT）和 [Kalam](static/fonts/LICENSE-kalam.txt) 字体（SIL Open Font License）保留各自的许可证。
+[MIT](LICENSE)。图标（[Tabler Icons](static/LICENSE-tabler-icons.txt)，MIT）和 [Kalam](static/fonts/LICENSE-kalam.txt) 字体（SIL Open Font License）保留各自的许可证。

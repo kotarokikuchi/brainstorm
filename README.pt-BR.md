@@ -326,6 +326,5 @@ conjunto, gerado pelo mesmo comando com o código do idioma.
 
 ## Licença
 
-Software proprietário: todos os direitos reservados, veja [LICENSE](LICENSE). Os ícones ([Tabler
-Icons](static/LICENSE-tabler-icons.txt), MIT) e a fonte [Kalam](static/fonts/LICENSE-kalam.txt) (SIL
-Open Font License) mantêm suas próprias licenças.
+[MIT](LICENSE). Os ícones ([Tabler Icons](static/LICENSE-tabler-icons.txt), MIT) e a fonte
+[Kalam](static/fonts/LICENSE-kalam.txt) (SIL Open Font License) mantêm suas próprias licenças.

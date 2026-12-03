@@ -225,4 +225,4 @@ Node のテストには Node 22 以降が必要です。`e2e` にはさらに、
 
 ## ライセンス
 
-プロプライエタリソフトウェアです。すべての権利を留保します（[LICENSE](LICENSE) を参照）。アイコン（[Tabler Icons](static/LICENSE-tabler-icons.txt)、MIT）と [Kalam](static/fonts/LICENSE-kalam.txt) フォント（SIL Open Font License）には、それぞれのライセンスが適用されます。
+[MIT](LICENSE) です。アイコン（[Tabler Icons](static/LICENSE-tabler-icons.txt)、MIT）と [Kalam](static/fonts/LICENSE-kalam.txt) フォント（SIL Open Font License）には、それぞれのライセンスが適用されます。
