@@ -1,0 +1,7 @@
+# The app has no dependencies to install; the only thing that ages is the base image of the Dockerfile.
+version: 2
+updates:
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
