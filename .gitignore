@@ -8,3 +8,5 @@ __pycache__/
 backup*
 !backup.py
 docs/
+# working copies made by coding agents
+.claude/worktrees/
